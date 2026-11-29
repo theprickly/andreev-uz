@@ -184,6 +184,29 @@
     /* версия для слабовидящих: крупнее весь сайт, запоминается */
     var big = false; try { big = localStorage.getItem('u-large') === '1'; } catch (e) {}
     function applyBig() { document.documentElement.classList.toggle('u-large', big); Array.prototype.forEach.call(document.querySelectorAll('.u-hd__a11y'), function (x) { x.setAttribute('aria-pressed', big ? 'true' : 'false'); }); }
+    /* шапка: если пункты не помещаются в строку (длинный язык, крупный шрифт, много пунктов) — бургер, как на планшете */
+    var fitQ = false;
+    function fitHeaders() {
+      fitQ = false;
+      var narrow = window.matchMedia && window.matchMedia('(max-width:1199px)').matches;
+      Array.prototype.forEach.call(document.querySelectorAll('.u-hd'), function (h) {
+        var bar = h.querySelector('.u-hd__bar'); if (!bar) return;
+        h.classList.remove('u-hd--compact');
+        if (narrow) return;
+        var over = bar.scrollWidth > bar.clientWidth + 1, right = bar.getBoundingClientRect().right;
+        Array.prototype.forEach.call(bar.children, function (c) { if (c.getBoundingClientRect().right > right + 1 || c.scrollWidth > c.clientWidth + 1) over = true; });
+        if (over) h.classList.add('u-hd--compact');
+      });
+    }
+    function queueFit() { if (fitQ) return; fitQ = true; (window.requestAnimationFrame || setTimeout)(fitHeaders); }
+    fitHeaders();
+    window.addEventListener('resize', queueFit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueFit);
+    if (window.MutationObserver) {
+      var mo = new MutationObserver(queueFit);
+      if (document.body) mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+      mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    }
     applyBig();
     document.addEventListener('click', function (e) { var x = e.target.closest && e.target.closest('.u-hd__a11y'); if (!x) return; big = !big; try { localStorage.setItem('u-large', big ? '1' : '0'); } catch (err) {} applyBig(); });
     document.addEventListener('keydown', function (e) {

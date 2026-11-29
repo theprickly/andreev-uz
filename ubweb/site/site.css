@@ -672,7 +672,11 @@ html.u-large body{zoom:1.2}
   .u-hd__burger{display:flex}
   .u-hd__bar{gap:10px;padding:8px 8px 8px 16px;min-height:60px}
 }
+/* та же раскладка, когда пункты не влезают на широком экране: класс ставит site.js */
+.u-hd--compact .u-hd__bar>.u-hd__aud,.u-hd--compact .u-hd__navw,.u-hd--compact .u-hd__bar>.u-hd__lang,.u-hd--compact .u-hd__bar>.u-hd__icon{display:none}
+.u-hd--compact .u-hd__burger{display:flex}
+.u-hd--compact .u-hd__bar{gap:10px;padding:8px 8px 8px 16px;min-height:60px}
 @media (max-width:599px){.u-hd__bar>.u-hd__cta.u-btn{min-height:44px;padding:0 16px;font-size:14px}.u-hd__bar>.u-hd__cta:has(.u-hd__cs) .u-hd__cl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.u-hd__bar>.u-hd__cta .u-hd__cs{display:inline}.u-hd__logo img{height:32px}}
 @media (max-width:374px){.u-hd__bar>.u-hd__cta{display:none}}
-@media (min-width:1200px){.u-hd__panel{display:none!important}}
+@media (min-width:1200px){.u-hd:not(.u-hd--compact) .u-hd__panel{display:none!important}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}

@@ -1,0 +1,212 @@
+<div class="mk">
+<style>
+.mk{max-width:1200px;margin-inline:auto;font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
+.mk h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0 0 var(--cds-gap-xs)}
+.mk .lead{margin:0;color:var(--color-fg-muted);font-size:var(--cds-font-size-body);line-height:1.5;max-width:60rem}
+.mk .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:var(--cds-gap-md)}
+.mk .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);position:relative;min-width:0}
+.mk .kpi .lb{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.mk .kpi .v{font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-title);font-weight:400;line-height:1.2;margin:4px 0;font-variant-numeric:tabular-nums}
+.mk .kpi .dl{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.35}
+.mk .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:var(--cds-gap-md)}
+.mk h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0}
+.mk .note{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:2px 0 var(--cds-gap-sm)}
+.mk .chart{min-height:260px;width:100%}
+.mk .chart.tall{min-height:380px}
+.mk .fail{display:flex;align-items:center;justify-content:center;gap:.4rem;min-height:inherit;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.mk .fail i{width:.375rem;height:.375rem;border-radius:50%;background:var(--color-bad);display:inline-block}
+.mk .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);border-radius:var(--cds-radius);box-shadow:var(--cds-shadow-popover);padding:var(--cds-pad-xs) var(--cds-pad-sm);font-size:var(--cds-font-size-caption);z-index:5;display:none;white-space:nowrap}
+.mk .tip .h{color:var(--cds-text-secondary)}
+.mk .tip .sw{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+.mk svg text{font-family:var(--font-anthropic-sans);fill:var(--color-fg-muted);font-size:11px}
+.mk svg text.lb{fill:var(--color-fg)}
+.mk .chips{display:flex;gap:var(--cds-gap-xs);flex-wrap:wrap;margin:var(--cds-gap-sm) 0}
+.mk .chip{font:inherit;font-size:var(--cds-font-size-caption);padding:5px 12px;border-radius:999px;border:1px solid var(--color-border-line);background:var(--color-bg);color:var(--color-fg);cursor:pointer}
+.mk .chip[aria-pressed=true]{background:var(--color-fg);color:var(--color-bg);border-color:var(--color-fg)}
+.mk .ins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:var(--cds-gap-md)}
+.mk .ins .card{display:flex;flex-direction:column;gap:var(--cds-gap-xs)}
+.mk .kind{font-size:var(--cds-font-size-caption);font-weight:var(--cds-font-weight-medium);display:inline-flex;align-items:center;gap:6px}
+.mk .kind i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.mk .ins .t{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);line-height:1.3}
+.mk .ins .x{font-size:var(--cds-font-size-body);line-height:1.5}
+.mk .ins .c{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.45;border-top:1px solid var(--color-border-line);padding-top:var(--cds-gap-xs);margin-top:auto}
+.mk .tools{display:flex;gap:var(--cds-gap-sm);margin-bottom:var(--cds-gap-sm)}
+.mk input{font:inherit;font-size:var(--cds-font-size-caption);padding:6px 10px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-bg);color:var(--color-fg);width:min(100%,16rem)}
+.mk .tw{max-height:460px;overflow:auto}
+.mk table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.mk th,.mk td{padding:7px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--color-border-line)}
+.mk th:first-child,.mk td:first-child,.mk th.txt,.mk td.txt{text-align:left}
+.mk th{position:sticky;top:0;background:var(--color-panel);cursor:pointer;font-weight:var(--cds-font-weight-medium);user-select:none}
+.mk td.pos{color:var(--color-ok)}.mk td.neg{color:var(--color-bad)}
+.mk .legend{display:flex;gap:var(--cds-gap-md);flex-wrap:wrap;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:var(--cds-gap-xs)}
+.mk .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.mk .notes p{margin:0 0 var(--cds-gap-sm);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.5}
+</style>
+
+<header>
+<h1>Карточный рынок Узбекистана: независимая оценка</h1>
+<p class="lead">Карты в обращении на 1 октября 2026 против 1 октября 2025, без выделения отдельных банков. Главное здесь — аномалии и гипотезы: что в данных выглядит странно, чем это можно объяснить и что проверить. Цифры нужны как опора.</p>
+</header>
+
+<section class="kpis" id="kpis"></section>
+
+<div class="card" id="c-ins"><h2>Аномалии и гипотезы</h2><div class="note">Каждая гипотеза — предположение по данным ЦБ, а не доказанный факт. Под текстом указано, как её проверить.</div><div class="chips" id="chips"></div><div class="ins" id="ins"></div></div>
+
+<div class="card" id="c-tl"><h2>Как менялась база карт</h2><div class="note">Млн карт в обращении. Наведите курсор на линию, чтобы выделить банк. Пунктирные точки — оценки аналитиков (Kursiv).</div><div class="chart tall dash-skeleton" id="tl" data-source="timeline"></div></div>
+
+<div class="grid">
+<div class="card" id="c-yoy"><h2>Какой это рост</h2><div class="note">Изменение числа карт за год, %. Цвет — тип динамики.</div><div class="legend" id="lg-yoy"></div><div class="chart dash-skeleton" id="yoy" data-source="banks"></div></div>
+<div class="card" id="c-q3"><h2>Кто принёс рост в третьем квартале</h2><div class="note">Прирост карт, тыс., 1 июля → 1 октября 2026.</div><div class="chart dash-skeleton" id="q3" data-source="banks"></div></div>
+</div>
+
+<div class="grid">
+<div class="card" id="c-acq"><h2>Эквайринг: полугодие и третий квартал</h2><div class="note">Поступления через платёжные терминалы, трлн сум. Это оборот торговых точек у банка-эквайера, а не трата его клиентов.</div><div class="legend"><span><i style="background:var(--cds-chart-muted)"></i>янв–июн</span><span><i id="lg-q3"></i>июл–сен</span></div><div class="chart dash-skeleton" id="acq" data-source="banks"></div></div>
+<div class="card" id="c-sc"><h2>Сеть против эмиссии</h2><div class="note">Карт, млн (горизонталь) и эквайринг на карту, млн сум (вертикаль, логарифм). Цвет — тип перекоса.</div><div class="legend" id="lg-sc"></div><div class="chart dash-skeleton" id="sc" data-source="banks"></div></div>
+</div>
+
+<div class="card" id="c-tb"><h2>Все банки</h2><div class="note">Нажмите на заголовок, чтобы отсортировать. Типы динамики и перекоса — аналитические ярлыки, их границы описаны в источнике.</div>
+<div class="tools"><input id="q" type="search" placeholder="Найти банк" aria-label="Найти банк"></div>
+<div class="tw"><table id="tb" data-source="banks" data-row-key="bank"><thead><tr>
+<th data-field="bank">Банк</th><th data-field="cards_2026">Карт, 1 окт 2026</th><th data-field="yoy_pct">За год, %</th><th data-field="share_2026">Доля, %</th><th data-field="q3_add">Прирост за Q3</th><th data-field="acq_9m_trn">Эквайринг янв–сен, трлн</th><th data-field="per_card_mln">На карту, млн сум</th><th class="txt" data-field="growth_type">Динамика</th><th class="txt" data-field="role">Перекос</th>
+</tr></thead><tbody></tbody></table></div></div>
+
+<div class="card notes"><h2>О данных</h2>
+<p>Источник — отчёты Центрального банка Узбекистана о платёжной системе, данные на 1 октября 2025, 1 июля и 1 октября 2026. В 2026 году колонка терминалов называется POS (E-POS), поэтому сравнение эквайринга с 2025 годом приблизительно.</p>
+<p>Лимит числа карт на человека действует с 1 января 2025: часть движений в базах — перенос карт между банками и закрытие неактивных карт, а не новые клиенты.</p>
+<p>Ярлыки «динамика» и «перекос» — наш способ группировки банков, не официальная классификация.</p></div>
+<script>
+(function(){
+const root=document.querySelector('.mk');
+const ids=['banks','timeline','kpis','insights'];
+const nf=new Intl.NumberFormat('ru-RU');
+const f1=(v,d=1)=>v.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d});
+const fm=v=>f1(v/1e6,2)+' млн';
+const sg=v=>(v>0?'+':v<0?'−':'')+f1(Math.abs(v),1)+'%';
+const $=s=>root.querySelector(s);
+const MUTED='var(--cds-chart-muted)';
+const GT=['Сжатие','Стагнация','Умеренный рост','Быстрый рост','Скачок в одном квартале'];
+const RL=['Эмиссия сильнее сети','Баланс','Сеть сильнее эмиссии'];
+const gc=n=>dash.colors[Math.max(0,GT.indexOf(n))];
+const rc=n=>dash.colors[Math.max(0,RL.indexOf(n))+3];
+const KC={'Аномалия':dash.colors[1],'Гипотеза':dash.colors[0],'Вывод':dash.colors[2],'Что проверить':dash.colors[4]};
+function mkTip(card){let t=card.querySelector('.tip');if(!t){t=document.createElement('div');t.className='tip';card.appendChild(t);}
+ return {show(ev,head,lines){t.textContent='';if(head){const h=document.createElement('div');h.className='h';h.textContent=head;t.appendChild(h);}
+  lines.forEach(([c,s])=>{const d=document.createElement('div');if(c){const w=document.createElement('span');w.className='sw';w.style.background=c;d.appendChild(w);}d.appendChild(document.createTextNode(s));t.appendChild(d);});
+  t.style.display='block';const cr=card.getBoundingClientRect();let x=ev.clientX-cr.left+12,y=ev.clientY-cr.top+12;
+  if(x+t.offsetWidth>cr.width-6)x=ev.clientX-cr.left-t.offsetWidth-12;if(x<4)x=4;t.style.left=x+'px';t.style.top=y+'px';},hide(){t.style.display='none';}};}
+function svg(el,W,H){el.textContent='';return d3.select(el).append('svg').attr('width','100%').attr('viewBox',`0 0 ${W} ${H}`).attr('height',H).style('display','block');}
+function mw(txts,s){let m=0;const t=s.append('text').attr('opacity',0);txts.forEach(x=>{t.text(x);m=Math.max(m,t.node().getComputedTextLength());});t.remove();return m;}
+function clean(sel){sel.selectAll('.domain').attr('stroke','var(--cds-chart-axis)');sel.selectAll('.tick line').attr('stroke','var(--cds-chart-grid)');sel.attr('font-size',null).attr('font-family',null);}
+function failed(el){el.classList.remove('dash-skeleton');el.innerHTML='<div class="fail"><i></i>Failed to load</div>';}
+function legend(el,names,colf){el.textContent='';names.forEach(n=>{const sp=document.createElement('span');const i=document.createElement('i');i.style.background=colf(n);sp.append(i,n);el.appendChild(sp);});}
+
+function kpis(K){const box=$('#kpis');box.textContent='';
+ K.forEach(r=>{const c=document.createElement('div');c.className='card kpi';
+  const lb=document.createElement('div');lb.className='lb';lb.textContent=r.label;
+  const v=document.createElement('div');v.className='v';
+  v.setAttribute('data-source','kpis');v.setAttribute('data-field','value');v.setAttribute('data-where','id='+r.id);
+  v.textContent=r.fmt==='m'?fm(r.value):r.fmt==='pct'?f1(r.value,1)+'%':r.fmt==='of12'?nf.format(r.value)+' из 12':f1(r.value,1)+' трлн';
+  const dl=document.createElement('div');dl.className='dl';
+  dl.setAttribute('data-source','kpis');dl.setAttribute('data-field','note');dl.setAttribute('data-where','id='+r.id);dl.textContent=r.note;
+  c.append(lb,v,dl);box.appendChild(c);});}
+
+let kind='Все',INS=[];
+function insights(){const box=$('#ins');box.textContent='';
+ const kinds=['Все',...new Set(INS.map(r=>r.kind))];const ch=$('#chips');ch.textContent='';
+ kinds.forEach(k=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=k;b.setAttribute('aria-pressed',String(k===kind));b.addEventListener('click',()=>{kind=k;insights();});ch.appendChild(b);});
+ INS.filter(r=>kind==='Все'||r.kind===kind).forEach(r=>{const c=document.createElement('div');c.className='card';
+  const k=document.createElement('div');k.className='kind';const i=document.createElement('i');i.style.background=KC[r.kind]||MUTED;
+  const ks=document.createElement('span');ks.setAttribute('data-source','insights');ks.setAttribute('data-field','kind');ks.setAttribute('data-where','id='+r.id);ks.textContent=r.kind;k.append(i,ks);
+  const mk=(cls,f,pre)=>{const d=document.createElement('div');d.className=cls;const s=document.createElement('span');s.setAttribute('data-source','insights');s.setAttribute('data-field',f);s.setAttribute('data-where','id='+r.id);s.textContent=r[f];if(pre){d.append(pre);}d.appendChild(s);return d;};
+  c.append(k,mk('t','title'),mk('x','text'),mk('c','check','Как проверить: '));box.appendChild(c);});}
+
+function timeline(T){const el=$('#tl');el.classList.remove('dash-skeleton');const W=el.clientWidth||600,H=400;const narrow=W<560;
+ T.forEach(d=>{d.t=new Date(d.date);d.v=d.cards/1e6;});
+ const g=d3.group(T,d=>d.bank);const s=svg(el,W,H);
+ const labW=narrow?0:mw([...g.keys()].map(n=>n+' 00,0'),s)+10;
+ const m={t:12,r:12+labW,b:26,l:38};
+ const x=d3.scaleUtc([d3.min(T,d=>d.t),d3.max(T,d=>d.t)],[m.l,W-m.r]);
+ const y=d3.scaleLinear([0,d3.max(T,d=>d.v)*1.06],[H-m.b,m.t]).nice();
+ clean(s.append('g').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).ticks(narrow?4:7).tickFormat(d3.utcFormat('%b %Y'))));
+ clean(s.append('g').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickSize(-(W-m.l-m.r))));
+ const line=d3.line().x(d=>x(d.t)).y(d=>y(d.v));const base=dash.colors[0];
+ const paths={},labs={},ends=[];
+ [...g.keys()].forEach(n=>{const pts=g.get(n).slice().sort((a,b)=>a.t-b.t);
+  paths[n]=s.append('path').datum(pts).attr('d',line).attr('fill','none').style('stroke',base).attr('stroke-width',1.8).attr('stroke-linejoin','round').attr('stroke-linecap','round').attr('opacity',.75);
+  const est=pts.filter(p=>p.note);est.forEach(p=>s.append('circle').attr('cx',x(p.t)).attr('cy',y(p.v)).attr('r',3.5).attr('fill','var(--color-panel)').style('stroke',base).attr('stroke-width',1.5).attr('stroke-dasharray','2 1.5'));
+  ends.push({n,y:y(pts[pts.length-1].v),v:pts[pts.length-1].v});});
+ if(!narrow){ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<13)ends[i].y=ends[i-1].y+13;
+  ends.forEach(e=>{labs[e.n]=s.append('text').attr('x',W-m.r+6).attr('y',e.y+4).text(e.n+' '+f1(e.v,1));});}
+ const tip=mkTip($('#c-tl'));const all=T.map(d=>({d,px:x(d.t),py:y(d.v)}));
+ const focus=n=>{Object.keys(paths).forEach(k=>{paths[k].attr('opacity',n==null?.75:k===n?1:.15).attr('stroke-width',k===n?3:1.8);if(labs[k])labs[k].attr('opacity',n==null||k===n?1:.35).attr('class',k===n?'lb':null);});};
+ s.append('rect').attr('x',m.l).attr('y',m.t).attr('width',W-m.l-m.r).attr('height',H-m.t-m.b).attr('fill','transparent')
+  .on('mousemove',ev=>{const r=el.getBoundingClientRect();const px=(ev.clientX-r.left)*W/r.width,py=(ev.clientY-r.top)*H/r.height;
+    let best=null,bd=1e9;all.forEach(a=>{const dd=(a.px-px)**2+(a.py-py)**2;if(dd<bd){bd=dd;best=a;}});
+    if(best&&bd<2500){focus(best.d.bank);tip.show(ev,d3.utcFormat('%d.%m.%Y')(best.d.t),[[base,best.d.bank+': '+fm(best.d.cards)+(best.d.note?' ('+best.d.note+')':'')]]);}else{focus(null);tip.hide();}})
+  .on('mouseleave',()=>{focus(null);tip.hide();});}
+
+function hbars(el,rows,key,fmt,colf){el.classList.remove('dash-skeleton');const W=el.clientWidth||500;const bh=22,gp=8,mt=6;const H=mt+rows.length*(bh+gp);
+ const s=svg(el,W,H);const lw=mw(rows.map(r=>r.bank),s)+12;const vl=mw(rows.map(r=>fmt(r[key])),s)+10;
+ const vals=rows.map(r=>r[key]);const lo=Math.min(0,d3.min(vals)),hi2=Math.max(0,d3.max(vals));
+ const x=d3.scaleLinear([lo,hi2],[lw+(lo<0?vl:0),W-vl]);const tip=mkTip(el.closest('.card'));
+ rows.forEach((r,i)=>{const yy=mt+i*(bh+gp);const v=r[key];const c=colf(r);
+  s.append('text').attr('class','lb').attr('x',lw-8).attr('y',yy+bh/2+4).attr('text-anchor','end').text(r.bank);
+  const x0=x(0),x1=x(v);
+  s.append('rect').attr('x',Math.min(x0,x1)).attr('y',yy).attr('width',Math.max(1,Math.abs(x1-x0))).attr('height',bh).attr('rx',4).style('fill',c)
+   .on('mousemove',ev=>tip.show(ev,r.bank,[[c,fmt(v)],[null,r.growth_type]])).on('mouseleave',tip.hide);
+  s.append('text').attr('x',v<0?x1-6:x1+6).attr('y',yy+bh/2+4).attr('text-anchor',v<0?'end':'start').text(fmt(v));});
+ if(lo<0)s.append('line').attr('x1',x(0)).attr('x2',x(0)).attr('y1',0).attr('y2',H).attr('stroke','var(--cds-chart-reference)');}
+
+function acqChart(B){const el=$('#acq');el.classList.remove('dash-skeleton');const rows=B.slice().sort((a,b)=>b.acq_9m_trn-a.acq_9m_trn);
+ const W=el.clientWidth||500,bh=22,gp=8,mt=6,H=mt+rows.length*(bh+gp);const s=svg(el,W,H);const lw=mw(rows.map(r=>r.bank),s)+12;const vl=mw(rows.map(r=>f1(r.acq_9m_trn,1)),s)+10;
+ const x=d3.scaleLinear([0,d3.max(rows,r=>r.acq_9m_trn)],[lw,W-vl]);const tip=mkTip($('#c-acq'));const ac=dash.colors[0];
+ rows.forEach((r,i)=>{const yy=mt+i*(bh+gp);
+  s.append('text').attr('class','lb').attr('x',lw-8).attr('y',yy+bh/2+4).attr('text-anchor','end').text(r.bank);
+  s.append('rect').attr('x',lw).attr('y',yy).attr('width',Math.max(1,x(r.acq_h1_trn)-lw)).attr('height',bh).attr('rx',4).style('fill',MUTED);
+  s.append('rect').attr('x',x(r.acq_h1_trn)).attr('y',yy).attr('width',Math.max(1,x(r.acq_9m_trn)-x(r.acq_h1_trn))).attr('height',bh).attr('rx',4).style('fill',ac);
+  s.append('rect').attr('x',lw).attr('y',yy).attr('width',x(r.acq_9m_trn)-lw).attr('height',bh).attr('fill','transparent')
+   .on('mousemove',ev=>tip.show(ev,r.bank,[[MUTED,'янв–июн: '+f1(r.acq_h1_trn,1)+' трлн'],[ac,'июл–сен: '+f1(r.acq_q3_trn,1)+' трлн']])).on('mouseleave',tip.hide);
+  s.append('text').attr('x',x(r.acq_9m_trn)+6).attr('y',yy+bh/2+4).text(f1(r.acq_9m_trn,1));});
+ $('#lg-q3').style.background=ac;}
+
+function scatter(B){const el=$('#sc');el.classList.remove('dash-skeleton');const W=el.clientWidth||500,H=360;const s=svg(el,W,H);const m={t:14,r:20,b:36,l:44};
+ const x=d3.scaleLinear([0,d3.max(B,d=>d.cards_2026/1e6)*1.1],[m.l,W-m.r]);
+ const y=d3.scaleLog([d3.min(B,d=>d.per_card_mln)*.7,d3.max(B,d=>d.per_card_mln)*1.4],[H-m.b,m.t]);
+ clean(s.append('g').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).ticks(6)));
+ clean(s.append('g').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).tickValues([0.5,1,2,5,10,20].filter(v=>v>=y.domain()[0]&&v<=y.domain()[1])).tickFormat(d=>d).tickSize(-(W-m.l-m.r))));
+ s.append('text').attr('x',W-m.r).attr('y',H-4).attr('text-anchor','end').text('карт, млн');
+ s.append('text').attr('x',m.l+4).attr('y',m.t+2).text('млн сум на карту');
+ const tip=mkTip($('#c-sc'));
+ B.forEach(r=>{const c=rc(r.role),cx=x(r.cards_2026/1e6),cy=y(r.per_card_mln);
+  s.append('circle').attr('cx',cx).attr('cy',cy).attr('r',6).style('fill',c).attr('fill-opacity',.85).attr('stroke','var(--color-panel)').attr('stroke-width',2)
+   .on('mousemove',ev=>tip.show(ev,r.bank,[[c,r.role],[null,'Карт: '+fm(r.cards_2026)],[null,'На карту: '+f1(r.per_card_mln,2)+' млн сум']])).on('mouseleave',tip.hide);
+  s.append('text').attr('class','lb').attr('x',cx+9).attr('y',cy+4).text(r.bank);});}
+
+let sortKey='cards_2026',sortDir=-1,query='',tbRows=[];
+function tableBody(){const tb=$('#tb tbody');tb.textContent='';
+ const rows=tbRows.filter(r=>r.bank.toLowerCase().includes(query)).sort((a,b)=>{const va=a[sortKey],vb=b[sortKey];return (typeof va==='string'?va.localeCompare(vb):va-vb)*sortDir;});
+ rows.forEach(r=>{const tr=document.createElement('tr');tr.setAttribute('data-key',r.bank);
+  const cells=[[r.bank],[nf.format(r.cards_2026)],[sg(r.yoy_pct),r.yoy_pct<0?'neg':'pos'],[f1(r.share_2026,2)],[(r.q3_add>=0?'+':'−')+nf.format(Math.abs(r.q3_add)),r.q3_add<0?'neg':'pos'],[f1(r.acq_9m_trn,1)],[f1(r.per_card_mln,2)],[r.growth_type,'txt'],[r.role,'txt']];
+  cells.forEach(([t,c])=>{const td=document.createElement('td');td.textContent=t;if(c)td.className=c;tr.appendChild(td);});tb.appendChild(tr);});
+ root.querySelectorAll('#tb th').forEach(th=>th.setAttribute('aria-sort',th.dataset.field===sortKey?(sortDir>0?'ascending':'descending'):'none'));}
+root.querySelectorAll('#tb th').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.field;if(sortKey===k)sortDir=-sortDir;else{sortKey=k;sortDir=(k==='bank'||k==='growth_type'||k==='role')?1:-1;}tableBody();}));
+$('#q').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();tableBody();});
+
+dash.onData(()=>{
+ const st=ids.map(i=>dash.data(i));
+ const bad=st.find(s=>s.status==='error'||s.status==='connect'||s.status==='declined'||s.status==='missing');
+ if(bad){['#tl','#q3','#yoy','#acq','#sc'].forEach(s=>failed($(s)));return;}
+ if(st.some(s=>s.status!=='ok'))return;
+ const [B,T,K,I]=st.map(s=>s.data.map(r=>({...r})));
+ B.forEach(r=>{['cards_2025','cards_jul_2026','cards_2026','yoy_pct','share_2025','share_2026','q3_add','acq_9m_trn','acq_h1_trn','acq_q3_trn','per_card_mln'].forEach(k=>r[k]=Number(r[k]));});
+ T.forEach(r=>r.cards=Number(r.cards));K.forEach(r=>r.value=Number(r.value));INS=I;
+ kpis(K);insights();timeline(T);
+ hbars($('#q3'),B.slice().sort((x,y)=>y.q3_add-x.q3_add),'q3_add',v=>(v>=0?'+':'−')+nf.format(Math.round(Math.abs(v)/1000)),()=>dash.colors[0]);
+ hbars($('#yoy'),B.slice().sort((x,y)=>y.yoy_pct-x.yoy_pct),'yoy_pct',sg,r=>gc(r.growth_type));
+ legend($('#lg-yoy'),GT,gc);legend($('#lg-sc'),RL,rc);
+ acqChart(B);scatter(B);tbRows=B;tableBody();
+});
+})();
+
+</script>
+</div>

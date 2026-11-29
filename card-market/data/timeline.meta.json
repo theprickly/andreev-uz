@@ -1,0 +1,14 @@
+{
+  "description": "Число карт по банкам на отчётные даты ЦБ; у Uzum Bank добавлены мар и ноя 2025, у TBC Bank — оценки Kursiv на апр 2025 и апр 2026.",
+  "source": {
+    "format": "json",
+    "kind": "file",
+    "name": "timeline.json",
+    "url": "/_blob/66452fe54aa67b98315f34ba06c075bc"
+  },
+  "title": "Динамика карт по датам",
+  "updated": {
+    "at": "2026-10-09T12:00:00Z",
+    "by": "Claude"
+  }
+}

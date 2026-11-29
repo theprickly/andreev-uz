@@ -112,10 +112,12 @@ const SHEET_ID='13uiIS20C6qUNq--w6KXTYY7vmGXH7pAQJlsHyTiH7Zg';
 const SHEET_URL=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit`;
 const TABS={offers:'Лист1',templates:'Шаблоны',blocks:'Блоки'};
 const LANGS=['ru','uz','en'], LN={ru:'RU',uz:'UZ',en:'EN'};
+/* Тексты по каналам: колонки «<канал> · RU/UZ/EN» (с 27.11.2026) */
+const CHANNELS=[{key:'ooh',name:'Наружка и POSM'},{key:'digital',name:'Диджитал'},{key:'tv',name:'ТВ'},{key:'inapp',name:'Ин-апп лендинг'}];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-function copyText(t){try{return copyText(t).catch(()=>fallbackCopy(t))}catch(e){fallbackCopy(t);return Promise.resolve()}}
+function copyText(t){try{return navigator.clipboard.writeText(t).catch(()=>fallbackCopy(t))}catch(e){fallbackCopy(t);return Promise.resolve()}}
 function fallbackCopy(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
 function twoStep(key,msg){const now=Date.now();if(twoStep.k===key&&now-twoStep.t<4000){twoStep.k=null;return true}twoStep.k=key;twoStep.t=now;toast(msg+' Нажмите ещё раз, чтобы подтвердить.');return false}
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2200)}
@@ -136,7 +138,7 @@ function parseCSV(text){
   return rows;
 }
 async function fetchTab(name){
-  const url=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&range=A1:Y400&sheet=${encodeURIComponent(name)}`;
+  const url=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&range=A1:AZ400&sheet=${encodeURIComponent(name)}`;
   const r=await fetch(url,{cache:'no-store'});
   if(!r.ok) throw new Error(r.status);
   const t=await r.text();
@@ -151,7 +153,7 @@ async function load(){
   }catch(e){
     DATA=build(window.SNAPSHOT); SOURCE='snapshot';
   }
-  renderSource(); render(); renderLawyer();
+  renderSource(); render();
 }
 
 /* ---------- модель: колонки ищем по началу заголовка ---------- */
@@ -163,11 +165,14 @@ function headerIndex(head){
     partner:find('Партнёр'),partnerUz:find('Партнёр (UZ'),extend:find('Можно продлить'),
     condRu:find('Условие продукта RU'),condUz:find('Условие продукта UZ'),condEn:find('Условие продукта EN'),kv:find('KV'),
     ownRu:find('Свой дисклеймер RU'),ownUz:find('Свой дисклеймер UZ'),ownEn:find('Свой дисклеймер EN'),
-    offerDoc:find('Оферта'),ownStatus:find('Статус своего')};
+    offerDoc:find('Оферта'),ownStatus:find('Статус своего'),comment:find('Комментари'),updated:find('обновлено')};
 }
 function build(src){
   const H=headerIndex(src.offers[0]||[]);
   const get=(r,k)=>H[k]>=0?String(r[H[k]]??'').trim():'';
+  const head=src.offers[0]||[];
+  const chIdx=CHANNELS.map(c=>({...c,col:Object.fromEntries(LANGS.map(l=>[l,head.findIndex(h=>(h||'').trim().toLowerCase()===`${c.name} · ${LN[l]}`.toLowerCase())]))}));
+  const cell=(r,i)=>i>=0?String(r[i]??'').trim():'';
   const offers=[]; let group='';
   src.offers.slice(1).forEach((r,i)=>{
     if(!r||!r.length) return;
@@ -180,7 +185,8 @@ function build(src){
       percent:get(r,'percent'),max:get(r,'max'),partner:get(r,'partner'),partnerUz:get(r,'partnerUz'),extend:get(r,'extend').toLowerCase()==='да',
       cond:{ru:get(r,'condRu'),uz:get(r,'condUz'),en:get(r,'condEn')},kv:get(r,'kv'),
       own:{ru:get(r,'ownRu'),uz:get(r,'ownUz'),en:get(r,'ownEn')},offerDoc:get(r,'offerDoc'),ownStatus:get(r,'ownStatus'),
-      ownCol:H.ownRu});
+      ownCol:H.ownRu,comment:get(r,'comment'),updated:toISO(get(r,'updated')),
+      channels:chIdx.map(c=>({key:c.key,name:c.name,text:Object.fromEntries(LANGS.map(l=>[l,cell(r,c.col[l])]))})).filter(c=>LANGS.some(l=>c.text[l]))});
   });
   const templates={};
   src.templates.slice(1).forEach(r=>{ if(r&&r[0]) templates[r[0].trim()]={hint:r[1]||'',ru:r[2]||'',uz:r[3]||'',en:r[4]||'',status:(r[5]||'').trim(),by:r[6]||'',date:r[7]||''} });

@@ -1,0 +1,307 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Офферы и дисклеймеры</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  :root{
+    color-scheme:light;
+    --bg:#f6f5f2; --panel:#fff; --ink:#1d1d1f; --muted:#77777c; --line:#e6e4de;
+    --accent:#6b2fd6; --accent-soft:#f1eaff;
+    --green:#1f7a4d; --green-soft:#e6f4ec; --amber:#a15c00; --amber-soft:#fff4e0; --grey-soft:#efeee9;
+    --lawyer:#ff5a1f; --lawyer-dark:#e04a12;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+  main{max-width:1040px;margin:0 auto;padding-block:28px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .hidden{display:none!important}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+  h1{font-size:24px;margin:0}
+  .top-actions{display:flex;gap:10px;align-items:center}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:9px;font:inherit;font-size:14px;padding:8px 14px;cursor:pointer;white-space:nowrap;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .link{background:none;border:0;padding:0;font:inherit;font-size:13px;color:var(--accent);cursor:pointer;text-decoration:underline}
+  .source{font-size:13px;color:var(--muted);margin-bottom:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .source.snap{color:var(--amber)}
+
+  .units{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+  .units button{border:1px solid var(--line);background:#fff;border-radius:12px;font:inherit;font-size:16px;font-weight:600;padding:10px 22px;cursor:pointer;color:var(--ink)}
+  .units button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+  .bar input{flex:1;min-width:220px}
+  input,textarea,select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  input:focus,textarea:focus,select:focus{outline:2px solid #e9dfff;border-color:var(--accent)}
+  .seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:10px;padding:3px}
+  .seg button{border:0;background:none;font:inherit;font-size:14px;padding:6px 12px;border-radius:7px;cursor:pointer;color:var(--muted);white-space:nowrap}
+  .seg button.on{background:var(--ink);color:#fff}
+
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:26px 0 10px;font-weight:600}
+  .offer{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:12px;display:grid;grid-template-columns:112px 1fr;gap:18px}
+  .offer.ended{opacity:.6}
+  .kv{width:112px;height:112px;border-radius:10px;overflow:hidden;background:var(--grey-soft);border:0;padding:0;cursor:pointer}
+  .kv img{width:100%;height:100%;object-fit:cover;display:block}
+  .kv.none{cursor:default;color:var(--muted);font-size:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px}
+  .head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+  .head h3{margin:0;font-size:17px}
+  .essence{font-size:15px;color:#3a3a3e;margin-top:2px}
+  .meta{font-size:13px;color:var(--muted);margin-top:4px}
+  .badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .badge{font-size:12px;border-radius:999px;padding:3px 10px;white-space:nowrap}
+  .b-green{background:var(--green-soft);color:var(--green)}
+  .b-amber{background:var(--amber-soft);color:var(--amber)}
+  .b-grey{background:var(--grey-soft);color:var(--muted)}
+  .b-purple{background:var(--accent-soft);color:var(--accent)}
+  .b-lawyer{background:#ffe9e0;color:var(--lawyer-dark)}
+  .langs3{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-top:14px;border-top:1px solid var(--line)}
+  .lang-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .text{white-space:pre-wrap;font-size:12.5px;color:#444;background:#fbfaf7;border-radius:8px;padding:10px 12px}
+  .text mark{background:var(--amber-soft);color:var(--amber);border-radius:3px;padding:0 2px}
+  .no-disc{grid-column:1 / -1;font-size:13px;color:var(--lawyer-dark);background:#fff3ee;border-radius:8px;padding:10px 12px}
+  .empty{text-align:center;color:var(--muted);padding:60px 0}
+
+
+  dialog{border:0;border-radius:14px;padding:0;width:auto;max-width:92vw;background:none;box-shadow:none}
+  dialog::backdrop{background:rgba(20,20,30,.5)}
+  dialog img{max-width:92vw;max-height:88vh;border-radius:12px;display:block}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+  .toast.show{opacity:1}
+  @media (max-width:860px){.langs3,.editor{grid-template-columns:1fr}}
+  @media (max-width:640px){.offer{grid-template-columns:1fr}}
+</style>
+<main>
+  <!-- ВИТРИНА -->
+  <section id="view-main">
+    <div class="top">
+      <h1>Офферы и дисклеймеры</h1>
+      <div class="top-actions">
+        <a class="btn" id="open-sheet" target="_blank" rel="noopener">Открыть таблицу ↗</a>
+      </div>
+    </div>
+    <div class="source" id="source"></div>
+
+    <div class="units" id="units">
+      <button data-u="">Все</button><button data-u="Daily">Daily</button><button data-u="Credits + Nasiya">Credits + Nasiya</button><button data-u="Partners">Partners</button>
+    </div>
+    <div class="bar">
+      <input id="q" placeholder="Поиск по офферу или тексту">
+      <div class="seg" id="status">
+        <button data-s="active">Действуют</button><button data-s="soon">Скоро</button><button data-s="ended">Завершились</button><button data-s="">Все</button>
+      </div>
+    </div>
+    <div id="list"></div>
+  </section>
+
+</main>
+
+<dialog id="viewer"><img alt="KV"></dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+// Снимок Google-таблицы «Офферы Uzum Bank» на 26.11.2026.
+// Используется, только если сервис не может прочитать таблицу напрямую.
+window.SNAPSHOT = {
+ date: "26.11.2026",
+ offers: [["Направление","Оффер","Юниты (Daily / Credits + Nasiya / Partners, через запятую)","Суть оффера","Бренд-рамка","Сообщение","Перевод на узб","перевод на анг","Старт","Окончание","Тип дисклеймера (см. вкладку «Шаблоны»)","Процент кешбэка","Макс. кешбэк в месяц, сум","Партнёр","Партнёр (UZ, с окончанием -da)","Можно продлить","Условие продукта RU","Условие продукта UZ","Условие продукта EN","KV (ссылка на картинку)","Свой дисклеймер RU (если нет типа; можно с блоками {организатор} и т.п.)","Свой дисклеймер UZ","Свой дисклеймер EN","Оферта (ссылка)","Статус своего дисклеймера"],["Daily banking — База","P2P между Uzum","Daily","Переводы между картами Uzum бесплатны навсегда","Оформите бесплатную\nкарту Uzum всей  семье и друзьям \n\nБольше 7 000 000 карт Uzum","Переводы между картами Uzum бесплатны навсегда\n\nДелайте переводы между картами Uzum и никогда не платите комисиию","Uzum kartalar o‘rtasida o‘tkazmalar — doim bepul\n\nUzum kartalari oʻrtasida pul oʻtkazing va hech qachon komissiya toʻlamang ","Transfers between Uzum cards — always free\n\n\nTransfer money between Uzum cards and never pay a fee","","","Продукт банка","","","","","","Комиссия 0% за переводы между картами Uzum.","Uzum kartalari oʻrtasidagi pul oʻtkazmalari uchun komissiya – 0%.","0% fee for transfers between Uzum cards."],["","ATM","Daily","Бесплатное снятие наличных до 10 млн сум в банкоматах Uzum Bank","Платите/пользуйтесь только картой Uzum. Так дешевле. ","Бесплатное снятие наличных до 10 млн сум в банкоматах Uzum Bank","Uzum Bank bankomatlarida 10 mln so‘mgacha bepul naqd pul yechish","Free cash withdrawals up to 10 mln UZS from Uzum Bank ATMs"],["","Коммуналка (с 1 августа)","Daily","Кешбэк 3% на свет, воду, газ, интернет и мобильную связь","","Кешбэк 3% на свет, воду, газ, интернет и мобильную связь","Elektr energiyasi, suv, gaz, internet va mobil aloqa uchun 3% keshbek\n","3% cashback on electricity, water, gas, internet and mobile bills\n","","","Кешбэк по категории","","100000"],["","Market","Daily","Скидки до 30% в Uzum Market с картой Uzum","","Скидки до 30% в Uzum Market с картой Uzum","Uzum Market'da Uzum karta bilan to‘laganda 30% gacha chegirmalar\n","Up to 30% discount when paying with Uzum card in the Uzum Market"],["","Korzinka","Daily, Partners","Кешбэк 7% на каждую покупку с картой Uzum в Корзинке / Korzinka Go","","Кешбэк 7% на каждую покупку с картой Uzum \nв Корзинке / Korzinka Go","Korzinka / Korzinka Goʼda Uzum karta bilan har bir xarid uchun 7% keshbek","7% cashback on every purchase with your Uzum card at Korzinka / Korzinka Go","02.09.2026","30.11.2026","Кешбэк у партнёра — акция","7","100000","Korzinka/Korzinka Go","Korzinka/Korzinka Goʼda","да","","","","kv/korzinka.jpg"],["","Costa Coffe","Daily, Partners","Кешбэк 10% на всё","","Кешбэк 10% на всё\n\nОплатите пластиковой\nкартой Uzum","Barchasiga 10% Keshbek \n\nUzum plastik kartasi\nbilan to‘lang","","","","Скидки у партнёров"],[],["","Кешбэки / партнёры","","","Кешбэк реальными деньгами, сразу придёт на карту Uzum"],["Daily banking — Привлелегии","АТТО","Daily","Поездки по 800 сум по карте Uzum с учётом кешбэка","Держим цены (до ноября)","Поездки по 800 сум по карте Uzum с учётом кешбэка\n\n","Metro va avtobuslarda keshbek hisobiga 800 so‘mlik safarlar","Metro and bus rides for 800 UZS, including cashback","","","Привилегии"],["","ATM","Daily","Бесплатное снятие до 2 млн в любых банкоматах","","Бесплатное снятие до 2 млн в любых банкоматах","Boshqa banklar bankomatlaridan 2 mln so‘mgacha komissiyasiz naqd pul yechish","Commission-free cash withdrawals up to 2 mln UZS from other banks’ ATMs\r","","","Привилегии"],["","P2P","Daily","Бесплатные переводы до 2 млн на Uzcard и Humo","","Бесплатные переводы до 2 млн на Uzcard и Humo","Uzcard va Humo kartalariga 2 mln so‘mgacha bepul o‘tkazmalar\n","Free transfers of up to 2 mln UZS to Uzcard and Humo \n","","","Привилегии"],["","Tezkor","Daily","Бесплатная доставка","","Бесплатная доставка","Bepul yetkazib berish","Free delivery","","","Привилегии"],["BNLP","NASIYA:\nоффер на тейбтентах в партнерских точках","Credits + Nasiya","Платите частями","","Платите частями","bo‘lib to‘lang","Pay in installments","","","Рассрочка"],[],[],[],[],["Credit","Кредит","Credits + Nasiya","Кредит от 10 до 100 млн сум: ответ за 1 минуту, без залога и поручителей","","Кредит:  \n- от 10 до 100 млн сум \n- ответ за 1 минуту \n- без залога и поручителей\n- с комфортным платежом ","Kredit:\n- 10 mln soʻmdan 100 mln soʻmgacha\n- javob 1 daqiqada\n- garovsiz va kafillarsiz\n- qulay toʻlov bilan","Loan:\n- from 10 million to 100 million UZS\n- a response in just 1 minute\n- no collateral or guarantors\n- comfortable monthly payments"],["","Микрозайм","Credits + Nasiya","Деньги до зарплаты. 30 дней без переплат","","Деньги до зарплаты. 30 дней без переплат ","Maoshgacha pul. 30 kun ortiqcha to‘lovlarsiz","Money before payday. 30 days with no overpayment"],["","Два продукта (кредит + микрозайм) ","Credits + Nasiya","Нужны деньги — это в Uzum Bank","","Нужны деньги — это в Uzum Bank ","Pul kerakmi? Yechim — Uzum Bank’da","Need money? Uzum Bank is here"],[],[],[],["Insurance"],[],[],[],[],[],["Co Promo","Кешбэк у партнеров","Partners","Кешбэк до 10% при оплате картой Uzum — пластиковой или в приложении","","Кешбэк до 10% при оплате картой Uzum — пластиковой или в приложении","Uzum karta — plastik yoki ilova orqali to‘lov qilganda 10% gacha keshbek\n","Up to 10% cashback when paying with your Uzum Card — physical or in-app","","","Партнёры: кешбэк и рассрочка"]],
+ templates: [["Тип дисклеймера","Когда использовать / какие параметры заполнить в Листе 1","RU","UZ","EN","Статус","Согласовал","Дата согласования"],["Кешбэк у партнёра — акция","Повышенный кешбэк у одного партнёра на срок. Нужны: Старт, Окончание, Процент, Макс. кешбэк, Партнёр, Партнёр (UZ), Продление","Повышенный кешбэк {процент} при оплате покупок в {партнёр} банковской картой Uzum. Максимальный размер кешбэка — {макс_кешбэк} в месяц. Акция действует {срок_акции}{продление}. {ограничения} {условия_акции} {организатор}","{партнёр_uz} Uzum bank kartasi bilan xaridlarga toʻlov qilganda {процент} oshirilgan keshbek taqdim etiladi. Keshbekning maksimal miqdori — oyiga {макс_кешбэк}. Aksiya {срок_акции} amal qiladi{продление}. {ограничения} {условия_акции} {организатор}","An increased cashback rate of {процент} applies to purchases paid for with an Uzum bank card at {партнёр}. The maximum cashback amount is {макс_кешбэк} per month. The promotion is valid {срок_акции}{продление}. {ограничения} {условия_акции} {организатор}","На согласовании"],["Кешбэк по категории","Кешбэк на категорию платежей без конкретного партнёра. Нужен: Макс. кешбэк","Кешбэк предоставляется в рамках Акции. Максимальный размер кешбэка — {макс_кешбэк} в месяц. {организатор} {подробности}","Keshbek aksiya doirasida taqdim etiladi. Keshbekning maksimal miqdori — oyiga {макс_кешбэк}. {организатор} {подробности}","Cashback is provided as part of the Promotion. The maximum cashback amount is {макс_кешбэк} per month. {организатор} {подробности}","На согласовании"],["Скидки у партнёров","Скидки/кешбэк у партнёров, условия — в оферте. Параметры не нужны","Скидки предоставляются в рамках акции. Период и размер скидок определяются индивидуально для каждого партнёра, подробности — в оферте. {ограничения}","Chegirmalar aksiya doirasida taqdim etiladi. Chegirmalarning amal qilish muddati va miqdori har bir hamkor uchun alohida belgilanadi. Batafsil maʼlumot ofertada keltirilgan. {ограничения}","Discounts are provided as part of the promotional campaign. The duration and amount of discounts are determined individually for each partner. Details are available in the offer. {ограничения}","На согласовании"],["Продукт банка","Условие продукта + банк + подробности. Нужны: Условие RU / UZ / EN","{условие} {банк} {подробности}","{условие} {банк} {подробности}","{условие} {банк} {подробности}","На согласовании"],["Рассрочка","Рассрочка Uzum Nasiya. Параметры не нужны","{банк} Условия предоставления рассрочки могут изменяться. {подробности}","{банк} Nasiya shartlari oʻzgarishi mumkin. {подробности}","","На согласовании"],["Партнёры: кешбэк и рассрочка","Общий оффер по партнёрам с кешбэком и рассрочкой. Параметры не нужны","{банк} Количество партнёров ограничено. Условия предоставления рассрочки и размер кешбэка могут изменяться. {подробности}","{банк} Hamkorlar soni cheklangan. Nasiya shartlari va keshbek miqdori oʻzgarishi mumkin. {подробности}","","На согласовании"],["Привилегии","Офферы из подписки на привилегии. Параметры не нужны","{условия_привилегий}","{условия_привилегий}","{условия_привилегий}","На согласовании"]],
+ blocks: [["Блок (пишется в шаблоне в фигурных скобках)","Что это","RU","UZ","EN"],["банк","Банк и лицензия","АО «Uzum Bank», лицензия № 88 от 20.01.2026.","“Uzum Bank” AJ, 20.01.2026 yildagi 88-sonli litsenziya.","Uzum Bank JSC, License No. 88 dated January 20, 2026."],["организатор","Организатор акции","Организатор: АО «Uzum Bank», лицензия № 88 от 20.01.2026.","Tashkilotchi: “Uzum Bank” AJ, 20.01.2026 yildagi 88-sonli litsenziya.","Organizer: Uzum Bank JSC, License No. 88 dated January 20, 2026."],["ограничения","Ограничения","Имеются ограничения.","Cheklovlar mavjud.","Restrictions apply."],["условия_акции","Ссылка на условия акции","Подробные условия акции: uzumbank.uz/ru/documents.","Aksiyaning batafsil shartlari: uzumbank.uz/uz/documents.","Full terms and conditions of the promotion: uzumbank.uz/en/documents."],["условия_привилегий","Ссылка на условия привилегий","Подробные условия акций и подписки на привилегии: uzumbank.uz/ru/documents.","Aksiya va imtiyozlarga obuna shartlari haqida batafsil maʼlumot: uzumbank.uz/uz/documents.","Detailed terms of the promotion and the privileges subscription: uzumbank.uz/en/documents."],["подробности","Где узнать подробности","Подробности на сайте uzumbank.uz/ru или в мобильном приложении Uzum Bank.","Batafsil maʼlumotlar uzumbank.uz/uz saytida yoki Uzum Bank mobil ilovasida keltirilgan.","For more details, visit uzumbank.uz/en or use the Uzum Bank mobile app."]]
+};
+
+</script>
+<script>
+const SHEET_ID='13uiIS20C6qUNq--w6KXTYY7vmGXH7pAQJlsHyTiH7Zg';
+const SHEET_URL=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit`;
+const TABS={offers:'Лист1',templates:'Шаблоны',blocks:'Блоки'};
+const LANGS=['ru','uz','en'], LN={ru:'RU',uz:'UZ',en:'EN'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function copyText(t){try{return copyText(t).catch(()=>fallbackCopy(t))}catch(e){fallbackCopy(t);return Promise.resolve()}}
+function fallbackCopy(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
+function twoStep(key,msg){const now=Date.now();if(twoStep.k===key&&now-twoStep.t<4000){twoStep.k=null;return true}twoStep.k=key;twoStep.t=now;toast(msg+' Нажмите ещё раз, чтобы подтвердить.');return false}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2200)}
+const colLetter=i=>{let s='';i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
+
+/* ---------- загрузка таблицы ---------- */
+function parseCSV(text){
+  const rows=[];let row=[],f='',q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){f+='"';i++} else q=false } else f+=c }
+    else if(c==='"') q=true;
+    else if(c===','){row.push(f);f=''}
+    else if(c==='\n'){row.push(f);rows.push(row);row=[];f=''}
+    else if(c!=='\r') f+=c;
+  }
+  if(f||row.length){row.push(f);rows.push(row)}
+  return rows;
+}
+async function fetchTab(name){
+  const url=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&range=A1:Y400&sheet=${encodeURIComponent(name)}`;
+  const r=await fetch(url,{cache:'no-store'});
+  if(!r.ok) throw new Error(r.status);
+  const t=await r.text();
+  if(t.trim().startsWith('<')) throw new Error('нет доступа');
+  return parseCSV(t);
+}
+let DATA=null, SOURCE='';
+async function load(){
+  try{
+    const [offers,templates,blocks]=await Promise.all([fetchTab(TABS.offers),fetchTab(TABS.templates),fetchTab(TABS.blocks)]);
+    DATA=build({offers,templates,blocks}); SOURCE='live';
+  }catch(e){
+    DATA=build(window.SNAPSHOT); SOURCE='snapshot';
+  }
+  renderSource(); render(); renderLawyer();
+}
+
+/* ---------- модель: колонки ищем по началу заголовка ---------- */
+function headerIndex(head){
+  const find=(...names)=>{ for(const n of names){ const i=head.findIndex(h=>(h||'').trim().toLowerCase()===n.toLowerCase()); if(i>=0) return i }
+    for(const n of names){ const i=head.findIndex(h=>(h||'').trim().toLowerCase().startsWith(n.toLowerCase())); if(i>=0) return i } return -1 };
+  return {group:find('Направление'),name:find('Оффер'),units:find('Юниты'),essence:find('Суть оффера'),msg:find('Сообщение'),
+    start:find('Старт'),end:find('Окончание'),type:find('Тип дисклеймера'),percent:find('Процент кешбэка'),max:find('Макс. кешбэк'),
+    partner:find('Партнёр'),partnerUz:find('Партнёр (UZ'),extend:find('Можно продлить'),
+    condRu:find('Условие продукта RU'),condUz:find('Условие продукта UZ'),condEn:find('Условие продукта EN'),kv:find('KV'),
+    ownRu:find('Свой дисклеймер RU'),ownUz:find('Свой дисклеймер UZ'),ownEn:find('Свой дисклеймер EN'),
+    offerDoc:find('Оферта'),ownStatus:find('Статус своего')};
+}
+function build(src){
+  const H=headerIndex(src.offers[0]||[]);
+  const get=(r,k)=>H[k]>=0?String(r[H[k]]??'').trim():'';
+  const offers=[]; let group='';
+  src.offers.slice(1).forEach((r,i)=>{
+    if(!r||!r.length) return;
+    if(get(r,'group')) group=get(r,'group').replace('Привлелегии','Привилегии');
+    const name=get(r,'name'), units=get(r,'units'), essence=get(r,'essence');
+    if(!name||(!units&&!essence)) return;           // служебные строки и заголовки групп пропускаем
+    offers.push({row:i+2,group,name:name.replace(/\s*\n.*/s,'').replace(/:$/,''),
+      units:units.split(',').map(s=>s.trim()).filter(Boolean),essence,msg:get(r,'msg'),
+      start:toISO(get(r,'start')),end:toISO(get(r,'end')),type:get(r,'type'),
+      percent:get(r,'percent'),max:get(r,'max'),partner:get(r,'partner'),partnerUz:get(r,'partnerUz'),extend:get(r,'extend').toLowerCase()==='да',
+      cond:{ru:get(r,'condRu'),uz:get(r,'condUz'),en:get(r,'condEn')},kv:get(r,'kv'),
+      own:{ru:get(r,'ownRu'),uz:get(r,'ownUz'),en:get(r,'ownEn')},offerDoc:get(r,'offerDoc'),ownStatus:get(r,'ownStatus'),
+      ownCol:H.ownRu});
+  });
+  const templates={};
+  src.templates.slice(1).forEach(r=>{ if(r&&r[0]) templates[r[0].trim()]={hint:r[1]||'',ru:r[2]||'',uz:r[3]||'',en:r[4]||'',status:(r[5]||'').trim(),by:r[6]||'',date:r[7]||''} });
+  const blocks={};
+  src.blocks.slice(1).forEach(r=>{ if(r&&r[0]) blocks[r[0].trim()]={label:r[1]||'',ru:r[2]||'',uz:r[3]||'',en:r[4]||''} });
+  return {offers,templates,blocks};
+}
+function toISO(s){
+  if(!s) return '';
+  let m=s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/); if(m) return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
+  m=s.match(/^(\d{4})-(\d{2})-(\d{2})/); if(m) return m[0];
+  m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); if(m) return `${m[3]}-${m[1].padStart(2,'0')}-${m[2].padStart(2,'0')}`;
+  return '';
+}
+
+/* ---------- сборка дисклеймера ---------- */
+const MONTHS={
+  ru:['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],
+  uz:['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'],
+  en:['January','February','March','April','May','June','July','August','September','October','November','December']};
+function money(l,v){
+  const n=Number(String(v).replace(/[^\d.]/g,'')); if(!v||!isFinite(n)) return null;
+  const s=String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,l==='en'?',':' ');
+  return l==='ru'?`${s} сум`:l==='uz'?`${s} soʻm`:`${s} UZS`;
+}
+function period(l,start,end){
+  if(!start||!end) return null;
+  const [y1,m1,d1]=start.split('-').map(Number),[y2,m2,d2]=end.split('-').map(Number),M=MONTHS[l],same=y1===y2;
+  if(l==='ru') return same?`с ${d1} ${M[m1-1]} по ${d2} ${M[m2-1]} ${y2} года`:`с ${d1} ${M[m1-1]} ${y1} года по ${d2} ${M[m2-1]} ${y2} года`;
+  if(l==='uz') return same?`${y1}-yil ${d1}-${M[m1-1]}dan ${d2}-${M[m2-1]}gacha`:`${y1}-yil ${d1}-${M[m1-1]}dan ${y2}-yil ${d2}-${M[m2-1]}gacha`;
+  return same?`from ${M[m1-1]} ${d1} to ${M[m2-1]} ${d2}, ${y2}`:`from ${M[m1-1]} ${d1}, ${y1} to ${M[m2-1]} ${d2}, ${y2}`;
+}
+const EXTEND={ru:' (с возможностью продления)',uz:' (uzaytirish imkoniyati bilan)',en:' (with the possibility of extension)'};
+/* Параметры оффера, которые можно вставить в текст */
+const PARAMS={
+  'процент':{label:'процент кешбэка',get:(o,l)=>o.percent?`${String(o.percent).replace('%','')}%`:null},
+  'макс_кешбэк':{label:'макс. кешбэк',get:(o,l)=>money(l,o.max)},
+  'срок_акции':{label:'сроки акции',get:(o,l)=>period(l,o.start,o.end)},
+  'партнёр':{label:'партнёр',get:(o,l)=>o.partner||null},
+  'партнёр_uz':{label:'партнёр (UZ)',get:(o,l)=>o.partnerUz||o.partner||null},
+  'продление':{label:'продление',get:(o,l)=>o.extend?EXTEND[l]:''},
+  'условие':{label:'условие продукта',get:(o,l)=>o.cond[l]||null},
+};
+function render1(tpl,o,l){
+  let t=(tpl||'').trim(); const missing=new Set();
+  for(const [k,b] of Object.entries(DATA.blocks)) t=t.split('{'+k+'}').join(b[l]||'');
+  for(const [k,p] of Object.entries(PARAMS)){ if(!t.includes('{'+k+'}')) continue; const v=p.get(o,l); if(v==null) missing.add(p.label); else t=t.split('{'+k+'}').join(v) }
+  (t.match(/\{[^{}]+\}/g)||[]).forEach(m=>{ if(!PARAMS[m.slice(1,-1)]) missing.add('неизвестный блок '+m) });
+  return {t,missing:[...missing]};
+}
+/* Откуда берётся дисклеймер: шаблон по типу или свой текст юриста */
+function discOf(o){
+  const own=LANGS.some(l=>o.own[l]);
+  if(own) return {src:'own',tpl:o.own,status:o.ownStatus||'Черновик'};
+  if(o.type&&DATA.templates[o.type]) return {src:'tpl',tpl:DATA.templates[o.type],status:DATA.templates[o.type].status||'Черновик',name:o.type};
+  return null;
+}
+const needsLawyer=o=>{const d=discOf(o);return !d||d.status!=='Согласовано'&&d.src==='own'};
+
+/* ---------- витрина ---------- */
+const today=()=>new Date().toISOString().slice(0,10);
+function status(o){ const t=today(); if(o.start&&o.start>t) return 'soon'; if(o.end&&o.end<t) return 'ended'; return 'active' }
+const fmt=d=>d?d.split('-').reverse().join('.'):'';
+function dates(o){ if(o.start&&o.end) return `${fmt(o.start)} — ${fmt(o.end)}`; if(o.start) return `с ${fmt(o.start)}`; if(o.end) return `до ${fmt(o.end)}`; return 'Бессрочно' }
+const ST={active:['Действует','b-green'],soon:['Скоро','b-purple'],ended:['Завершился','b-grey']};
+const DS={'Согласовано':'b-green','На согласовании':'b-amber','Черновик':'b-grey'};
+const ui={unit:LS.get('offers-unit')||'',status:'active'};
+
+function renderSource(){
+  $('open-sheet').href=SHEET_URL;
+  $('source').className='source'+(SOURCE==='snapshot'?' snap':'');
+  $('source').innerHTML=SOURCE==='live'
+    ?`Данные из Google-таблицы · загружены ${new Date().toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'})} <button class="link" id="reload">Обновить</button>`
+    :`Данные — снимок таблицы от ${esc(window.SNAPSHOT.date)}. Самые свежие тексты всегда в таблице. <button class="link hidden" id="reload">Обновить</button>`;
+  $('reload').onclick=load;
+}
+function render(){
+  const q=$('q').value.trim().toLowerCase();
+  const list=DATA.offers.filter(o=>(!ui.unit||o.units.includes(ui.unit))&&(!ui.status||status(o)===ui.status)&&
+    (!q||[o.name,o.group,o.essence,o.partner,...LANGS.map(l=>{const d=discOf(o);return d?render1(d.tpl[l],o,l).t:''})].join(' ').toLowerCase().includes(q)));
+  if(!list.length){$('list').innerHTML='<div class="empty">Ничего не нашлось</div>';return}
+  const groups=[...new Set(list.map(o=>o.group||'Без направления'))];
+  $('list').innerHTML=groups.map(g=>`<h2>${esc(g)}</h2>`+list.filter(o=>(o.group||'Без направления')===g).map(card).join('')).join('');
+  $('list').querySelectorAll('.offer').forEach(el=>{
+    const o=DATA.offers.find(x=>x.row==el.dataset.row);
+    el.querySelector('[data-kv]')?.addEventListener('click',()=>{$('viewer').querySelector('img').src=o.kv;$('viewer').showModal()});
+    el.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{
+      const d=discOf(o), l=b.dataset.copy; copyText(render1(d.tpl[l],o,l).t);
+      toast(d.status==='Согласовано'?'Скопировано':`Скопировано. Внимание: дисклеймер «${d.status.toLowerCase()}», юрист ещё не согласовал`);
+    });
+  });
+}
+function card(o){
+  const st=status(o), d=discOf(o);
+  const cols=d?LANGS.map(l=>{
+    const {t,missing}=render1(d.tpl[l],o,l);
+    return `<div><div class="lang-head"><b>Дисклеймер ${LN[l]}</b>${t?`<button class="btn" data-copy="${l}" ${missing.length?'disabled title="Не заполнено: '+esc(missing.join(', '))+'"':''}>Копировать</button>`:''}</div>
+      ${t?`<div class="text">${esc(t).replace(/\{[^{}]+\}/g,m=>`<mark>${m}</mark>`)}</div>${missing.length?`<div class="meta" style="color:var(--amber)">В таблице не заполнено: ${esc(missing.join(', '))}</div>`:''}`:`<div class="meta">Нет текста на ${LN[l]}</div>`}</div>`;
+  }).join(''):'';
+  return `<div class="offer ${st==='ended'?'ended':''}" data-row="${o.row}">
+    ${o.kv?`<button class="kv" data-kv title="Открыть KV"><img src="${esc(o.kv)}" alt="KV ${esc(o.name)}" loading="lazy"></button>`:`<div class="kv none">KV нет</div>`}
+    <div>
+      <div class="head">
+        <div><h3>${esc(o.name)}</h3>${o.essence?`<div class="essence">${esc(o.essence)}</div>`:''}
+          <div class="meta">${dates(o)} · ${o.units.join(', ')||'юнит не указан'}</div></div>
+        <div class="badges"><span class="badge ${ST[st][1]}">${ST[st][0]}</span>${d?`<span class="badge ${DS[d.status]||'b-grey'}" title="${d.src==='tpl'?'Шаблон: '+esc(d.name):'Свой текст юриста'}">${esc(d.status)}</span>`:''}</div>
+      </div>
+    </div>
+    ${d?`<div class="langs3">${cols}</div>`:`<div class="no-disc">Дисклеймера пока нет — юристы готовят текст.</div>`}
+  </div>`;
+}
+function seg(id,key,attr){
+  const bs=$(id).querySelectorAll('button');
+  bs.forEach(b=>b.onclick=()=>{ui[key]=b.dataset[attr]; if(key==='unit')LS.set('offers-unit',ui.unit); bs.forEach(x=>x.classList.toggle('on',x===b)); render()});
+  bs.forEach(x=>x.classList.toggle('on',x.dataset[attr]===ui[key]));
+}
+seg('units','unit','u'); seg('status','status','s');
+$('q').oninput=render;
+
+$('viewer').onclick=()=>$('viewer').close();
+load();
+</script>
+
+</body></html>

@@ -14,7 +14,7 @@
   ];
   var FONTS_BRAND = ['DOTSpektraTekstMod-Bold.woff2', 'DOTSpektraTekst-Medium.woff2', 'TTUzum-Regular.woff2', 'TTUzum-Medium.woff2', 'TTUzum-DemiBold.woff2'];
   var FONTS_BASE = [];
-  var CHROME_FILES = ['DOTSpektraTekst-Medium.woff2', 'DOTSpektraTekstMod-Bold.woff2', 'Rubik-Regular.ttf', 'TT-Uzum-DemiBold.ttf', 'TT-Uzum-Medium.ttf', 'TT-Uzum-Regular.ttf', 'icomoon.woff', 'uzumbank-logo-light.svg'];
+  var CHROME_FILES = ['DOTSpektraTekst-Medium.woff2', 'DOTSpektraTekstMod-Bold.woff2', 'Rubik-Regular.woff2', 'TT-Uzum-DemiBold.woff2', 'TT-Uzum-Medium.woff2', 'TT-Uzum-Regular.woff2', 'icomoon.woff', 'uzumbank-logo-light.svg'];
   var VPS = [[390, 'Телефон', 'smartphone'], [768, 'Планшет', 'tablet'], [1440, 'Десктоп', 'monitor']];
 
   /* ---------- иконки интерфейса ---------- */

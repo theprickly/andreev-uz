@@ -1,9 +1,9 @@
 @font-face{font-family:"DOT Spektra Tekst";font-weight:500;font-style:normal;font-display:swap;src:url("chrome/DOTSpektraTekst-Medium.woff2")}
 @font-face{font-family:"DOT Spektra Tekst Mod";font-weight:700;font-style:normal;font-display:swap;src:url("chrome/DOTSpektraTekstMod-Bold.woff2")}
-@font-face{font-family:"TT Uzum Regular";font-weight:400;font-style:normal;font-display:swap;src:url("chrome/TT-Uzum-Regular.ttf")}
-@font-face{font-family:"TT Uzum Medium";font-weight:400;font-style:normal;font-display:swap;src:url("chrome/TT-Uzum-Medium.ttf")}
-@font-face{font-family:"TT Uzum DemiBold";font-weight:400;font-style:normal;font-display:swap;src:url("chrome/TT-Uzum-DemiBold.ttf")}
-@font-face{font-family:"Rubik-Regular";font-weight:400;font-style:normal;font-display:swap;src:url("chrome/Rubik-Regular.ttf")}
+@font-face{font-family:"TT Uzum Regular";font-weight:400;font-style:normal;font-display:swap;src:url("chrome/TT-Uzum-Regular.woff2") format("woff2")}
+@font-face{font-family:"TT Uzum Medium";font-weight:400;font-style:normal;font-display:swap;src:url("chrome/TT-Uzum-Medium.woff2") format("woff2")}
+@font-face{font-family:"TT Uzum DemiBold";font-weight:400;font-style:normal;font-display:swap;src:url("chrome/TT-Uzum-DemiBold.woff2") format("woff2")}
+@font-face{font-family:"Rubik-Regular";font-weight:400;font-style:normal;font-display:swap;src:url("chrome/Rubik-Regular.woff2") format("woff2")}
 @font-face{font-family:"icomoon";font-weight:400;font-style:normal;font-display:swap;src:url("chrome/icomoon.woff")}
 .uz-app.v-application a { cursor: pointer; }
 .uz-app * { font-family: Rubik-Regular; }

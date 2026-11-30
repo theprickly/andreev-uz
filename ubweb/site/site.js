@@ -13,6 +13,8 @@
       if (p) { if (on) { p.hidden = false; p.tabIndex = 0; } else { p.setAttribute('hidden', 'until-found'); p.removeAttribute('tabindex'); } }
     }
     if (focus) tab.focus();
+    /* на телефоне вкладки листаются строкой: выбранную показываем целиком */
+    if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: list.scrollLeft + tab.getBoundingClientRect().left - list.getBoundingClientRect().left - (list.clientWidth - tab.offsetWidth) / 2, behavior: 'smooth' });
   }
   // Поиск по странице (Ctrl+F) раскрывает вкладку с найденным текстом
   document.addEventListener('beforematch', function (e) {

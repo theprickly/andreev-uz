@@ -14,6 +14,7 @@
   ];
   var FONTS_BRAND = ['DOTSpektraTekstMod-Bold.woff2', 'DOTSpektraTekst-Medium.woff2', 'TTUzum-Regular.woff2', 'TTUzum-Medium.woff2', 'TTUzum-DemiBold.woff2'];
   var FONTS_BASE = [];
+var ICON_FILES = ['favicon.ico', 'apple-touch-icon.png', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
   var CHROME_FILES = ['DOTSpektraTekst-Medium.woff2', 'DOTSpektraTekstMod-Bold.woff2', 'Rubik-Regular.ttf', 'TT-Uzum-DemiBold.ttf', 'TT-Uzum-Medium.ttf', 'TT-Uzum-Regular.ttf', 'icomoon.woff', 'uzumbank-logo-light.svg'];
   var VPS = [[390, 'Телефон', 'smartphone'], [768, 'Планшет', 'tablet'], [1440, 'Десктоп', 'monitor']];
 
@@ -1249,7 +1250,7 @@
     var fonts = (p.settings.brandFonts !== false ? FONTS_BRAND : []).concat(FONTS_BASE);
     var chromeOn = pages.some(function (pg) { return pg.blocks.some(function (b) { return b.type === 'header' || b.type === 'footer'; }); });
     return 'index.html  → ' + (langs[0] || 'ru') + '/index.html\n' + langs.map(function (l) { return l + '/\n' + files.map(function (f) { return '  ' + f; }).join('\n'); }).join('\n') +
-      '\nassets/\n' + (chromeOn ? '  chrome.css\n  chrome/ (' + CHROME_FILES.length + ' файлов: шрифты и логотип шапки)\n' : '') + '  site.css\n  site.js\n  fonts/\n' + fonts.map(function (f) { return '    ' + f; }).join('\n') + '\n' + Object.keys(imgs).sort().map(function (f) { return '  ' + f; }).join('\n');
+      '\nfavicon.ico\nassets/\n  icons/ (' + ICON_FILES.length + ' файлов: favicon, иконки для iOS и Android)\n' + (chromeOn ? '  chrome.css\n  chrome/ (' + CHROME_FILES.length + ' файлов: шрифты и логотип шапки)\n' : '') + '  site.css\n  site.js\n  fonts/\n' + fonts.map(function (f) { return '    ' + f; }).join('\n') + '\n' + Object.keys(imgs).sort().map(function (f) { return '  ' + f; }).join('\n');
   }
   function assetDir(ref, p) { if (ref.indexOf('lib:') === 0) return 'img'; var a = (p || S.p).assets[ref.slice(3)]; return a && !/^image\//.test(a.type || '') ? 'docs' : 'img'; }
   function imgName(ref, p) {
@@ -1286,7 +1287,7 @@
     return '<!doctype html>\n<html lang="' + lang + '">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + esc(title) + '</title>\n' +
       (desc ? '<meta name="description" content="' + esc(desc) + '">\n' : '') + '<meta property="og:title" content="' + esc(title) + '">\n' + (desc ? '<meta property="og:description" content="' + esc(desc) + '">\n' : '') +
       '<meta property="og:locale" content="' + { ru: 'ru_RU', uz: 'uz_UZ', en: 'en_US' }[lang] + '">\n<meta property="og:type" content="website">\n' + alts + '\n' +
-      '<script>document.documentElement.classList.add("u-js")</script>\n' + (chrome ? '<link rel="stylesheet" href="' + P + 'assets/chrome.css">\n' : '') + '<link rel="stylesheet" href="' + P + 'assets/site.css">\n</head>\n<body class="u-body">\n<a class="u-skip" href="#main">' + SKIP[lang] + '</a>\n' + body + '\n<script src="' + P + 'assets/site.js" defer></script>\n</body>\n</html>\n';
+      '<link rel="icon" href="' + P + 'assets/icons/favicon.ico" sizes="16x16 32x32 48x48">\n<link rel="apple-touch-icon" href="' + P + 'assets/icons/apple-touch-icon.png">\n' + '<script>document.documentElement.classList.add("u-js")</script>\n' + (chrome ? '<link rel="stylesheet" href="' + P + 'assets/chrome.css">\n' : '') + '<link rel="stylesheet" href="' + P + 'assets/site.css">\n</head>\n<body class="u-body">\n<a class="u-skip" href="#main">' + SKIP[lang] + '</a>\n' + body + '\n<script src="' + P + 'assets/site.js" defer></script>\n</body>\n</html>\n';
   }
   function fetchBytes(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error('нет файла ' + url); return r.arrayBuffer(); }).then(function (b) { return new Uint8Array(b); }); }
   function buildSite(p, pages, opts) {
@@ -1303,6 +1304,7 @@
       CHROME_FILES.forEach(function (f) { jobs.push(fetchBytes(BASE + 'site/chrome/' + f).then(function (d) { files.push({ name: 'assets/chrome/' + f, data: d }); })); });
     }
     jobs.push(fetchBytes(BASE + 'site/site.js').then(function (d) { files.push({ name: 'assets/site.js', data: d }); }));
+    ICON_FILES.forEach(function (f) { jobs.push(fetchBytes(BASE + 'site/icons/' + f).then(function (d) { files.push({ name: 'assets/icons/' + f, data: d }); if (f === 'favicon.ico') files.push({ name: 'favicon.ico', data: d }); })); });
     (opts.brand ? FONTS_BRAND : []).concat(FONTS_BASE).forEach(function (f) { jobs.push(fetchBytes(BASE + 'site/fonts/' + f).then(function (d) { files.push({ name: 'assets/fonts/' + f, data: d }); })); });
     Object.keys(used).forEach(function (ref) {
       var name = 'assets/' + assetDir(ref, p) + '/' + used[ref];

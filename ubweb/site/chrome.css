@@ -18,7 +18,7 @@
 .uz-app .theme--light p { color: rgb(56, 56, 56); }
 .uz-app.v-application .white { background-color: rgb(255, 255, 255) !important; border-color: rgb(255, 255, 255) !important; }
 .uz-app.v-application .red { background-color: rgb(244, 67, 54) !important; border-color: rgb(244, 67, 54) !important; }
-.uz-app { box-sizing: border-box; overflow-y: scroll; text-size-adjust: 100%; word-break: normal; tab-size: 4; }
+.uz-app { box-sizing: border-box; text-size-adjust: 100%; word-break: normal; tab-size: 4; }
 .uz-app *,.uz-app ::after,.uz-app ::before { background-repeat: no-repeat; box-sizing: inherit; }
 .uz-app ::after,.uz-app ::before { text-decoration: inherit; vertical-align: inherit; }
 .uz-app * { padding: 0px; margin: 0px; }
@@ -32,7 +32,7 @@
 .uz-app [type="reset"],.uz-app [type="submit"],.uz-app button,.uz-app [type="button"] { appearance: button; }
 .uz-app button,.uz-app input,.uz-app select,.uz-app textarea { background-color: transparent; border-style: none; }
 .uz-app img { border-style: none; }
-.uz-app { font-size: 16px; overflow-x: hidden; text-rendering: optimizelegibility; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); }
+.uz-app { font-size: 16px; text-rendering: optimizelegibility; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); }
 .uz-app.v-application ol,.uz-app.v-application ul { padding-left: 24px; }
 .uz-app.v-application p { margin-bottom: 16px; }
 .uz-app.v-application .d-flex { display: flex !important; }
@@ -165,7 +165,7 @@
 .uz-app .v-sheet:not(.v-sheet--outlined) { box-shadow: rgba(0, 0, 0, 0.2) 0px 0px 0px 0px, rgba(0, 0, 0, 0.14) 0px 0px 0px 0px, rgba(0, 0, 0, 0.12) 0px 0px 0px 0px; }
 .uz-app.v-application .white { background-color: rgb(255, 255, 255) !important; border-color: rgb(255, 255, 255) !important; }
 .uz-app.v-application .red { background-color: rgb(244, 67, 54) !important; border-color: rgb(244, 67, 54) !important; }
-.uz-app { box-sizing: border-box; overflow-y: scroll; text-size-adjust: 100%; word-break: normal; tab-size: 4; }
+.uz-app { box-sizing: border-box; text-size-adjust: 100%; word-break: normal; tab-size: 4; }
 .uz-app *,.uz-app ::after,.uz-app ::before { background-repeat: no-repeat; box-sizing: inherit; }
 .uz-app ::after,.uz-app ::before { text-decoration: inherit; vertical-align: inherit; }
 .uz-app * { padding: 0px; margin: 0px; }
@@ -179,7 +179,7 @@
 .uz-app [type="reset"],.uz-app [type="submit"],.uz-app button,.uz-app [type="button"] { appearance: button; }
 .uz-app button,.uz-app input,.uz-app select,.uz-app textarea { background-color: transparent; border-style: none; }
 .uz-app img { border-style: none; }
-.uz-app { font-size: 16px; overflow-x: hidden; text-rendering: optimizelegibility; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); }
+.uz-app { font-size: 16px; text-rendering: optimizelegibility; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); }
 .uz-app.v-application ol,.uz-app.v-application ul { padding-left: 24px; }
 .uz-app.v-application p { margin-bottom: 16px; }
 .uz-app.v-application .d-flex { display: flex !important; }
@@ -213,7 +213,7 @@
 .uz-app .v-center { display: flex; align-items: center; }
 .uz-app .v-btn { text-transform: none !important; }
 .uz-app .theme--light p { color: rgb(56, 56, 56); }
-.uz-app .bankslar-root,.uz-app,.uz-app { background-color: rgb(4, 16, 13); }
+.uz-app .bankslar-root { background-color: rgb(4, 16, 13); }
 .uz-app .tmp[data-v-f50fa9bc] { background: rgb(255, 255, 255) !important; box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 20px !important; height: auto !important; }
 .uz-app [data-v-f50fa9bc] .v-toolbar__content { padding: 0px !important; height: auto !important; }
 .uz-app header[data-v-f50fa9bc] { box-shadow: none !important; }
@@ -417,7 +417,7 @@
 
 
 
-.uz-app /* конструктор: шапка в потоке страницы,.uz-app а не поверх неё */
+/* конструктор: шапка в потоке страницы, а не поверх неё */
 .uz-app {display:block!important;min-height:0!important;background:transparent!important}
 .uz-app .v-application--wrap {min-height:0!important;display:block!important}
 .uz-app header.v-app-bar--fixed {position:relative!important;transform:none!important;top:auto!important}

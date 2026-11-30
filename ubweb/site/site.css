@@ -679,4 +679,6 @@ html.u-large body{zoom:1.2}
 @media (max-width:599px){.u-hd__bar>.u-hd__cta.u-btn{min-height:44px;padding:0 16px;font-size:14px}.u-hd__bar>.u-hd__cta:has(.u-hd__cs) .u-hd__cl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.u-hd__bar>.u-hd__cta .u-hd__cs{display:inline}.u-hd__logo img{height:32px}}
 @media (max-width:374px){.u-hd__bar>.u-hd__cta{display:none}}
 @media (min-width:1200px){.u-hd:not(.u-hd--compact) .u-hd__panel{display:none!important}}
+/* полная шапка на 1216 px: русские пункты помещаются; переключатель и иконка не сжимаются, чтобы переполнение замечал fitHeaders */
+@media (min-width:1200px){.u-hd__bar{gap:12px}.u-hd__top{padding:0 10px}.u-hd__bar>.u-hd__lang,.u-hd__bar>.u-hd__icon{flex:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}

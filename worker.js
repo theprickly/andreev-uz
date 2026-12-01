@@ -20,12 +20,14 @@ const UA = 'andreev.uz podcast archive transfer (owner-initiated)';
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname === '/ubweb' || url.pathname.startsWith('/ubweb/')) {
+    /* /ubweb/ — конструктор, /ubweb2/ — его форк по дизайну арт-директора (2026). Пароль общий, замечания ревью раздельные. */
+    const ub = url.pathname.match(/^\/(ubweb2?)(\/|$)/);
+    if (ub) {
       const denied = await ubwebAuth(request, env);
       if (denied) return denied;
-      if (url.pathname.startsWith('/ubweb/api/')) {
+      if (url.pathname.startsWith('/' + ub[1] + '/api/')) {
         try {
-          const stub = env.UBWEB_REVIEW.get(env.UBWEB_REVIEW.idFromName('blocks'));
+          const stub = env.UBWEB_REVIEW.get(env.UBWEB_REVIEW.idFromName(ub[1] === 'ubweb2' ? 'blocks-v2' : 'blocks'));
           return await stub.fetch(request);
         } catch (error) {
           return json({ error: error.message || 'Внутренняя ошибка.' }, 500);
@@ -235,7 +237,7 @@ export class UbwebReview extends DurableObject {
 
   async fetch(request) {
     const url = new URL(request.url);
-    const route = url.pathname.replace(/^\/ubweb\/api\//, '');
+    const route = url.pathname.replace(/^\/ubweb2?\/api\//, '');
     if (request.method === 'GET' && route === 'review') return json(this.dump());
     if (request.method !== 'POST') return json({ error: 'Метод не поддерживается.' }, 405);
     let body;

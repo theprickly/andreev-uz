@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="154.992 147.88 54.3759 54.3759"><defs><filter xmlns="http://www.w3.org/2000/svg" id="filter12_di_110_13437" x="154.929" y="147.875" width="54.5024" height="54.6289" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+<feOffset dy="0.189683" />
+<feGaussianBlur stdDeviation="0.0316139" />
+<feComposite in2="hardAlpha" operator="out" />
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.8 0" />
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_110_13437" />
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_110_13437" result="shape" />
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+<feOffset dy="0.316139" />
+<feGaussianBlur stdDeviation="0.0948417" />
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1" />
+<feColorMatrix type="matrix" values="0 0 0 0 0.217591 0 0 0 0 0.555739 0 0 0 0 0 0 0 0 1 0" />
+<feBlend mode="normal" in2="shape" result="effect2_innerShadow_110_13437" />
+</filter>
+<linearGradient xmlns="http://www.w3.org/2000/svg" id="paint40_linear_110_13437" x1="182.18" y1="147.875" x2="165.718" y2="202.25" gradientUnits="userSpaceOnUse">
+<stop stop-color="#B4FF83" />
+<stop offset="1" stop-color="#55D701" />
+</linearGradient>
+</defs><g xmlns="http://www.w3.org/2000/svg" id="uzum-bank-logo-toggle">
+<rect x="154.992" y="147.88" width="54.3759" height="54.3759" rx="27.1879" fill="#7000FF" />
+<path id="uzum-toggle-general" d="M184.417 161.899C183.063 161.73 181.297 161.73 179.943 161.899V172.379H184.417V161.899ZM189.899 166.765V176.179C189.899 181.519 187.435 185.361 182.18 185.361C176.925 185.361 174.461 181.519 174.461 176.179V166.765C172.709 167.08 171.02 167.507 169.435 168.045V175.714C169.435 183.249 175.638 188.366 182.18 188.366C188.722 188.366 194.925 183.249 194.925 175.714V168.045C193.341 167.507 191.651 167.08 189.899 166.765Z" fill="white" />
+<g id="uzum-bank-shape" filter="url(#filter12_di_110_13437)">
+<path d="M182.18 147.875C197.195 147.875 209.368 160.047 209.368 175.062C209.368 190.077 197.195 202.25 182.18 202.25C167.164 202.25 154.992 190.077 154.992 175.062C154.992 160.047 167.165 147.875 182.18 147.875ZM182.183 151.882C179.08 151.882 176.12 152.493 173.416 153.599L163.485 163.531C160.186 166.83 160.186 170.272 163.485 173.571L167.147 177.232L160.667 183.712C164.095 192.233 172.436 198.249 182.183 198.25C185.285 198.25 188.245 197.639 190.949 196.533L200.881 186.601C204.18 183.302 204.18 179.86 200.881 176.561L197.219 172.899L203.698 166.419C200.271 157.899 191.93 151.882 182.183 151.882Z" fill="url(#paint40_linear_110_13437)" />
+</g>
+</g>
+</svg>

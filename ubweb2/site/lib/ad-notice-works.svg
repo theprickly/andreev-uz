@@ -1,0 +1,29 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="78" height="70.6886" viewBox="0 0 78 70.6886" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 2131327289" filter="url(#filter0_i_0_5)">
+<g id="Union">
+<path d="M43.3177 32.6926C45.7023 32.6926 47.6354 30.7595 47.6354 28.3749C47.6354 25.9903 45.7023 24.0572 43.3177 24.0572C40.9331 24.0572 39 25.9903 39 28.3749C39 30.7595 40.9331 32.6926 43.3177 32.6926Z" fill="url(#paint0_linear_0_5)"/>
+<path d="M45.017 3.51413C42.3739 -1.17138 35.6261 -1.17137 32.983 3.51413L0.90141 60.386C-1.69641 64.9912 1.63102 70.6886 6.91844 70.6886H71.0816C76.369 70.6886 79.6964 64.9912 77.0986 60.386L45.017 3.51413ZM39 6.90835L62.698 48.9184L54.526 57.8333L47.0667 53.5179L46.3207 40.8357C46.2073 38.907 45.7286 37.5158 44.103 36.4717L39 33.0965C38.0254 32.4705 36.6459 32.2315 35.1007 32.2315H31.0303C28.8439 32.2315 27.5954 33.0097 26.5258 34.9165L20.747 45.0867L26.3614 45.7175L29.094 47.279L19.8372 63.7802H6.91843L39 6.90835ZM42.4542 54.9657V63.7802H49.0747L52.1328 60.4441L42.4542 54.9657ZM42.2459 50.816L37.2413 47.9563L41.6618 40.0784L42.2459 50.816ZM30.784 44.2664L27.6908 42.5093L31.0303 36.4717H35.1007L30.784 44.2664ZM37.2729 54.9657V63.7802H25.7781L32.2618 52.2223L37.2729 54.9657Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint1_linear_0_5)"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_i_0_5" x="0" y="-0.274139" width="78" height="70.9627" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feMorphology radius="0.0609197" operator="erode" in="SourceAlpha" result="effect1_innerShadow_0_5"/>
+<feOffset dy="-0.274139"/>
+<feGaussianBlur stdDeviation="0.121839"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.1 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_0_5"/>
+</filter>
+<linearGradient id="paint0_linear_0_5" x1="39" y1="-24.1811" x2="39" y2="91.171" gradientUnits="userSpaceOnUse">
+<stop stop-color="#666666"/>
+<stop offset="1"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_5" x1="39" y1="-24.1811" x2="39" y2="91.171" gradientUnits="userSpaceOnUse">
+<stop stop-color="#666666"/>
+<stop offset="1"/>
+</linearGradient>
+</defs>
+</svg>

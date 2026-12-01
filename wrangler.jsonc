@@ -6,7 +6,7 @@
     "directory": "./",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/mave/api/*", "/ubweb", "/ubweb/*"]
+    "run_worker_first": ["/mave/api/*", "/ubweb", "/ubweb/*", "/ubweb2", "/ubweb2/*"]
   },
   "durable_objects": {
     "bindings": [{ "name": "UBWEB_REVIEW", "class_name": "UbwebReview" }]

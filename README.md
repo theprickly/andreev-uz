@@ -32,3 +32,4 @@
 - Проекты хранятся в браузере (IndexedDB), сервер не нужен. Закрыт от поисковиков (`X-Robots-Tag: noindex`).
 - Закрыт паролем (HTTP Basic) в `worker.js`: в коде хранится только SHA-256 от «логин:пароль». Сменить пароль — секрет `UBWEB_AUTH_SHA256` у Worker (`printf 'логин:пароль' | sha256sum`).
 - Ревью блоков дизайнерами: `/ubweb/review.html`. Замечания хранятся в Durable Object `UbwebReview` (SQLite, привязка `UBWEB_REVIEW` в `wrangler.jsonc`), API — `/ubweb/api/*` в `worker.js`, за тем же паролем.
+- `ubweb2/` — форк конструктора в дизайне арт-директора 2026 (andreev.uz/ubweb2/, тот же пароль). Подробности — `ubweb2/PROJECT_HANDOFF.md`.

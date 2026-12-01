@@ -787,3 +787,6 @@ html[data-theme="dark"] :is(.u-input,.u-tip__bubble,.u-doc__ic,.u-langmenu){back
 html[data-theme="dark"] .u-tip__bubble::before,html[data-theme="dark"] .u-tip__bubble::after{background:var(--u-inner);border-color:var(--u-inner)}
 html[data-theme="dark"] .u-plate--purple .u-calc__res{background:var(--u-plate)}
 html[data-theme="dark"] .u-callout--warning{background:rgba(255,184,0,.16)}
+/* сноска на фиолетовой плашке: полупрозрачная светлая пилюля вместо серой, иначе белый текст пропадает */
+.u-plate--purple .u-note,.u-plate--purple .u-card .u-note{background:rgba(255,255,255,.14);color:rgba(255,255,255,.88)}
+.u-cta--center .u-note{align-self:center}

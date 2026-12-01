@@ -247,10 +247,39 @@
       '<h2 class="h2" style="margin-bottom:14px">Создать</h2><div class="tpl-row">' +
       '<button class="tpl" data-act="new-home"><span class="tpl__ic tpl__ic--p">' + ui('home') + '</span><span><b>Главная uzumbank.uz</b><small>Шаблон и тестовая страница, RU · UZ · EN</small></span></button>' +
       '<button class="tpl" data-act="new-tpl"><span class="tpl__ic">' + ui('card') + '</span><span><b>Страница карты Uzum</b><small>uzumbank.uz/ru/card из 9 блоков</small></span></button>' +
+      '<button class="tpl" data-act="new-import"><span class="tpl__ic tpl__ic--p">' + ui('upload') + '</span><span><b>Страница с uzumbank.uz</b><small>Вставьте ссылку — соберём её из блоков 2026</small></span></button>' +
       '<button class="tpl" data-act="new-empty"><span class="tpl__ic">' + ui('plus') + '</span><span><b>Пустой проект</b><small>Одна пустая страница</small></span></button>' +
       '<button class="tpl" data-act="new-starter"><span class="tpl__ic">' + ui('file') + '</span><span><b>Шапка, первый экран и подвал</b><small>Заготовка для новой страницы</small></span></button></div>' +
       (cards ? '<h2 class="h2" style="margin-bottom:14px">Сохранённые</h2><div class="pj-grid">' + cards + '</div>' : '<div class="empty"><h2 class="h2">Начните с первого проекта</h2><p class="pj__meta">Проекты сохраняются в этом браузере автоматически. Чтобы перенести проект в другой браузер, скачайте его JSON и импортируйте там.</p></div>') +
       '</main>';
+  }
+  /* импорт страницы uzumbank.uz: Worker скачивает HTML, import.js раскладывает его на блоки 2026 */
+  function importPage(intoProject) {
+    confirmDlg('Страница с uzumbank.uz', 'Вставьте ссылку на страницу сайта. Текст, картинки, тарифы и вопросы разложим по блокам в новом дизайне. Результат — черновик: проверьте его перед выгрузкой.', 'Импортировать',
+      '<input class="inp" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="https://uzumbank.uz/ru/card/" aria-label="Ссылка на страницу" style="width:100%;margin-top:12px">').then(function (link) {
+      link = String(link || '').trim();
+      if (!link) return;
+      if (!/^https?:\/\//.test(link)) link = 'https://' + link.replace(/^\/+/, '');
+      toast('Загружаем страницу…');
+      fetch(BASE + 'api/import?url=' + encodeURIComponent(link), { credentials: 'same-origin' })
+        .then(function (r) { return r.json().catch(function () { return { error: 'Сервер ответил ' + r.status }; }); })
+        .then(function (j) {
+          if (j.error) { toast(j.error); return; }
+          if (window.UZIMPORT.isSPA(j.html)) { toast('Эта страница собирается скриптами в браузере, в её HTML нет текста. Импорт работает для страниц продуктов: карта, Apple Pay, кредит, вклады.'); return; }
+          var r = window.UZIMPORT.convert(j.html, j.url);
+          if (r.stats.blocks < 1) { toast('На странице не нашлось содержимого для блоков.'); return; }
+          var note = r.lang !== 'ru' ? ' Текст страницы (' + r.lang.toUpperCase() + ') записан в основной язык проекта.' : '';
+          if (intoProject) {
+            var pg = newPage(r.name, uniqueSlug(r.slug), r.blocks); pg.seoTitle = r.seoTitle || r.name; pg.seoDesc = r.seoDesc;
+            S.p.pages.push(pg); S.pageId = pg.id; S.sel = null; touch({ hard: true }); renderBarState();
+          } else {
+            var p = newProject(r.name, [newPage(r.name, 'index', r.blocks)]); p.pages[0].seoTitle = r.seoTitle || r.name; p.pages[0].seoDesc = r.seoDesc;
+            S.projects.push(p); DB.put(p).then(function () { location.hash = '#/p/' + p.id; });
+          }
+          toast('Собрано блоков: ' + r.stats.blocks + '. Картинки подгружаются с uzumbank.uz.' + note);
+        })
+        .catch(function () { toast('Не удалось загрузить страницу. Проверьте ссылку и интернет.'); });
+    });
   }
   function createProject(kind) {
     var p;
@@ -751,7 +780,7 @@
           '<button class="ibtn" data-pact="rename" data-id="' + pg.id + '" aria-label="Переименовать" title="Переименовать">' + ui('pencil') + '</button>' +
           '<button class="ibtn" data-pact="dup" data-id="' + pg.id + '" aria-label="Дублировать" title="Дублировать">' + ui('copy') + '</button>' +
           '<button class="ibtn ibtn--danger" data-pact="del" data-id="' + pg.id + '" aria-label="Удалить" title="Удалить"' + (S.p.pages.length < 2 ? ' disabled' : '') + '>' + ui('trash') + '</button></div>';
-      }).join('') + '<div style="display:flex;flex-direction:column;gap:8px;margin-top:12px"><button class="btn" data-act="page-new">' + ui('plus') + 'Новая страница</button><button class="btn btn--ghost" data-act="page-home">Страница из шаблона «Главная»</button><button class="btn btn--ghost" data-act="page-tpl">Страница из шаблона «Карта Uzum»</button></div>';
+      }).join('') + '<div style="display:flex;flex-direction:column;gap:8px;margin-top:12px"><button class="btn" data-act="page-new">' + ui('plus') + 'Новая страница</button><button class="btn btn--ghost" data-act="page-home">Страница из шаблона «Главная»</button><button class="btn btn--ghost" data-act="page-tpl">Страница из шаблона «Карта Uzum»</button><button class="btn btn--ghost" data-act="page-import">Страница с uzumbank.uz по ссылке</button></div>';
     }
     el.innerHTML = head + '</div><div class="pane__scroll">' + body + '</div>';
     if (keepId === 'bq') { var bq = document.getElementById('bq'); bq.focus(); bq.setSelectionRange(bq.value.length, bq.value.length); }
@@ -1033,6 +1062,7 @@
     if (act === 'new-home') return createProject('home');
     if (act === 'new-tpl') return createProject('tpl');
     if (act === 'new-starter') return createProject('starter');
+    if (act === 'new-import') return importPage(false);
     if (act === 'file-clear') { setFile(t.getAttribute('data-path'), ''); touch(); return; }
     if (act === 'rename') { var p = S.projects.filter(function (x) { return x.id === id; })[0]; confirmDlg('Переименовать проект', '', 'Сохранить', '<input class="inp" value="' + esc(p.name) + '" aria-label="Название">').then(function (v) { if (v && v.trim()) { p.name = v.trim(); p.updated = now(); DB.put(p).then(renderProjects); } }); return; }
     if (act === 'dup') { var p2 = clone(S.projects.filter(function (x) { return x.id === id; })[0]); p2.id = U.uid('p'); p2.name += ' — копия'; p2.updated = now(); S.projects.push(p2); DB.put(p2).then(renderProjects); return; }
@@ -1056,6 +1086,7 @@
     if (act === 'ins-before' || act === 'ins-after') { setInsert(blockIndex(S.sel) + (act === 'ins-after' ? 1 : 0)); return; }
     if (act === 'sel') { select(id, true); return; }
     if (act === 'page') { switchPage(id); return; }
+    if (act === 'page-import') return importPage(true);
     if (act === 'page-new' || act === 'page-tpl' || act === 'page-home') {
       var n = S.p.pages.length + 1, pg;
       if (act === 'page-tpl') { var tp = U.cardTemplate(); pg = newPage('Карта Uzum', uniqueSlug('card'), tp.blocks); pg.seoTitle = tp.seoTitle; pg.seoDesc = tp.seoDesc; }

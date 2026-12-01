@@ -25,6 +25,7 @@ export default {
     if (ub) {
       const denied = await ubwebAuth(request, env);
       if (denied) return denied;
+      if (url.pathname === '/ubweb2/api/import') return ubwebImport(url);
       if (url.pathname.startsWith('/' + ub[1] + '/api/')) {
         try {
           const stub = env.UBWEB_REVIEW.get(env.UBWEB_REVIEW.idFromName(ub[1] === 'ubweb2' ? 'blocks-v2' : 'blocks'));
@@ -217,6 +218,30 @@ async function transfer(d) {
   return json({ error: lastError || 'Не удалось перенести выпуск.', retry: true }, 503);
 }
 
+
+// Импорт страницы uzumbank.uz в конструктор 2026: GET /ubweb2/api/import?url=https://uzumbank.uz/ru/card/
+// Только https://uzumbank.uz и www.uzumbank.uz (хост проверяется и после каждого редиректа), только HTML, не больше 3 МБ.
+// Разбор на блоки — в браузере (ubweb2/import.js).
+const IMPORT_HOSTS = new Set(['uzumbank.uz', 'www.uzumbank.uz']);
+async function ubwebImport(url) {
+  let target;
+  try { target = new URL(url.searchParams.get('url') || ''); } catch (e) { return json({ error: 'Вставьте полную ссылку, например https://uzumbank.uz/ru/card/' }, 400); }
+  for (let hop = 0; hop < 4; hop++) {
+    if (target.protocol !== 'https:' || !IMPORT_HOSTS.has(target.hostname) || target.username || target.password || target.port) {
+      return json({ error: 'Импортировать можно только страницы uzumbank.uz.' }, 400);
+    }
+    const res = await fetch(target.href, { redirect: 'manual', headers: { 'User-Agent': 'Mozilla/5.0 (compatible; andreev.uz page builder import)', 'Accept': 'text/html' } });
+    if (res.status >= 300 && res.status < 400 && res.headers.get('location')) { target = new URL(res.headers.get('location'), target); continue; }
+    if (!res.ok) return json({ error: 'Страница ответила кодом ' + res.status + '.' }, 502);
+    if (!/text\/html/i.test(res.headers.get('content-type') || '')) return json({ error: 'По ссылке не HTML-страница.' }, 400);
+    const len = Number(res.headers.get('content-length') || 0);
+    if (len > 3e6) return json({ error: 'Страница слишком большая.' }, 413);
+    const html = await res.text();
+    if (html.length > 3e6) return json({ error: 'Страница слишком большая.' }, 413);
+    return json({ url: target.href, html });
+  }
+  return json({ error: 'Слишком много перенаправлений.' }, 508);
+}
 
 // Ревью блоков конструктора дизайнерами: /ubweb/api/*.
 // Одно хранилище (Durable Object на SQLite) на все комментарии. Доступ — тот же пароль, что у /ubweb/.

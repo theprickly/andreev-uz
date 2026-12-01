@@ -259,7 +259,9 @@
       '<input class="inp" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="https://uzumbank.uz/ru/card/" aria-label="Ссылка на страницу" style="width:100%;margin-top:12px">').then(function (link) {
       link = String(link || '').trim();
       if (!link) return;
-      if (!/^https?:\/\//.test(link)) link = 'https://' + link.replace(/^\/+/, '');
+      var m = link.match(/https?:\/\/[^\s"'<>«»]+/i) || link.match(/(?:www\.)?uzumbank\.uz[^\s"'<>«»]*/i);   // ссылку могли вставить вместе с текстом или в кавычках
+      if (m) link = m[0];
+      if (!/^https?:\/\//i.test(link)) link = 'https://' + link.replace(/^\/+/, '');
       toast('Загружаем страницу…');
       fetch(BASE + 'api/import?url=' + encodeURIComponent(link), { credentials: 'same-origin' })
         .then(function (r) { return r.json().catch(function () { return { error: 'Сервер ответил ' + r.status }; }); })

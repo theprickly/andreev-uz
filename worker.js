@@ -226,9 +226,13 @@ const IMPORT_HOSTS = new Set(['uzumbank.uz', 'www.uzumbank.uz']);
 async function ubwebImport(url) {
   let target;
   try { target = new URL(url.searchParams.get('url') || ''); } catch (e) { return json({ error: 'Вставьте полную ссылку, например https://uzumbank.uz/ru/card/' }, 400); }
+  const start = target.href;
   for (let hop = 0; hop < 4; hop++) {
+    if (target.protocol === 'http:' && IMPORT_HOSTS.has(target.hostname)) target.protocol = 'https:';   // http-ссылки на сайт банка — по https
     if (target.protocol !== 'https:' || !IMPORT_HOSTS.has(target.hostname) || target.username || target.password || target.port) {
-      return json({ error: 'Импортировать можно только страницы uzumbank.uz.' }, 400);
+      return json({ error: hop
+        ? 'uzumbank.uz перенаправил запрос на ' + target.host + target.pathname + ', а импортировать можно только страницы uzumbank.uz. Ссылка: ' + start
+        : 'Импортировать можно только страницы uzumbank.uz, а в ссылке ' + (target.host || target.href) + '.' }, 400);
     }
     const res = await fetch(target.href, { redirect: 'manual', headers: { 'User-Agent': 'Mozilla/5.0 (compatible; andreev.uz page builder import)', 'Accept': 'text/html' } });
     if (res.status >= 300 && res.status < 400 && res.headers.get('location')) { target = new URL(res.headers.get('location'), target); continue; }

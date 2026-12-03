@@ -9,7 +9,7 @@
     "run_worker_first": ["/mave/api/*", "/ubweb", "/ubweb/*", "/ubweb2", "/ubweb2/*"]
   },
   "durable_objects": {
-    "bindings": [{ "name": "UBWEB_REVIEW", "class_name": "UbwebReview" }]
+    "bindings": [{ "name": "UBWEB_REVIEW", "class_name": "UbwebReview" }, { "name": "UBWEB_PROJECTS", "class_name": "UbwebProjects" }]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["UbwebReview"] }]
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["UbwebReview"] }, { "tag": "v2", "new_sqlite_classes": ["UbwebProjects"] }]
 }

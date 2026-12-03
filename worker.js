@@ -26,6 +26,10 @@ export default {
       const denied = await ubwebAuth(request, env);
       if (denied) return denied;
       if (url.pathname === '/ubweb2/api/import') return ubwebImport(url);
+      if (url.pathname === '/ubweb2/api/projects' || url.pathname.startsWith('/ubweb2/api/projects/')) {
+        const stub = env.UBWEB_PROJECTS.get(env.UBWEB_PROJECTS.idFromName('projects-v2'));
+        return stub.fetch(request);
+      }
       if (url.pathname.startsWith('/' + ub[1] + '/api/')) {
         try {
           const stub = env.UBWEB_REVIEW.get(env.UBWEB_REVIEW.idFromName(ub[1] === 'ubweb2' ? 'blocks-v2' : 'blocks'));
@@ -297,5 +301,69 @@ export class UbwebReview extends DurableObject {
       comments: this.sql.exec('SELECT id, block, author, issue, rule, width, variant, resolved, created FROM comments ORDER BY id').toArray(),
       status: this.sql.exec('SELECT block, status, author, updated FROM status').toArray(),
     };
+  }
+}
+
+// Проекты конструктора 2026 на сервере: /ubweb2/api/projects*. Общее пространство: все, кто знает пароль, видят все проекты.
+// Проект без картинок — одна строка (лимит SQLite Durable Object ~2 МБ на строку), картинки — отдельными строками.
+// Версия проекта защищает от перезаписи: PUT с устаревшей версией получает 409, и браузер сохраняет свои правки копией.
+//   GET    /ubweb2/api/projects          — список { id, name, version, updated }
+//   GET    /ubweb2/api/projects/:id      — { project, version }, картинки собраны обратно
+//   PUT    /ubweb2/api/projects/:id      — { project, base, assets: { id: dataURL } } → { version } | 409 | 400 { missing }
+//   DELETE /ubweb2/api/projects/:id
+const PROJECT_ID = /^[A-Za-z0-9_-]{2,64}$/;
+const MAX_ROW = 1900 * 1024;
+export class UbwebProjects extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    this.sql = ctx.storage.sql;
+    this.sql.exec('CREATE TABLE IF NOT EXISTS projects (id TEXT PRIMARY KEY, name TEXT, version INTEGER NOT NULL, updated INTEGER NOT NULL, body TEXT NOT NULL)');
+    this.sql.exec('CREATE TABLE IF NOT EXISTS assets (pid TEXT NOT NULL, aid TEXT NOT NULL, data TEXT NOT NULL, PRIMARY KEY (pid, aid))');
+  }
+
+  async fetch(request) {
+    const url = new URL(request.url);
+    const m = url.pathname.match(/^\/ubweb2\/api\/projects(?:\/([^/]+))?\/?$/);
+    if (!m) return json({ error: 'Не найдено.' }, 404);
+    const id = m[1] ? decodeURIComponent(m[1]) : '';
+    if (id && !PROJECT_ID.test(id)) return json({ error: 'Неверный id проекта.' }, 400);
+    if (!id) {
+      if (request.method !== 'GET') return json({ error: 'Метод не поддерживается.' }, 405);
+      return json({ projects: this.sql.exec('SELECT id, name, version, updated FROM projects ORDER BY updated DESC').toArray() });
+    }
+    const row = this.sql.exec('SELECT version, updated, name, body FROM projects WHERE id = ?', id).toArray()[0];
+    if (request.method === 'GET') {
+      if (!row) return json({ error: 'Проект не найден.' }, 404);
+      const project = JSON.parse(row.body);
+      for (const a of this.sql.exec('SELECT aid, data FROM assets WHERE pid = ?', id)) if (project.assets && project.assets[a.aid]) project.assets[a.aid].data = a.data;
+      return json({ project, version: row.version });
+    }
+    if (request.method === 'DELETE') {
+      this.ctx.storage.transactionSync(() => { this.sql.exec('DELETE FROM projects WHERE id = ?', id); this.sql.exec('DELETE FROM assets WHERE pid = ?', id); });
+      return json({ ok: true });
+    }
+    if (request.method !== 'PUT') return json({ error: 'Метод не поддерживается.' }, 405);
+    let body;
+    try { body = await request.json(); } catch (e) { return json({ error: 'Нужен JSON.' }, 400); }
+    const p = body && body.project;
+    if (!p || p.id !== id || !Array.isArray(p.pages)) return json({ error: 'В запросе нет проекта.' }, 400);
+    const base = Number(body.base) || 0;
+    if (row && row.version !== base) return json({ error: 'Проект уже изменили на другом компьютере.', conflict: true, version: row.version, updated: row.updated, name: row.name }, 409);
+    const incoming = body.assets && typeof body.assets === 'object' ? body.assets : {};
+    const meta = p.assets && typeof p.assets === 'object' ? p.assets : {};
+    for (const k of Object.keys(meta)) if (meta[k]) delete meta[k].data;
+    const stored = new Set(this.sql.exec('SELECT aid FROM assets WHERE pid = ?', id).toArray().map((r) => r.aid));
+    const missing = Object.keys(meta).filter((k) => !stored.has(k) && typeof incoming[k] !== 'string');
+    if (missing.length) return json({ error: 'Не хватает картинок.', missing }, 400);
+    const text = JSON.stringify(p);
+    if (text.length > MAX_ROW) return json({ error: 'Проект слишком большой для сервера (' + Math.round(text.length / 1024) + ' КБ без картинок).' }, 413);
+    for (const k of Object.keys(incoming)) if (meta[k] && String(incoming[k]).length > MAX_ROW) return json({ error: 'Картинка «' + (meta[k].name || k) + '» больше 1,9 МБ.' }, 413);
+    const version = (row ? row.version : 0) + 1, updated = Date.now();
+    this.ctx.storage.transactionSync(() => {
+      this.sql.exec('INSERT INTO projects (id, name, version, updated, body) VALUES (?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET name = excluded.name, version = excluded.version, updated = excluded.updated, body = excluded.body', id, String(p.name || '').slice(0, 200), version, updated, text);
+      for (const k of Object.keys(incoming)) if (meta[k]) this.sql.exec('INSERT INTO assets (pid, aid, data) VALUES (?, ?, ?) ON CONFLICT(pid, aid) DO UPDATE SET data = excluded.data', id, k, String(incoming[k]));
+      for (const k of stored) if (!meta[k]) this.sql.exec('DELETE FROM assets WHERE pid = ? AND aid = ?', id, k);
+    });
+    return json({ version, updated });
   }
 }

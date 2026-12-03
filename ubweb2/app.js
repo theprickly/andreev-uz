@@ -71,11 +71,122 @@
     return {
       open: open,
       all: function () { return useLS ? Promise.resolve(lsAll()) : tx('projects', 'readonly', function (s) { return s.getAll(); }); },
-      put: function (p) { if (useLS) { var a = lsAll().filter(function (x) { return x.id !== p.id; }); a.push(p); try { lsSet(a); } catch (e) { return Promise.reject(e); } return Promise.resolve(); } return tx('projects', 'readwrite', function (s) { s.put(p); }); },
-      del: function (id) { if (useLS) { lsSet(lsAll().filter(function (x) { return x.id !== id; })); return Promise.resolve(); } return tx('projects', 'readwrite', function (s) { s.delete(id); }); },
+      put: function (p, remote) { if (!remote) setTimeout(function () { SYNC.touched(p.id); }, 0); if (useLS) { var a = lsAll().filter(function (x) { return x.id !== p.id; }); a.push(p); try { lsSet(a); } catch (e) { return Promise.reject(e); } return Promise.resolve(); } return tx('projects', 'readwrite', function (s) { s.put(p); }); },
+      del: function (id, remote) { if (!remote) SYNC.removed(id); if (useLS) { lsSet(lsAll().filter(function (x) { return x.id !== id; })); return Promise.resolve(); } return tx('projects', 'readwrite', function (s) { s.delete(id); }); },
       getMeta: function (k) { if (useLS) { try { return Promise.resolve(localStorage.getItem('uzb2-' + k)); } catch (e) { return Promise.resolve(mem.meta[k]); } } return tx('meta', 'readonly', function (s) { return s.get(k); }); },
       setMeta: function (k, v) { if (useLS) { try { localStorage.setItem('uzb2-' + k, v); } catch (e) { mem.meta[k] = v; } return Promise.resolve(); } return tx('meta', 'readwrite', function (s) { s.put(v, k); }); }
     };
+  })();
+
+
+  /* ---------- проекты на сервере: общее пространство, браузер — копия на случай пропажи связи ----------
+     Состояние синхронизации — отдельно от проектов (meta 'sync'): { id: { v: версия на сервере, rev: локальная правка, dirty, sent: [картинки на сервере] } }.
+     Проекты при этом остаются «чистыми»: «Скачать JSON» и копирование работают как раньше. */
+  var SYNC = (function () {
+    var API = BASE + 'api/projects', st = {}, del = [], timers = {}, busy = {}, again = {}, online = true, ready = false;
+    function persist() { return DB.setMeta('sync', JSON.stringify({ st: st, del: del })); }
+    function load() { return DB.getMeta('sync').then(function (v) { try { var o = JSON.parse(v || '{}'); st = o.st || {}; del = o.del || []; } catch (e) {} }); }
+    function S0(id) { return st[id] || (st[id] = { v: 0, rev: 0, dirty: false, sent: [] }); }
+    function state(t, err) { online = !err; if (S.p) setStatus(t, err); }
+    function req(method, url, body) {
+      return fetch(url, { method: method, credentials: 'same-origin', headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.status = r.status; return j; }); });
+    }
+    /* локальное сохранение: запоминаем правку и через полторы секунды отправляем */
+    function touched(id) {
+      var s = S0(id); s.rev++; s.dirty = true; persist();
+      clearTimeout(timers[id]); timers[id] = setTimeout(function () { push(id); }, 1500);
+    }
+    function removed(id) {
+      var s = st[id]; delete st[id];
+      if (s && s.v) { del.push(id); persist().then(flushDeletes); } else persist();
+    }
+    function flushDeletes() {
+      if (!del.length) return Promise.resolve();
+      var id = del[0];
+      return req('DELETE', API + '/' + encodeURIComponent(id)).then(function (j) {
+        if (j.status === 200 || j.status === 404) { del.shift(); return persist().then(flushDeletes); }
+      }).catch(function () {});
+    }
+    function hash(str) { var h = 5381; for (var i = 0; i < str.length; i++) h = (h * 33 + str.charCodeAt(i)) | 0; return String(h) + ':' + str.length; }
+    function bodyOf(p) { var b = JSON.parse(JSON.stringify(p)); Object.keys(b.assets || {}).forEach(function (k) { delete b.assets[k].data; }); return b; }
+    function local(id) { return S.projects.filter(function (x) { return x.id === id; })[0]; }
+    function push(id) {
+      var p = local(id), s = st[id];
+      if (!p || !s || !s.dirty) return Promise.resolve();
+      if (busy[id]) { again[id] = true; return busy[id]; }
+      var rev = s.rev, body = bodyOf(p), assets = {}, h = hash(JSON.stringify(body));
+      if (s.v && s.h === h) { s.dirty = false; if (S.p && S.p.id === id) state('Сохранено на сервере'); return persist(); }   // сохранили без изменений — серверу отправлять нечего
+      Object.keys(body.assets || {}).forEach(function (k) { if (s.sent.indexOf(k) < 0 && p.assets[k] && p.assets[k].data) assets[k] = p.assets[k].data; });
+      busy[id] = req('PUT', API + '/' + encodeURIComponent(id), { project: body, base: s.v, assets: assets }).then(function (j) {
+        if (j.status === 200) {
+          s.v = j.version; s.h = h; s.sent = Object.keys(body.assets || {}); if (s.rev === rev) s.dirty = false;
+          if (S.p && S.p.id === id) state(s.dirty ? 'Сохраняю…' : 'Сохранено на сервере');
+          return persist();
+        }
+        if (j.status === 400 && j.missing) { s.sent = s.sent.filter(function (k) { return j.missing.indexOf(k) < 0; }); again[id] = true; return; }
+        if (j.status === 409) return conflict(id);
+        if (j.status === 401 || j.status === 413 || j.status === 400) { state('Не сохранено на сервере: ' + (j.error || 'ошибка ' + j.status), true); return; }
+        throw new Error(j.status);
+      }).catch(function () { state('Сохранено в браузере, нет связи с сервером', true); }).then(function () {
+        delete busy[id];
+        if (again[id]) { delete again[id]; return push(id); }
+      });
+      return busy[id];
+    }
+    /* кто-то сохранил этот проект раньше: берём серверную версию, а свои правки сохраняем отдельной копией */
+    function conflict(id) {
+      var mine = JSON.parse(JSON.stringify(local(id)));
+      return req('GET', API + '/' + encodeURIComponent(id)).then(function (j) {
+        if (j.status !== 200) throw new Error(j.status);
+        mine.id = U.uid('p'); mine.name = mine.name + ' — правки с этого компьютера'; mine.updated = now();
+        replace(j.project, j.version);
+        S.projects.push(mine);
+        return DB.put(mine).then(function () {
+          toast('Проект «' + j.project.name + '» уже изменили на другом компьютере. Ваши правки сохранены отдельным проектом «' + mine.name + '».');
+          if (S.p && S.p.id === id) location.hash = '#/p/' + mine.id;
+        });
+      });
+    }
+    function replace(p, version) {
+      var i = S.projects.findIndex(function (x) { return x.id === p.id; });
+      if (i >= 0) S.projects[i] = p; else S.projects.push(p);
+      st[p.id] = { v: version, rev: 0, dirty: false, sent: Object.keys(p.assets || {}), h: hash(JSON.stringify(bodyOf(p))) };
+      if (S.p && S.p.id === p.id) { S.p = p; }
+      return DB.put(p, true);
+    }
+    /* при открытии: забираем новое с сервера, отправляем своё, переносим на сервер проекты, которых там ещё нет */
+    function pull() {
+      return req('GET', API).then(function (j) {
+        if (j.status !== 200 || !Array.isArray(j.projects)) throw new Error(j.status);
+        var server = {}, jobs = [], changed = false;
+        j.projects.forEach(function (x) { server[x.id] = x; });
+        j.projects.forEach(function (x) {
+          if (del.indexOf(x.id) >= 0) return;
+          var s = st[x.id], have = local(x.id);
+          if (have && s && s.dirty) { jobs.push(push(x.id)); return; }
+          if (!have || !s || s.v !== x.version) {
+            jobs.push(req('GET', API + '/' + encodeURIComponent(x.id)).then(function (r) { if (r.status === 200) { changed = true; return replace(r.project, r.version); } }));
+          }
+        });
+        S.projects.slice().forEach(function (p) {
+          if (server[p.id]) return;
+          var s = st[p.id];
+          if (s && s.v && !s.dirty) { changed = true; S.projects = S.projects.filter(function (x) { return x.id !== p.id; }); delete st[p.id]; jobs.push(DB.del(p.id, true)); return; }
+          S0(p.id).dirty = true; jobs.push(push(p.id));
+        });
+        return Promise.all(jobs).then(flushDeletes).then(persist).then(function () {
+          online = true; ready = true;
+          if (changed && !S.p) renderProjects();
+          if (changed && S.p && !local(S.p.id)) location.hash = '#/';
+        });
+      }).catch(function () { online = false; ready = true; if (!S.p) renderProjects(); });
+    }
+    function retry() { Object.keys(st).forEach(function (id) { if (st[id].dirty) push(id); }); flushDeletes(); }
+    window.addEventListener('online', retry);
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && !S.p) pull(); });
+    setInterval(function () { if (!online) retry(); }, 30000);
+    return { load: load, pull: pull, touched: touched, removed: removed, isOnline: function () { return online; }, isReady: function () { return ready; } };
   })();
 
   /* ---------- состояние ---------- */
@@ -161,7 +272,7 @@
     return DB.put(JSON.parse(JSON.stringify(p))).then(function () {
       var i = S.projects.findIndex(function (x) { return x.id === p.id; });
       if (i >= 0) S.projects[i] = p; else S.projects.push(p);
-      setStatus('Сохранено');
+      setStatus(SYNC.isOnline() ? 'Сохраняю…' : 'Сохранено в браузере, нет связи с сервером', !SYNC.isOnline());
     }).catch(function (e) { setStatus('Не сохранено: ' + (e && e.name === 'QuotaExceededError' ? 'нет места в браузере' : 'ошибка'), true); });
   }
   function setStatus(t, err) { S.status = t; var el = document.getElementById('st'); if (el) { el.textContent = t; el.classList.toggle('is-err', !!err); } }
@@ -243,14 +354,14 @@
         '<button class="ibtn ibtn--danger" data-act="del" data-id="' + p.id + '" aria-label="Удалить" title="Удалить">' + ui('trash') + '</button></div></article>';
     }).join('');
     $app.innerHTML = '<header class="top"><img class="top__logo" src="site/lib/logo-white.svg" alt="Uzum Bank"><span class="top__title">Конструктор страниц 2026</span></header>' +
-      '<main class="wrap"><div class="pj-head"><h1 class="h1">Ваши проекты</h1><div class="pj-actions"><label class="btn btn--l">' + ui('upload') + 'Импорт JSON<input type="file" accept="application/json,.json" class="sr" data-act="import"></label></div></div>' +
+      '<main class="wrap"><div class="pj-head"><div><h1 class="h1">Проекты команды</h1><p class="pj__meta">' + (SYNC.isOnline() ? 'Хранятся на сервере, видны всем, кто входит в конструктор.' : 'Нет связи с сервером: показаны проекты из этого браузера, изменения отправятся, когда связь появится.') + '</p></div><div class="pj-actions"><label class="btn btn--l">' + ui('upload') + 'Импорт JSON<input type="file" accept="application/json,.json" class="sr" data-act="import"></label></div></div>' +
       '<h2 class="h2" style="margin-bottom:14px">Создать</h2><div class="tpl-row">' +
       '<button class="tpl" data-act="new-home"><span class="tpl__ic tpl__ic--p">' + ui('home') + '</span><span><b>Главная uzumbank.uz</b><small>Шаблон и тестовая страница, RU · UZ · EN</small></span></button>' +
       '<button class="tpl" data-act="new-tpl"><span class="tpl__ic">' + ui('card') + '</span><span><b>Страница карты Uzum</b><small>uzumbank.uz/ru/card из 9 блоков</small></span></button>' +
       '<button class="tpl" data-act="new-import"><span class="tpl__ic tpl__ic--p">' + ui('upload') + '</span><span><b>Страница с uzumbank.uz</b><small>Вставьте ссылку — соберём её из блоков 2026</small></span></button>' +
       '<button class="tpl" data-act="new-empty"><span class="tpl__ic">' + ui('plus') + '</span><span><b>Пустой проект</b><small>Одна пустая страница</small></span></button>' +
       '<button class="tpl" data-act="new-starter"><span class="tpl__ic">' + ui('file') + '</span><span><b>Шапка, первый экран и подвал</b><small>Заготовка для новой страницы</small></span></button></div>' +
-      (cards ? '<h2 class="h2" style="margin-bottom:14px">Сохранённые</h2><div class="pj-grid">' + cards + '</div>' : '<div class="empty"><h2 class="h2">Начните с первого проекта</h2><p class="pj__meta">Проекты сохраняются в этом браузере автоматически. Чтобы перенести проект в другой браузер, скачайте его JSON и импортируйте там.</p></div>') +
+      (cards ? '<h2 class="h2" style="margin-bottom:14px">Сохранённые</h2><div class="pj-grid">' + cards + '</div>' : '<div class="empty"><h2 class="h2">Начните с первого проекта</h2><p class="pj__meta">Проекты сохраняются на сервере автоматически и открываются с любого компьютера всем, кто входит в конструктор.</p></div>') +
       '</main>';
   }
   /* импорт страницы uzumbank.uz: Worker скачивает HTML, import.js раскладывает его на блоки 2026 */
@@ -1069,7 +1180,7 @@
     if (act === 'rename') { var p = S.projects.filter(function (x) { return x.id === id; })[0]; confirmDlg('Переименовать проект', '', 'Сохранить', '<input class="inp" value="' + esc(p.name) + '" aria-label="Название">').then(function (v) { if (v && v.trim()) { p.name = v.trim(); p.updated = now(); DB.put(p).then(renderProjects); } }); return; }
     if (act === 'dup') { var p2 = clone(S.projects.filter(function (x) { return x.id === id; })[0]); p2.id = U.uid('p'); p2.name += ' — копия'; p2.updated = now(); S.projects.push(p2); DB.put(p2).then(renderProjects); return; }
     if (act === 'json') { exportJSON(S.projects.filter(function (x) { return x.id === id; })[0]); return; }
-    if (act === 'del') { var p3 = S.projects.filter(function (x) { return x.id === id; })[0]; confirmDlg('Удалить проект?', '«' + p3.name + '» будет удалён из этого браузера. Если нужен, сначала скачайте JSON.', 'Удалить').then(function (ok) { if (ok) DB.del(id).then(function () { S.projects = S.projects.filter(function (x) { return x.id !== id; }); renderProjects(); }); }); return; }
+    if (act === 'del') { var p3 = S.projects.filter(function (x) { return x.id === id; })[0]; confirmDlg('Удалить проект?', '«' + p3.name + '» будет удалён с сервера для всех, кто входит в конструктор. Если нужен, сначала скачайте JSON.', 'Удалить').then(function (ok) { if (ok) DB.del(id).then(function () { S.projects = S.projects.filter(function (x) { return x.id !== id; }); renderProjects(); }); }); return; }
     if (!S.p) return;
     var oact = t.getAttribute('data-oact');
     if (oact) { blockAct(oact, id); return; }
@@ -1391,8 +1502,9 @@
     window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', route);
-  DB.open().then(function () { return DB.all(); }).then(function (all) {
+  DB.open().then(SYNC.load).then(function () { return DB.all(); }).then(function (all) {
     S.projects = all || [];
+    SYNC.pull();
     if (!location.hash || location.hash === '#') {
       return DB.getMeta('last').then(function (last) { if (last && S.projects.some(function (p) { return p.id === last; })) location.hash = '#/p/' + last; else route(); });
     }

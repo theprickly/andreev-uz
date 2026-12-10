@@ -11,11 +11,15 @@
 html,body{margin:0;height:100%;background:#0b0b0f;overflow:hidden;touch-action:none}
 canvas{position:fixed;inset:0;display:block}
 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.projects-link{position:fixed;z-index:1;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));display:inline-flex;align-items:center;min-height:44px;padding:0 .9rem;border:1px solid #4a4a58;border-radius:999px;background:#0b0b0f;color:#f2efe6;font:500 14px/1 system-ui,sans-serif;text-decoration:none}
+.projects-link:hover{border-color:#c6ff3d;color:#c6ff3d}
+.projects-link:focus-visible{outline:2px solid #c6ff3d;outline-offset:3px}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
 <h1>andreev.uz</h1>
+<a class="projects-link" href="/projects/"><span lang="uz">Loyihalar</span>&nbsp;·&nbsp;Проекты</a>
 <script>
 (()=>{
 const INK='#f2efe6',ACC='#c6ff3d',cv=document.getElementById('c'),ctx=cv.getContext('2d');

@@ -38,3 +38,4 @@
 
 - `nerazluchnik/index.html` — один файл без зависимостей: расставляет неразрывные пробелы в текстах лендингов (RU, UZ, EN). Работает и локально, открытым из файла.
 - Иконки: `apple-touch-icon.png`, `favicon.ico`; favicon SVG встроен в страницу.
+- Закрыт от поисковиков: `X-Robots-Tag: noindex` в `_headers` и `<meta name="robots">` на странице. В /projects/ не добавлен.

@@ -47,3 +47,5 @@
   Cache-Control: public, max-age=2592000
 /ubweb2/site/chrome/*
   Cache-Control: public, max-age=2592000
+/nerazluchnik/*
+  X-Robots-Tag: noindex, nofollow

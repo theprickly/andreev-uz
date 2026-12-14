@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Неразлучник</title>
+<meta name="description" content="Расставляет неразрывные пробелы в текстах лендингов на русском, узбекском и английском.">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiPjx0aXRsZT7QndC10YDQsNC30LvRg9GH0L3QuNC6PC90aXRsZT4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0VFRUVGMyIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iMTAyNCIgaGVpZ2h0PSIxMDI0IiByeD0iMjI4IiBmaWxsPSJ1cmwoI2JnKSIvPjxzdmcgeD0iNzIuMCIgeT0iMjA3LjAiIHdpZHRoPSI4ODAiIGhlaWdodD0iNjMwIiB2aWV3Qm94PSIwIDAgMTQ4MCAxMDYwIj48ZyBzdHJva2U9IiMyMTEwMjUiIHN0cm9rZS13aWR0aD0iMTYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CjxwYXRoIGZpbGw9IiNkMWZhMDAiIGQ9Ik0yNjAgODQ1IFEyNzAgNzcwIDMwNSA3MjQgUTI0NiA4MTUgMjI1IDc5OSBRMjA1IDc3MyAyNTIgNjc2IEwzMjkgNDA0IFEyOTMgNDA1IDMxMiAzODAgTDM4MCAzMzAgUTMwMiAzNzAgMjk0IDM0NCBRMzU0IDMwMCAzOTggMjEzIFE0ODUgNjEgNjI1IDc1IFE2MDIgNDQgNTUwIDMwIFE2MzAgLTggNjc3IDc4IFE3NjIgOTYgNzk1IDE5MyBRODMzIDMxMiA3NDYgNDkxIFE3MTQgNjcxIDY3OSA3NTcgUTY0MSA4NDIgNTY1IDg3MSBMNDE3IDk0MiBRMzQ5IDEwNDQgMzM3IDk5NSBRMjY3IDEwNzAgMjU4IDEwMTIgUTI0NyA5NzQgMjkwIDg5MloiLz4KPHBhdGggZmlsbD0iI2M2NWFmNCIgZD0iTTcxMyA1MDMgUTY4MCA0NTQgNzMzIDQxMCBRNzQ3IDI2NCA4ODcgMjIzIFExMDU5IDE0OSAxMTY1IDI5NSBRMTE5NSAzNDcgMTE2NyAzMjIgTDExMTIgMjgwIFExMTgwIDM1NyAxMTkyIDQ1NCBRMTI3MCA0NzYgMTI4MCA1NDUgUTEyODMgNTY5IDEyMzggNTQwIFExMzEwIDYzMiAxMzA1IDY5MiBRMTMwMCA3MzMgMTI1MCA3MDggUTEzMDEgNzg2IDEyODIgODE5IFExMjU5IDg1OSAxMjAwIDc5NiBRMTIxNyA4NTggMTE5NiA5MDQgTDExMzQgOTY1IFExMTUwIDEwMzMgMTExMiAxMDM3IFExMDg4IDEwNDAgMTA1OSAxMDEzIFExMDU2IDEwNTYgMTAxNSAxMDI5IFE5NjMgOTk1IDk0OCA5NDcgTDc2NiA4NTUgUTYzOCA4MDEgNjU1IDYzNSBRNjYyIDU1NyA3MTMgNTAzWiIvPgo8cGF0aCBmaWxsPSIjZDFmYTAwIiBkPSJNNDI1IDQxNiBRNTI1IDM3NCA1NDEgNDYxIFE1NjAgNTY4IDQ0NiA2NTQgUTM3NCA3MDQgMzk0IDYyMCBRMzQ3IDY5OCAzMTYgNjcxIFEyOTggNjUyIDMzMiA1ODkgUTI1NCA2OTcgMTk5IDcwMSBRMTYxIDY5OSAyMTMgNjIwIEwzMDcgNTE2IFEyMTEgNjE5IDE4MSA1OTkgUTE2MiA1NzEgMjI5IDQ5NCBRMzIzIDM4OSA0MjUgNDE2WiIvPgo8cGF0aCBmaWxsPSIjYzY1YWY0IiBkPSJNMTA3OCA0OTcgUTk2OCA0ODIgOTYzIDU5MSBROTUyIDY4MiAxMDU0IDc0MiBRMTExOSA3NzcgMTA5NiA2OTAgTDEwODEgNjUzIFExMTQ2IDc1MSAxMTc3IDcyNSBRMTIwMSA3MTAgMTE2OCA2NTEgUTEyNjkgNzQzIDEzMDAgNzEwIFExMzIyIDY3OCAxMjUzIDU3OCBMMTE5NSA1MjUiLz4KPGVsbGlwc2UgZmlsbD0id2hpdGUiIGN4PSI1MjMiIGN5PSIyMjUiIHJ4PSI2NiIgcnk9Ijc4IiB0cmFuc2Zvcm09InJvdGF0ZSgzNCA1MjMgMjI1KSIvPjxlbGxpcHNlIGZpbGw9IndoaXRlIiBjeD0iNzQwIiBjeT0iMTYwIiByeD0iNjMiIHJ5PSI1NCIgdHJhbnNmb3JtPSJyb3RhdGUoMjQgNzQwIDE2MCkiLz4KPHBhdGggZmlsbD0iIzI1MTAyNSIgZD0iTTYzMCAyMjAgUTYxMyAzMzIgNjYzIDM1NyBRNjk3IDM3OSA3MTcgMzMzIEw3NDUgMjU1WiIvPjxwYXRoIGZpbGw9IiNmZjc4OGMiIGQ9Ik02NDQgMjg5IFE2ODcgMjg4IDY5MiAzNDQgUTY2MCAzNTQgNjQ0IDI4OVoiIHN0cm9rZS13aWR0aD0iNyIvPjxwYXRoIGZpbGw9IiNmZmQxOWIiIGQ9Ik02MzUgMTk1IFE2NzAgMTU0IDcxNCAxNzQgUTc3MSAxOTkgNzQzIDI4MiBRNzMyIDMxMCA3MTcgMzI0IFE3MDYgMjc2IDY2MyAyNjMgUTYxMSAyNDkgNjM1IDE5NVoiLz4KPGVsbGlwc2UgZmlsbD0id2hpdGUiIGN4PSI4NDYiIGN5PSIyNzkiIHJ4PSI2NiIgcnk9IjUxIiB0cmFuc2Zvcm09InJvdGF0ZSgyMyA4NDYgMjc5KSIvPjxwYXRoIGZpbGw9IndoaXRlIiBkPSJNOTM0IDM4NCBROTQzIDMxNiAxMDA4IDMxMSBRMTA4MCAzMDEgMTA5OCAzNjMgUTExMTUgNDIxIDEwNjEgNDM2IFExMDI4IDQ0MyA5MzQgMzg0WiIvPgo8cGF0aCBmaWxsPSIjMjUxMDI1IiBkPSJNNzQ2IDMzNCBRNzgwIDMwMCA4NTEgMzM5IFE4OTAgMzY1IDg3NCA0MjYgUTg1MiA0ODYgODEwIDQ4MCBRNzY2IDQ3OCA3NzkgNDA5IEw3MzggNDMzIFE3MDUgMzkxIDc0NiAzMzRaIi8+PHBhdGggZmlsbD0iI2ZmNzc4ZCIgZD0iTTc5MCA0MDcgUTgxMSAzNzggODMzIDM5NiBRODQ2IDM2NSA4NjYgMzgzIFE4ODQgNDEwIDg1NCA0NTMgUTgzMCA0ODQgODAyIDQ2NiBRNzgwIDQ1MSA3OTAgNDA3WiIgc3Ryb2tlLXdpZHRoPSI4Ii8+PHBhdGggZmlsbD0iI2ZmZDE5YiIgZD0iTTczMCA0MzMgUTcwMiAzODkgNzMwIDMzNSBRNzUxIDI4MSA3OTggMjkwIFE4NDcgMjk5IDg3MyAzMzIgUTg5NiAzNzMgODM4IDM4MiBRNzYxIDM3NiA3MzAgNDMzWiIvPgo8ZyBmaWxsPSIjMjExMDI1IiBzdHJva2U9Im5vbmUiPjxjaXJjbGUgY3g9IjQ5MyIgY3k9IjIzMCIgcj0iMTMiLz48Y2lyY2xlIGN4PSI3NTgiIGN5PSIxMzkiIHI9IjEyIi8+PGNpcmNsZSBjeD0iODIzIiBjeT0iMjU4IiByPSIxMiIvPjxjaXJjbGUgY3g9IjEwNjciIGN5PSIzODYiIHI9IjEzIi8+PC9nPgo8ZyBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEwIj48cGF0aCBkPSJNNTY5IDYxNCBRNTg3IDYzNyA2MTAgNTk4IFE1OTQgNjU5IDYzNCA2MjEgTTU0NiA3MjEgUTUxNyA3NjYgNTgwIDczMCBNNzMyIDYyNSBRNzMwIDcwNCA3NzAgNjc2IFE3NzkgNjY4IDc4MyA2NDUgUTgwMyA3MDcgODMyIDY3OSBRODQ2IDY2NCA4MzYgNjQwIFE4NTkgNjU5IDg3OCA2MzkiLz48L2c+CjxwYXRoIGZpbGw9IiNhNmRkMjAiIGQ9Ik0xODAgODU1IFE3MCA4NjAgNDMgNzQ1IFExNTggNzAzIDE4NSA3ODMgUTIwMiA4MjggMTgwIDg1NVogTTE4MCA4OTMgUTU5IDg2NiA0MiAxMDA3IFExNDYgMTAyNiAxODAgODkzWiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iOCIgZD0iTTEwNiA3NzggUTE1OSA4MTEgMTg4IDg4MiBNOTUgOTUzIFExNDIgOTExIDE4OCA4ODIiLz4KPHBhdGggZmlsbD0iI2RiOTE0MCIgZD0iTTE3OCA4ODMgUTM0OSA4NDQgNTg4IDg1NiBRODQ4IDg2NCAxMTUzIDg3MCBRMTI3MiA4NzggMTM1MSA4NDYgUTE0MTMgODI3IDE0MjYgODYzIFExNDQwIDkwNCAxMzc2IDkyNiBRMTMyNiA5NDIgMTI5NCA5NzggUTEyNzIgMTAwMSAxMjE3IDk4NSBRMTEwMiA5NTMgOTg1IDk2MiBRNzEzIDk3MSA0MTIgOTQzIFEyNjQgOTMxIDE3OSA5MzdaIi8+CjxnIGZpbGw9IiMyMTEwMjUiIHN0cm9rZT0ibm9uZSI+PHBhdGggZD0iTTI0MiA5MDAgUTMwMCA4ODUgMzYwIDg5NyBRMjk1IDkwNiAyNDIgOTAwWiBNMTA5MCA5MTYgUTExNzYgOTA2IDEyNDUgOTI0IFExMTcwIDkyNiAxMDkwIDkxNlogTTg3MCA5MTcgUTkwNyA5MDkgOTM0IDkxOCBROTA0IDkyNCA4NzAgOTE3WiIvPjwvZz4KPGcgZmlsbD0iI2ZmYzFkNCIgc3Ryb2tlLXdpZHRoPSIxMiI+PHBhdGggaWQ9ImZvb3QiIGQ9Ik0zNTQgODU1IFEzNjcgNzk4IDQxNiA3OTkgUTQ2NyA3OTggNDg1IDg0MiBRNTAwIDg3NyA0ODIgODk3IFE0NjUgOTE1IDQ1MSA4OTIgUTQzOCA5MjMgNDIwIDkwMyBRNDA2IDg5MCA0MDIgODcwIFEzOTEgODUwIDM1NCA4NTVaIi8+PHBhdGggZD0iTTU1MyA4NTQgUTU2NiA4MDggNjEwIDgwNyBRNjU4IDgwNyA2NzUgODQ5IFE2OTAgODgxIDY3MSA5MDIgUTY1NCA5MTYgNjQxIDg5NSBRNjI2IDkyMiA2MDggOTAzIFE1OTQgODkwIDU4OSA4NzMgUTU4MCA4NTIgNTUzIDg1NFoiLz48cGF0aCBkPSJNNzUwIDg1NSBRNzY2IDgxMyA4MDkgODEyIFE4NTkgODEyIDg3OCA4NjMgUTg0OCA4NTMgODMyIDg3MyBRODIxIDg5OSA4MDggOTE2IFE3OTQgOTMxIDc4MCA5MDggUTc2MCA5MjEgNzUxIDg5OSBRNzQxIDg4MiA3NTAgODU1WiIvPjxwYXRoIGQ9Ik05MzkgODYzIFE5NTEgODE1IDEwMDAgODEzIFExMDUxIDgxMiAxMDcwIDg2MiBRMTAzNyA4NTUgMTAyNCA4NzcgUTEwMTQgOTA1IDEwMDAgOTE4IFE5ODMgOTMzIDk3MSA5MTAgUTk1MCA5MjQgOTQxIDkwMiBROTMyIDg4NCA5MzkgODYzWiIvPjwvZz4KPGcgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI5Ij48cGF0aCBkPSJNNDI3IDgzMyBRNDU0IDg1NSA0NTEgODkyIE02MjAgODQwIFE2NDYgODYyIDY0MSA4OTUgTTgxMSA4NDQgUTc4MiA4NzAgNzgwIDkwOCBNMTAwMyA4NDYgUTk3NCA4NzUgOTcxIDkxMCIvPjwvZz4KPHBhdGggZmlsbD0iI2YzYjlmYSIgZD0iTTg5OSAxNjUgUTg1NSA2NSA4ODIgMzggUTkxMCAxMCA5MzIgNTEgUTkzOCA2NiA5MzIgOTAgUTk3MiA0NCAxMDAyIDY1IFExMDM3IDkwIDk5NCAxMjYgUTk1OCAxNTEgODk5IDE2NVoiLz4KPGcgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyNSI+PHBhdGggZD0iTTI0OCAxMzEgTDMzNSAxODEgTTMzNiA2MiBMMzc3IDE0MCBNMjM1IDI0MCBMMzE5IDIzNSIvPjwvZz48L2c+PC9zdmc+PC9zdmc+Cg==">
+<style>
+  :root {
+    --bg: #f5f5f7; --card: #fff; --text: #1d1d1f; --muted: #86868b; --line: #d2d2d7;
+    --blue: #0071e3; --blue-hover: #0077ed; --nb: rgba(0, 113, 227, .14);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.47 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased; letter-spacing: -.022em;
+  }
+  main { max-width: 1120px; margin: 0 auto; padding: 72px 24px 64px; }
+
+  header { text-align: center; margin-bottom: 48px; }
+  .logo { width: 168px; height: 120px; display: block; margin: 0 auto 12px; }
+  h1 {
+    margin: 0; font: 600 56px/1.07 -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+    letter-spacing: -.005em;
+  }
+  .lead { margin: 12px auto 0; max-width: 560px; font-size: 21px; line-height: 1.38; color: var(--muted); letter-spacing: .011em; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 820px) { .cols { grid-template-columns: 1fr; } h1 { font-size: 40px; } main { padding-top: 48px; } }
+
+  .card { background: var(--card); border-radius: 18px; padding: 20px 22px; display: flex; flex-direction: column; }
+  .label { font-size: 12px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  textarea, .preview {
+    width: 100%; height: 400px; padding: 0; border: 0; outline: none; background: transparent; color: inherit;
+    font: inherit; letter-spacing: inherit; line-height: 1.6; resize: vertical;
+  }
+  textarea::placeholder { color: #c7c7cc; }
+  .preview { overflow: auto; white-space: pre-wrap; word-wrap: break-word; }
+  .preview:empty::before { content: "Здесь появится текст"; color: #c7c7cc; }
+  .nb { background: var(--nb); border-radius: 4px; }
+  .nb::before { content: "°"; color: var(--blue); }
+
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; }
+  .left, .right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+  .seg { display: inline-flex; background: #e8e8ed; border-radius: 9px; padding: 2px; }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg label { padding: 5px 14px; border-radius: 7px; font-size: 14px; cursor: pointer; transition: background .2s, box-shadow .2s; }
+  .seg input:checked + label { background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+  .seg input:focus-visible + label { outline: 2px solid var(--blue); }
+
+  .count { font-size: 14px; color: var(--muted); }
+  button {
+    font: inherit; font-size: 15px; letter-spacing: inherit; padding: 9px 20px; border: 0; border-radius: 980px;
+    cursor: pointer; transition: background .2s;
+  }
+  #copy { background: var(--blue); color: #fff; }
+  #copy:hover { background: var(--blue-hover); }
+  #clear { background: none; color: var(--blue); padding: 9px 8px; }
+  #clear:hover { text-decoration: underline; }
+
+  details { margin-top: 56px; font-size: 14px; color: var(--muted); }
+  summary { cursor: pointer; color: var(--blue); list-style: none; text-align: center; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: " ›"; }
+  details[open] summary::after { content: " ⌄"; }
+  details ul { max-width: 720px; margin: 20px auto 0; padding-left: 20px; line-height: 1.6; }
+  details li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 1060" aria-hidden="true"><g stroke="#211025" stroke-width="16" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#d1fa00" d="M260 845 Q270 770 305 724 Q246 815 225 799 Q205 773 252 676 L329 404 Q293 405 312 380 L380 330 Q302 370 294 344 Q354 300 398 213 Q485 61 625 75 Q602 44 550 30 Q630 -8 677 78 Q762 96 795 193 Q833 312 746 491 Q714 671 679 757 Q641 842 565 871 L417 942 Q349 1044 337 995 Q267 1070 258 1012 Q247 974 290 892Z"/>
+<path fill="#c65af4" d="M713 503 Q680 454 733 410 Q747 264 887 223 Q1059 149 1165 295 Q1195 347 1167 322 L1112 280 Q1180 357 1192 454 Q1270 476 1280 545 Q1283 569 1238 540 Q1310 632 1305 692 Q1300 733 1250 708 Q1301 786 1282 819 Q1259 859 1200 796 Q1217 858 1196 904 L1134 965 Q1150 1033 1112 1037 Q1088 1040 1059 1013 Q1056 1056 1015 1029 Q963 995 948 947 L766 855 Q638 801 655 635 Q662 557 713 503Z"/>
+<path fill="#d1fa00" d="M425 416 Q525 374 541 461 Q560 568 446 654 Q374 704 394 620 Q347 698 316 671 Q298 652 332 589 Q254 697 199 701 Q161 699 213 620 L307 516 Q211 619 181 599 Q162 571 229 494 Q323 389 425 416Z"/>
+<path fill="#c65af4" d="M1078 497 Q968 482 963 591 Q952 682 1054 742 Q1119 777 1096 690 L1081 653 Q1146 751 1177 725 Q1201 710 1168 651 Q1269 743 1300 710 Q1322 678 1253 578 L1195 525"/>
+<ellipse fill="white" cx="523" cy="225" rx="66" ry="78" transform="rotate(34 523 225)"/><ellipse fill="white" cx="740" cy="160" rx="63" ry="54" transform="rotate(24 740 160)"/>
+<path fill="#251025" d="M630 220 Q613 332 663 357 Q697 379 717 333 L745 255Z"/><path fill="#ff788c" d="M644 289 Q687 288 692 344 Q660 354 644 289Z" stroke-width="7"/><path fill="#ffd19b" d="M635 195 Q670 154 714 174 Q771 199 743 282 Q732 310 717 324 Q706 276 663 263 Q611 249 635 195Z"/>
+<ellipse fill="white" cx="846" cy="279" rx="66" ry="51" transform="rotate(23 846 279)"/><path fill="white" d="M934 384 Q943 316 1008 311 Q1080 301 1098 363 Q1115 421 1061 436 Q1028 443 934 384Z"/>
+<path fill="#251025" d="M746 334 Q780 300 851 339 Q890 365 874 426 Q852 486 810 480 Q766 478 779 409 L738 433 Q705 391 746 334Z"/><path fill="#ff778d" d="M790 407 Q811 378 833 396 Q846 365 866 383 Q884 410 854 453 Q830 484 802 466 Q780 451 790 407Z" stroke-width="8"/><path fill="#ffd19b" d="M730 433 Q702 389 730 335 Q751 281 798 290 Q847 299 873 332 Q896 373 838 382 Q761 376 730 433Z"/>
+<g fill="#211025" stroke="none"><circle cx="493" cy="230" r="13"/><circle cx="758" cy="139" r="12"/><circle cx="823" cy="258" r="12"/><circle cx="1067" cy="386" r="13"/></g>
+<g fill="none" stroke-width="10"><path d="M569 614 Q587 637 610 598 Q594 659 634 621 M546 721 Q517 766 580 730 M732 625 Q730 704 770 676 Q779 668 783 645 Q803 707 832 679 Q846 664 836 640 Q859 659 878 639"/></g>
+<path fill="#a6dd20" d="M180 855 Q70 860 43 745 Q158 703 185 783 Q202 828 180 855Z M180 893 Q59 866 42 1007 Q146 1026 180 893Z"/><path fill="none" stroke-width="8" d="M106 778 Q159 811 188 882 M95 953 Q142 911 188 882"/>
+<path fill="#db9140" d="M178 883 Q349 844 588 856 Q848 864 1153 870 Q1272 878 1351 846 Q1413 827 1426 863 Q1440 904 1376 926 Q1326 942 1294 978 Q1272 1001 1217 985 Q1102 953 985 962 Q713 971 412 943 Q264 931 179 937Z"/>
+<g fill="#211025" stroke="none"><path d="M242 900 Q300 885 360 897 Q295 906 242 900Z M1090 916 Q1176 906 1245 924 Q1170 926 1090 916Z M870 917 Q907 909 934 918 Q904 924 870 917Z"/></g>
+<g fill="#ffc1d4" stroke-width="12"><path id="foot" d="M354 855 Q367 798 416 799 Q467 798 485 842 Q500 877 482 897 Q465 915 451 892 Q438 923 420 903 Q406 890 402 870 Q391 850 354 855Z"/><path d="M553 854 Q566 808 610 807 Q658 807 675 849 Q690 881 671 902 Q654 916 641 895 Q626 922 608 903 Q594 890 589 873 Q580 852 553 854Z"/><path d="M750 855 Q766 813 809 812 Q859 812 878 863 Q848 853 832 873 Q821 899 808 916 Q794 931 780 908 Q760 921 751 899 Q741 882 750 855Z"/><path d="M939 863 Q951 815 1000 813 Q1051 812 1070 862 Q1037 855 1024 877 Q1014 905 1000 918 Q983 933 971 910 Q950 924 941 902 Q932 884 939 863Z"/></g>
+<g fill="none" stroke-width="9"><path d="M427 833 Q454 855 451 892 M620 840 Q646 862 641 895 M811 844 Q782 870 780 908 M1003 846 Q974 875 971 910"/></g>
+<path fill="#f3b9fa" d="M899 165 Q855 65 882 38 Q910 10 932 51 Q938 66 932 90 Q972 44 1002 65 Q1037 90 994 126 Q958 151 899 165Z"/>
+<g fill="none" stroke-width="25"><path d="M248 131 L335 181 M336 62 L377 140 M235 240 L319 235"/></g></g></svg>
+    <h1>Неразлучник</h1>
+    <p class="lead">Предлоги больше не висят в конце строки, а суммы не разрываются. Русский, узбекский, английский.</p>
+  </header>
+
+  <div class="cols">
+    <div class="card">
+      <label class="label" for="src">Текст или HTML</label>
+      <textarea id="src" placeholder="Вставьте текст лендинга"></textarea>
+    </div>
+    <div class="card">
+      <div class="label">Результат</div>
+      <div id="preview" class="preview"></div>
+    </div>
+  </div>
+
+  <div class="bar">
+    <div class="left">
+      <div class="seg" role="radiogroup" aria-label="Формат при копировании">
+        <input type="radio" name="fmt" value="char" id="f1" checked><label for="f1">Символ</label>
+        <input type="radio" name="fmt" value="entity" id="f2"><label for="f2">&amp;nbsp;</label>
+      </div>
+      <span id="count" class="count"></span>
+    </div>
+    <div class="right">
+      <button id="clear">Очистить</button>
+      <button id="copy">Скопировать</button>
+    </div>
+  </div>
+
+  <details>
+    <summary>Как это работает</summary>
+    <ul>
+      <li>Предлоги, союзы и частицы привязываются к следующему слову: в, на, для, и, не… · va, yoki, agar, eng, har… · a, the, to, for, and…</li>
+      <li>Частицы же, ли, бы и узбекские послелоги uchun, bilan, kabi, orqali, keyin, ichida, ham привязываются к предыдущему слову.</li>
+      <li>Суммы не разрываются: 50&nbsp;000&nbsp;сум, 500,000&nbsp;UZS, 51&nbsp;000&nbsp;so‘mlik, UZS&nbsp;50,000, 5&nbsp;%.</li>
+      <li>Число привязывается к следующему слову: 3&nbsp;рабочих дня, 3&nbsp;ish kuni, 3&nbsp;business days; даты: December&nbsp;14,&nbsp;2026.</li>
+      <li>Перед тире ставится неразрывный пробел.</li>
+      <li>Названия не разрываются: Uzum&nbsp;Market, Uzum&nbsp;Bank, Uzum&nbsp;karta, Uzum&nbsp;card, карта&nbsp;Uzum (с окончаниями: Uzum&nbsp;Market’da, Uzum&nbsp;kartaga, карту&nbsp;Uzum).</li>
+      <li>Теги HTML не трогаются; уже стоящие неразрывные пробелы и &amp;nbsp; сохраняются.</li>
+      <li>Синим ° в результате отмечены неразрывные пробелы. «Символ» — для Figma и CMS, «&amp;nbsp;» — для HTML-кода.</li>
+    </ul>
+  </details>
+</main>
+
+<script>
+const NB = '\u00A0';
+const A = `['’‘ʻʼ]`; // apostrophes: Uzbek o‘/g‘, English we’ll
+const W = `[\\p{L}\\p{N}'’‘ʻʼ]`; // word char
+
+// Bound to the NEXT word: prepositions, conjunctions, particles
+const PRE = [
+  // RU
+  'в','во','без','до','из','из-за','из-под','изо','к','ко','на','над','о','об','обо','от','ото','по','под','пред','при','про','с','со','у','для','за','через','перед','между',
+  'и','а','но','да','или','либо','ни','не','что','чтобы','как','если','то','так','чем','где','когда','уже','ещё','еще','вы','мы','я',
+  // UZ
+  'va','yoki','hamda','lekin','ammo','biroq','agar','chunki','balki','eng','har','bir','hech','u','bu','shu','ushbu',
+  // EN
+  'a','an','the','to','of','in','on','at','by','for','from','with','into','onto','via','per','and','or','but','nor','as','if','than','that','not','no','your','our','my','its'
+];
+// Bound to the PREVIOUS word: RU particles, UZ postpositions
+const POST = [
+  'же','ж','ли','ль','бы','б',
+  'uchun','bilan','kabi','sari','qadar','orqali',`bo${A}yicha`,'ichida','keyin','oldin',`so${A}ng`,'ham'
+];
+const CUR = `сум|сумов|руб|₽|so${A}m|so${A}mlik|sum|UZS|USD|EUR|RUB|\\$|€`;
+const MONTHS = 'January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec';
+
+const alt = (list) => list.slice().sort((a, b) => b.length - a.length).join('|');
+
+const RULES = [
+  // preposition/conjunction/particle + next word (chains like «и в доме» work too)
+  [new RegExp(`(?<![\\p{L}\\p{N}'’‘ʻʼ\\-])(${alt(PRE)})[ \\t]+(?=\\S)`, 'giu'), `$1${NB}`],
+  // previous word + particle / postposition
+  [new RegExp(`(?<=\\S)[ \\t]+(${alt(POST)})(?!${W})`, 'giu'), `${NB}$1`],
+  // space before dash
+  [/[ \t]+([—–])/g, `${NB}$1`],
+  [/[ \t]+-(?=[ \t])/g, `${NB}-`],
+  // amounts: 50 000 сум, 500,000 UZS, 3 рабочих дня, 5 %
+  // (but not to a following preposition: «с 14.12.2026 по 14.03.2027»)
+  [new RegExp(`(\\d)[ \\t]+(?!(?:${alt(PRE)})(?!${W}))(?=[\\p{L}\\d%‰°₽$€])`, 'giu'), `$1${NB}`],
+  // currency before amount: UZS 50,000, $ 10
+  [new RegExp(`(?<!\\p{L})(${CUR})[ \\t]+(?=\\d)`, 'giu'), `$1${NB}`],
+  // EN dates: December 14, 2026
+  [new RegExp(`\\b(${MONTHS})[ \\t]+(?=\\d)`, 'g'), `$1${NB}`],
+  [/(\d,)[ \t]+(?=\d{4}\b)/g, `$1${NB}`],
+  // brand names: Uzum Market, Uzum Bank, Uzum karta (incl. Uzum Market’da, Uzum kartaga)
+  [/(?<!\p{L})(Uzum)[ \t]+(?=(?:(?:Market|Bank)(?:['’‘ʻʼ]?(?:da|ga|ka|ni|ning|dan|dagi|i))?|karta\p{L}*|cards?(?:['’]s)?)(?!\p{L}))/giu, `$1${NB}`],
+  // RU: карта Uzum, карту Uzum, картой Uzum
+  [/(?<!\p{L})(карт\p{L}*)[ \t]+(?=Uzum(?!\p{L}))/giu, `$1${NB}`],
+  // № 5, § 3
+  [/([№§])[ \t]*(?=\d)/g, `$1${NB}`],
+];
+
+function typo(text) {
+  for (const [re, rep] of RULES) text = text.replace(re, rep);
+  return text;
+}
+
+// Process only text between tags; tags, comments, script and style blocks are left as is.
+function fix(input) {
+  input = input.replace(/&nbsp;|&#160;|&#xA0;/gi, NB);
+  const parts = input.split(/(<!--[\s\S]*?-->|<(?:script|style)[\s\S]*?<\/(?:script|style)>|<[^>]*>)/i);
+  return parts.map((p, i) => (i % 2 ? p : typo(p))).join('');
+}
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+let result = '';
+
+function render() {
+  const before = ($('src').value.match(/ |&nbsp;|&#160;|&#xA0;/gi) || []).length;
+  result = fix($('src').value);
+  const total = (result.match(/ /g) || []).length;
+  $('preview').innerHTML = esc(result).replace(/ /g, '<span class="nb"> </span>');
+  $('count').textContent = result ? `Добавлено: ${total - before}` : '';
+}
+
+function output() {
+  const fmt = document.querySelector('input[name=fmt]:checked').value;
+  return fmt === 'entity' ? result.replace(/ /g, '&nbsp;') : result;
+}
+
+$('src').addEventListener('input', render);
+$('copy').addEventListener('click', async () => {
+  const text = output();
+  try { await navigator.clipboard.writeText(text); }
+  catch { // file:// fallback
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); ta.remove();
+  }
+  $('copy').textContent = 'Скопировано ✓';
+  setTimeout(() => ($('copy').textContent = 'Скопировать'), 1500);
+});
+$('clear').addEventListener('click', () => { $('src').value = ''; render(); $('src').focus(); });
+render();
+</script>
+</body>
+</html>

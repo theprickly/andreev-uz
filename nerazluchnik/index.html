@@ -163,26 +163,26 @@ const alt = (list) => list.slice().sort((a, b) => b.length - a.length).join('|')
 
 const RULES = [
   // preposition/conjunction/particle + next word (chains like «и в доме» work too)
-  [new RegExp(`(?<![\\p{L}\\p{N}'’‘ʻʼ\\-])(${alt(PRE)})[ \\t]+(?=\\S)`, 'giu'), `$1${NB}`],
+  [new RegExp(`(?<![\\p{L}\\p{N}'’‘ʻʼ\\-])(${alt(PRE)})[ ]+(?=\\S)`, 'giu'), `$1${NB}`],
   // previous word + particle / postposition
-  [new RegExp(`(?<=\\S)[ \\t]+(${alt(POST)})(?!${W})`, 'giu'), `${NB}$1`],
+  [new RegExp(`(?<=\\S)[ ]+(${alt(POST)})(?!${W})`, 'giu'), `${NB}$1`],
   // space before dash
-  [/[ \t]+([—–])/g, `${NB}$1`],
-  [/[ \t]+-(?=[ \t])/g, `${NB}-`],
+  [/[ ]+([—–])/g, `${NB}$1`],
+  [/[ ]+-(?=[ ])/g, `${NB}-`],
   // amounts: 50 000 сум, 500,000 UZS, 3 рабочих дня, 5 %
   // (but not to a following preposition: «с 14.12.2026 по 14.03.2027»)
-  [new RegExp(`(\\d)[ \\t]+(?!(?:${alt(PRE)})(?!${W}))(?=[\\p{L}\\d%‰°₽$€])`, 'giu'), `$1${NB}`],
+  [new RegExp(`(\\d)[ ]+(?!(?:${alt(PRE)})(?!${W}))(?=[\\p{L}\\d%‰°₽$€])`, 'giu'), `$1${NB}`],
   // currency before amount: UZS 50,000, $ 10
-  [new RegExp(`(?<!\\p{L})(${CUR})[ \\t]+(?=\\d)`, 'giu'), `$1${NB}`],
+  [new RegExp(`(?<!\\p{L})(${CUR})[ ]+(?=\\d)`, 'giu'), `$1${NB}`],
   // EN dates: December 14, 2026
-  [new RegExp(`\\b(${MONTHS})[ \\t]+(?=\\d)`, 'g'), `$1${NB}`],
-  [/(\d,)[ \t]+(?=\d{4}\b)/g, `$1${NB}`],
+  [new RegExp(`\\b(${MONTHS})[ ]+(?=\\d)`, 'g'), `$1${NB}`],
+  [/(\d,)[ ]+(?=\d{4}\b)/g, `$1${NB}`],
   // brand names: Uzum Market, Uzum Bank, Uzum karta (incl. Uzum Market’da, Uzum kartaga)
-  [/(?<!\p{L})(Uzum)[ \t]+(?=(?:(?:Market|Bank)(?:['’‘ʻʼ]?(?:da|ga|ka|ni|ning|dan|dagi|i))?|karta\p{L}*|cards?(?:['’]s)?)(?!\p{L}))/giu, `$1${NB}`],
+  [/(?<!\p{L})(Uzum)[ ]+(?=(?:(?:Market|Bank)(?:['’‘ʻʼ]?(?:da|ga|ka|ni|ning|dan|dagi|i))?|karta\p{L}*|cards?(?:['’]s)?)(?!\p{L}))/giu, `$1${NB}`],
   // RU: карта Uzum, карту Uzum, картой Uzum
-  [/(?<!\p{L})(карт\p{L}*)[ \t]+(?=Uzum(?!\p{L}))/giu, `$1${NB}`],
+  [/(?<!\p{L})(карт\p{L}*)[ ]+(?=Uzum(?!\p{L}))/giu, `$1${NB}`],
   // № 5, § 3
-  [/([№§])[ \t]*(?=\d)/g, `$1${NB}`],
+  [/([№§])[ ]*(?=\d)/g, `$1${NB}`],
 ];
 
 function typo(text) {

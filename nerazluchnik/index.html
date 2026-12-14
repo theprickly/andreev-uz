@@ -43,7 +43,6 @@
   .preview:empty::before { content: "Здесь появится текст"; color: #c7c7cc; }
   .preview-wrap { flex: 1; overflow: auto; }
   .preview { height: auto; min-height: 400px; resize: none; overflow: visible; }
-  .preview.framed { border-right: 1px dashed var(--line); padding-right: 8px; }
   .nb, .sp { cursor: pointer; border-radius: 4px; }
   .nb { position: relative; background: var(--nb); }
   .nb::after { content: "°"; position: absolute; left: 50%; top: -.5em; transform: translateX(-50%); font-size: .75em; color: var(--blue); pointer-events: none; }
@@ -54,11 +53,6 @@
 
   .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; min-height: 28px; margin-bottom: 10px; }
   .head .label { margin: 0; }
-  .tools { display: flex; align-items: center; gap: 12px; }
-  .seg.small label { padding: 3px 10px; font-size: 12px; }
-  .size { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
-  .size input { width: 80px; accent-color: var(--blue); }
-  #sizeVal { min-width: 2ch; }
 
   .opts { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 24px; font-size: 15px; }
   .switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
@@ -130,15 +124,6 @@
     <div class="card">
       <div class="head">
         <div class="label">Результат</div>
-        <div class="tools">
-          <div class="seg small" role="radiogroup" aria-label="Ширина превью">
-            <input type="radio" name="width" value="0" id="w0" checked><label for="w0">Авто</label>
-            <input type="radio" name="width" value="320" id="w1"><label for="w1">320</label>
-            <input type="radio" name="width" value="375" id="w2"><label for="w2">375</label>
-            <input type="radio" name="width" value="414" id="w3"><label for="w3">414</label>
-          </div>
-          <label class="size" title="Размер шрифта в превью">Aa <input type="range" id="size" min="14" max="48" value="17"> <span id="sizeVal">17</span></label>
-        </div>
       </div>
       <div class="preview-wrap"><div id="preview" class="preview"></div></div>
       <p class="tip">Нажмите на пробел, чтобы поставить или убрать неразрывный.</p>
@@ -177,7 +162,7 @@
       <li><b>Одно слово в конце абзаца</b>: последние два слова абзаца, заголовка или ячейки склеиваются, если в нём три слова и больше.</li>
       <li><b>Узбекские oʻ и gʻ</b>: o', g', o’, o‘, o` заменяются на правильный знак ʻ (U+02BB).</li>
       <li><b>Кавычки, тире, многоточие</b>: "текст" → «текст» в кириллице и “text” в латинице, дефис между пробелами → тире, ... → …</li>
-      <li>Превью показывает, как текст переносится на ширине 320, 375 и 414&nbsp;px. Неразрывный пробел можно поставить или убрать кликом.</li>
+      <li>Неразрывный пробел можно поставить или убрать кликом по пробелу в результате.</li>
       <li>Теги HTML не трогаются; табуляция (ячейки из Google Sheets) сохраняется. Текст и настройки запоминаются в этом браузере.</li>
       <li>«Символ» — для Figma и CMS, «&amp;nbsp;» — для HTML-кода.</li>
     </ul>
@@ -310,11 +295,6 @@ function paint() {
   $('preview').innerHTML = html;
   const total = (result.match(/ /g) || []).length;
   $('count').textContent = result ? `Добавлено: ${total - before}` : '';
-  const w = +radio('width');
-  $('preview').style.width = w ? w + 'px' : '';
-  $('preview').classList.toggle('framed', !!w);
-  $('preview').style.fontSize = $('size').value + 'px';
-  $('sizeVal').textContent = $('size').value;
 }
 
 function output() {
@@ -324,7 +304,7 @@ function output() {
 function save() {
   try {
     localStorage.setItem(KEY, JSON.stringify({
-      src: $('src').value, ...opts(), fmt: radio('fmt'), width: radio('width'), size: $('size').value,
+      src: $('src').value, ...opts(), fmt: radio('fmt'),
     }));
   } catch {}
 }
@@ -335,11 +315,8 @@ function load() {
   if (!s) return;
   $('src').value = s.src || '';
   $('optWidow').checked = !!s.widow; $('optUz').checked = s.uz !== false; $('optTypo').checked = s.typo !== false;
-  for (const name of ['fmt', 'width']) {
-    const el = document.querySelector(`input[name=${name}][value="${s[name]}"]`);
-    if (el) el.checked = true;
-  }
-  if (s.size) $('size').value = s.size;
+  const fmt = document.querySelector(`input[name=fmt][value="${s.fmt}"]`);
+  if (fmt) fmt.checked = true;
 }
 
 $('preview').addEventListener('click', (e) => {
@@ -351,8 +328,7 @@ $('preview').addEventListener('click', (e) => {
 });
 $('src').addEventListener('input', compute);
 for (const id of ['optWidow', 'optUz', 'optTypo']) $(id).addEventListener('change', compute);
-for (const el of document.querySelectorAll('input[name=width], input[name=fmt]')) el.addEventListener('change', () => { paint(); save(); });
-$('size').addEventListener('input', () => { paint(); save(); });
+for (const el of document.querySelectorAll('input[name=fmt]')) el.addEventListener('change', save);
 $('copy').addEventListener('click', async () => {
   const text = output();
   try { await navigator.clipboard.writeText(text); }

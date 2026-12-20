@@ -44,6 +44,13 @@ export default {
     if (url.pathname === UBWEB_SHARED.slice(0, -1) || url.pathname.startsWith(UBWEB_SHARED)) {
       return new Response('Not found', { status: 404, headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } });
     }
+    const legacy = url.pathname.match(LEGACY_BOOK);
+    if (legacy) {
+      // sw.js остаётся на месте: он снимает старый service worker у читателей (редирект на скрипт SW браузер не примет).
+      if (legacy[2] === '/sw.js') return env.ASSETS.fetch(request);
+      const rest = (legacy[2] || '').replace(/(^|\/)index\.html$/, '$1').replace(/^\/?/, '/');
+      return Response.redirect(url.origin + '/books/' + legacy[1] + rest + url.search, 301);
+    }
     if (url.pathname.startsWith('/mave/api/')) {
       try {
         return await api(request, url);
@@ -75,6 +82,9 @@ async function ubwebAuth(request, env) {
     headers: { 'WWW-Authenticate': 'Basic realm="Uzum Bank builder", charset="UTF-8"', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow', 'Content-Type': 'text/plain; charset=utf-8' },
   });
 }
+
+// Старые адреса книг (/hart/…) — постоянный переезд в /books/<книга>/…, как делали прежние HTML-заглушки.
+const LEGACY_BOOK = /^\/(booker|booker-royalty|copeland|eddie|flair|goldust|hart|heenan|holly|jericho|lesnar|piper|wcw)(\/.*)?$/;
 
 // Файлы, одинаковые у /ubweb/ и /ubweb2/, лежат один раз в /ubweb-shared/ (снаружи недоступна).
 // Адреса для браузера прежние: если файла нет в папке приложения, берём его из общей папки.

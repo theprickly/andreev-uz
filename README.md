@@ -17,7 +17,7 @@
       python3 tools/build-vsplanet.py --vsplanet ../out/site           # пакет для books.vsplanet.net
 
   Подробности — `tools/README.md`. Нужны Python-пакеты pillow, fonttools, brotli (`pip install pillow fonttools brotli`).
-- Старые адреса `/eddie/`, `/hart/`… — 301 на `/books/…` из `_redirects` в корне. В старых папках остались только `sw.js`: они снимают старые service worker-ы у читателей и отдаются как есть (200).
+- Старые адреса `/eddie/`, `/hart/`… — 301 на `/books/…` в `worker.js` (`LEGACY_BOOK`, пути в `run_worker_first`). `_redirects` не подошёл: на проде правило-исключение для `sw.js` не срабатывало. В старых папках остались только `sw.js`: они снимают старые service worker-ы у читателей и отдаются как есть (200).
 
 ## Перенос подкаста MAVE → Internet Archive — /mave/
 

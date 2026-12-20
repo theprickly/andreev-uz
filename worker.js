@@ -38,6 +38,11 @@ export default {
           return json({ error: error.message || 'Внутренняя ошибка.' }, 500);
         }
       }
+      return ubwebAsset(request, env, url, ub[1]);
+    }
+    // Общие файлы двух конструкторов отдаются только через /ubweb/… и /ubweb2/… (под паролем).
+    if (url.pathname === UBWEB_SHARED.slice(0, -1) || url.pathname.startsWith(UBWEB_SHARED)) {
+      return new Response('Not found', { status: 404, headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } });
     }
     if (url.pathname.startsWith('/mave/api/')) {
       try {
@@ -69,6 +74,32 @@ async function ubwebAuth(request, env) {
     status: 401,
     headers: { 'WWW-Authenticate': 'Basic realm="Uzum Bank builder", charset="UTF-8"', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow', 'Content-Type': 'text/plain; charset=utf-8' },
   });
+}
+
+// Файлы, одинаковые у /ubweb/ и /ubweb2/, лежат один раз в /ubweb-shared/ (снаружи недоступна).
+// Адреса для браузера прежние: если файла нет в папке приложения, берём его из общей папки.
+// UBWEB_ALIAS — дубли внутри приложения: один шрифт или логотип под двумя именами.
+const UBWEB_SHARED = '/ubweb-shared/';
+const UBWEB_ALIAS = {
+  'site/chrome/DOTSpektraTekst-Medium.woff2': 'site/fonts/DOTSpektraTekst-Medium.woff2',
+  'site/chrome/DOTSpektraTekstMod-Bold.woff2': 'site/fonts/DOTSpektraTekstMod-Bold.woff2',
+  'site/chrome/uzumbank-logo-light.svg': 'site/lib/logo-purple.svg',
+  'site/lib/uzumbank-logo-dark.svg': 'site/lib/logo-white.svg',
+};
+
+async function ubwebAsset(request, env, url, app) {
+  const own = await env.ASSETS.fetch(request);
+  if (own.status !== 404) return own;
+  const rest = url.pathname.slice(app.length + 2);
+  const res = await env.ASSETS.fetch(new Request(new URL(UBWEB_SHARED + (UBWEB_ALIAS[rest] || rest), url), request));
+  if (res.status === 404) return own;
+  const location = res.headers.get('Location');
+  if (location && location.startsWith(UBWEB_SHARED)) {
+    const moved = new Response(res.body, res);
+    moved.headers.set('Location', '/' + app + '/' + location.slice(UBWEB_SHARED.length));
+    return moved;
+  }
+  return res;
 }
 
 function timingSafe(a, b) {

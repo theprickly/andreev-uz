@@ -17,7 +17,7 @@
       python3 tools/build-vsplanet.py --vsplanet ../out/site           # пакет для books.vsplanet.net
 
   Подробности — `tools/README.md`. Нужны Python-пакеты pillow, fonttools, brotli (`pip install pillow fonttools brotli`).
-- Старые адреса `/eddie/`, `/hart/`… в корне — страницы-переадресации на `/books/…`.
+- Старые адреса `/eddie/`, `/hart/`… — 301 на `/books/…` из `_redirects` в корне. В старых папках остались только `sw.js`: они снимают старые service worker-ы у читателей и отдаются как есть (200).
 
 ## Перенос подкаста MAVE → Internet Archive — /mave/
 
@@ -33,6 +33,7 @@
 - Закрыт паролем (HTTP Basic) в `worker.js`: в коде хранится только SHA-256 от «логин:пароль». Сменить пароль — секрет `UBWEB_AUTH_SHA256` у Worker (`printf 'логин:пароль' | sha256sum`).
 - Ревью блоков дизайнерами: `/ubweb/review.html`. Замечания хранятся в Durable Object `UbwebReview` (SQLite, привязка `UBWEB_REVIEW` в `wrangler.jsonc`), API — `/ubweb/api/*` в `worker.js`, за тем же паролем.
 - `ubweb2/` — форк конструктора в дизайне арт-директора 2026 (andreev.uz/ubweb2/, тот же пароль). Подробности — `ubweb2/PROJECT_HANDOFF.md`.
+- `ubweb-shared/` — файлы, одинаковые у обоих конструкторов (`review.*`, `app.css`, `chrome.js`, `icons.js`, `site/chrome.css`, шрифты, иконки, общие картинки `site/lib/`). Адреса прежние: если файла нет в `ubweb/` или `ubweb2/`, `worker.js` отдаёт его из `ubweb-shared/` (`UBWEB_ALIAS` — один файл под двумя именами, например `site/chrome/DOTSpektraTekst-Medium.woff2` = `site/fonts/…`). Напрямую `/ubweb-shared/` отвечает 404. Файл, который должен отличаться в одном из конструкторов, просто кладите в его папку — он важнее общего.
 
 ## Неразлучник — /nerazluchnik/
 

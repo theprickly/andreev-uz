@@ -5,7 +5,7 @@
 // Нужно задать у Worker `andreev` (Settings → Variables and Secrets):
 //   GOOGLE_CLIENT_ID      — OAuth Client ID (Web application) из Google Cloud Console
 //   GOOGLE_CLIENT_SECRET  — его секрет (тип Secret)
-//   BIRTHDAYS_SESSION_SECRET — любая длинная случайная строка (тип Secret), подписывает cookie входа
+//   BIRTHDAYS_SESSION_SECRET — необязательно: ключ подписи cookie; без него ключ выводится из GOOGLE_CLIENT_SECRET
 // Redirect URI в Google: https://andreev.uz/birthdays/auth/callback
 //
 //   GET  /birthdays/auth/login     — уход на Google
@@ -35,8 +35,8 @@ export async function birthdays(request, env, url) {
   try {
     const p = url.pathname;
     if (p === BASE) return Response.redirect(url.origin + BASE + '/', 301);
-    if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET || !env.BIRTHDAYS_SESSION_SECRET || !env.BIRTHDAYS_DB) {
-      return page('Страница ещё не настроена', 'Владельцу: задайте GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET и BIRTHDAYS_SESSION_SECRET у Worker и привязку BIRTHDAYS_DB.', 503);
+    if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET || !env.BIRTHDAYS_DB) {
+      return page('Страница ещё не настроена', 'Владельцу: задайте GOOGLE_CLIENT_ID и GOOGLE_CLIENT_SECRET у Worker.', 503);
     }
     if (p === BASE + '/auth/login') return login(url, env);
     if (p === BASE + '/auth/callback') return callback(request, url, env);
@@ -114,7 +114,7 @@ async function callback(request, url, env) {
 
   const exp = Math.floor(Date.now() / 1000) + TTL;
   const body = b64u(JSON.stringify({ e: email, n: String(c.name || '').slice(0, 80), x: exp }));
-  const sig = await hmac(env.BIRTHDAYS_SESSION_SECRET, body);
+  const sig = await hmac(skey(env), body);
   return redirect(url.origin + BASE + '/', [cookie(COOKIE, body + '.' + sig, TTL), cookie(STATE, '', 0, BASE + '/auth')]);
 }
 
@@ -123,7 +123,7 @@ async function session(request, env) {
   if (!v) return null;
   const [body, sig] = v.split('.');
   if (!body || !sig) return null;
-  const good = await hmac(env.BIRTHDAYS_SESSION_SECRET, body);
+  const good = await hmac(skey(env), body);
   if (!timingSafe(good, sig)) return null;
   try {
     const s = JSON.parse(ub64(body));
@@ -231,6 +231,8 @@ a:focus-visible{outline:2px solid #fff;outline-offset:3px}</style></head><body><
 }
 
 // ---------- мелочи ----------
+
+function skey(env) { return env.BIRTHDAYS_SESSION_SECRET || 'birthdays-session:' + env.GOOGLE_CLIENT_SECRET; }
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', ...SEC } });

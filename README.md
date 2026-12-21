@@ -46,5 +46,5 @@
 - `birthdays/` — страница календаря (`index.html`), админка (`admin/`), шрифты и картинка. Данных о людях в репозитории нет.
 - `birthdays-worker.js` — вход через Google только для `@uzum.com`, API и админка. Подключён в `worker.js`, пути в `run_worker_first`.
 - Данные — в D1 `birthdays` (привязка `BIRTHDAYS_DB`, таблица `people`).
-- Секреты у Worker (тип Secret, чтобы деплой их не затирал): `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `BIRTHDAYS_SESSION_SECRET`, `BIRTHDAYS_ADMINS` (почты админов через запятую).
+- Секреты у Worker (тип Secret, чтобы деплой их не затирал): `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `BIRTHDAYS_ADMINS` (почты админов через запятую); `BIRTHDAYS_SESSION_SECRET` — необязательно (почты админов через запятую).
 - Google OAuth client: тип Web application, redirect URI `https://andreev.uz/birthdays/auth/callback`.

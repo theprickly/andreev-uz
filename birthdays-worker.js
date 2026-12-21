@@ -108,7 +108,7 @@ async function callback(request, url, env) {
   if (!r.ok) {
     const err = await r.json().catch(() => ({}));
     console.log('google token error', r.status, err.error, err.error_description);
-    return page('Вход не удался', 'Google не подтвердил вход (' + (err.error || r.status) + '). Попробуйте ещё раз через пару минут.', 400, true);
+    return page('Вход не удался', 'Google не подтвердил вход (' + (err.error || r.status) + (err.error_description ? ': ' + String(err.error_description).slice(0, 80) : '') + '). Попробуйте ещё раз через пару минут.', 400, true);
   }
   const tok = await r.json();
   // id_token получен напрямую от Google по TLS с нашим client_secret — подпись можно не проверять

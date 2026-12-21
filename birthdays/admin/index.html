@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Админка — дни рождения маркетологов</title>
+<style>
+@font-face{font-family:"DOT Spektra Tekst Mod";src:url(../fonts/SpektraMod-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"TT Uzum";src:url(../fonts/TTUzum-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"TT Uzum";src:url(../fonts/TTUzum-DemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{color-scheme:light dark;--violet:#7000ff;--bg:light-dark(#f5f5f7,#101010);--card:light-dark(#fff,#1c1c1d);--in:light-dark(#f5f5f7,#262628);--ink:light-dark(#010101,#fff);--muted:light-dark(rgba(1,1,1,.55),rgba(255,255,255,.55));--line:light-dark(rgba(1,1,1,.1),rgba(255,255,255,.12));--vi:light-dark(#7000ff,#a799ff);--ui:"TT Uzum",-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.4 var(--ui)}
+.w{max-width:1100px;margin:0 auto;padding:24px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font:700 clamp(32px,5vw,48px)/.95 "DOT Spektra Tekst Mod","Arial Narrow",Impact,sans-serif;text-transform:uppercase;margin:0}
+a{color:var(--vi);font-weight:600;text-decoration:none}
+.card{background:var(--card);border-radius:28px;padding:20px;margin-top:20px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.stat{color:var(--muted)}
+input,select,button{font:inherit;color:inherit}
+input,select{height:40px;border:0;border-radius:10px;background:var(--in);padding:0 10px;font-size:15px}
+.q{width:min(300px,100%);border-radius:999px;padding:0 16px;height:44px}
+button{height:40px;padding:0 14px;border:0;border-radius:10px;background:var(--in);font-weight:600;cursor:pointer}
+button.pri{background:var(--violet);color:#fff}
+button.del{color:#e5484d;background:none}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.row{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1.3fr) 70px minmax(0,1.2fr) minmax(0,1.4fr) auto auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.row.head{border-top:0;color:var(--muted);font-size:13px}
+.row.nodate .nm{box-shadow:inset 3px 0 0 #f5a524}
+.src{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.add{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1.3fr) 70px minmax(0,1.2fr) auto;gap:8px;margin-top:12px}
+.msg{min-height:1.4em;margin-top:10px;font-size:14px}
+.msg.err{color:#e5484d}
+@media(max-width:760px){.row,.add{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row .nm{grid-column:1/-1}.row.head{display:none}.src{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="w">
+ <div class="top"><h1>Админка</h1><a href="../">← К календарю</a></div>
+
+ <div class="card">
+  <strong>Добавить человека</strong>
+  <form class="add" id="addf">
+   <input id="an" placeholder="Имя и фамилия" maxlength="60" aria-label="Имя и фамилия" required>
+   <select id="at" aria-label="Команда" required></select>
+   <select id="ad" aria-label="День"></select>
+   <select id="am" aria-label="Месяц"></select>
+   <button class="pri" type="submit">Добавить</button>
+  </form>
+  <p class="msg" id="addmsg"></p>
+ </div>
+
+ <div class="card">
+  <div class="tools"><input class="q" id="q" type="search" placeholder="Поиск по имени или почте" aria-label="Поиск"><span class="stat" id="stat"></span></div>
+  <div class="row head"><span>Имя</span><span>Команда</span><span>День</span><span>Месяц</span><span>Кто внёс</span><span></span><span></span></div>
+  <div id="list"></div>
+  <p class="msg" id="msg"></p>
+ </div>
+</div>
+<script>
+{
+const T={dir:"Руководство",doc:"Документооборот",promo:"Промо",brand:"Бренд",res:"Исследования",mb:"Media Buying",cvm:"CVM",an:"Аналитика"};
+const MON=["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
+const SRC={list:"из списка",self:"сам",admin:"админ"};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const opt=(v,l,sel)=>`<option value="${esc(v)}"${String(sel)===String(v)?" selected":""}>${esc(l)}</option>`;
+const teamSel=v=>Object.entries(T).map(([k,l])=>opt(k,l,v)).join("");
+const daySel=v=>opt("","—",v??"")+Array.from({length:31},(_,i)=>opt(i+1,i+1,v)).join("");
+const monSel=v=>opt("","—",v??"")+MON.map((m,i)=>opt(i+1,m,v)).join("");
+let rows=[],q="";
+
+async function api(method,path,body){
+ const r=await fetch("../api/admin"+path,{method,headers:body?{"content-type":"application/json"}:{},body:body?JSON.stringify(body):undefined});
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok)throw new Error(j.error||"Ошибка "+r.status);
+ rows=j.people;draw();
+}
+function say(id,t,err){const e=$(id);e.textContent=t;e.className="msg"+(err?" err":"")}
+
+function draw(){
+ const ql=q.trim().toLowerCase();
+ const list=rows.filter(r=>!ql||r.name.toLowerCase().includes(ql)||(r.submitted_by||"").includes(ql));
+ const noDate=rows.filter(r=>!r.d).length;
+ $("stat").textContent=`Всего ${rows.length}, без даты ${noDate}`;
+ $("list").innerHTML=list.map(r=>`<form class="row${r.d?"":" nodate"}" data-id="${r.id}">
+  <input class="nm" name="name" value="${esc(r.name)}" maxlength="60" aria-label="Имя">
+  <select name="team" aria-label="Команда">${teamSel(r.team)}</select>
+  <select name="d" aria-label="День">${daySel(r.d)}</select>
+  <select name="m" aria-label="Месяц">${monSel(r.m)}</select>
+  <span class="src" title="${esc(r.submitted_by||"")}">${esc(SRC[r.source]||r.source)}${r.submitted_by?" · "+esc(r.submitted_by):""}</span>
+  <button type="submit" class="pri" disabled>Сохранить</button>
+  <button type="button" class="del">Удалить</button>
+ </form>`).join("");
+}
+
+$("list").addEventListener("input",e=>{const f=e.target.closest("form");if(f)f.querySelector(".pri").disabled=false});
+$("list").addEventListener("change",e=>{const f=e.target.closest("form");if(f)f.querySelector(".pri").disabled=false});
+$("list").addEventListener("submit",async e=>{
+ e.preventDefault();const f=e.target,fd=new FormData(f);
+ const body={name:fd.get("name"),team:fd.get("team"),d:fd.get("d")||null,m:fd.get("m")||null};
+ if(!!body.d!==!!body.m){say("msg","Укажите и день, и месяц — или оставьте оба пустыми.",true);return}
+ try{await api("PUT","/"+f.dataset.id,body);say("msg","Сохранено: "+body.name)}catch(err){say("msg",err.message,true)}
+});
+$("list").addEventListener("click",async e=>{
+ const b=e.target.closest(".del");if(!b)return;const f=b.closest("form");const r=rows.find(x=>x.id==f.dataset.id);
+ if(!confirm("Удалить «"+r.name+"» из календаря? Это нельзя отменить."))return;
+ try{await api("DELETE","/"+r.id);say("msg","Удалено: "+r.name)}catch(err){say("msg",err.message,true)}
+});
+$("q").addEventListener("input",e=>{q=e.target.value;draw()});
+
+$("at").innerHTML=opt("","Команда","")+teamSel("");$("ad").innerHTML=daySel(null);$("am").innerHTML=monSel(null);
+$("addf").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const body={name:$("an").value,team:$("at").value,d:$("ad").value||null,m:$("am").value||null};
+ if(!!body.d!==!!body.m){say("addmsg","Укажите и день, и месяц — или оставьте оба пустыми.",true);return}
+ try{await api("POST","",body);say("addmsg","Добавлен: "+body.name.trim());e.target.reset()}catch(err){say("addmsg",err.message,true)}
+});
+
+fetch("../api/admin").then(r=>r.json()).then(j=>{rows=j.people||[];draw()}).catch(()=>say("msg","Не удалось загрузить список.",true));
+}
+</script>
+</body>
+</html>

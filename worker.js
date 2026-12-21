@@ -1,4 +1,5 @@
 import { DurableObject } from 'cloudflare:workers';
+import { birthdays } from './birthdays-worker.js';
 
 // andreev.uz — Worker.
 // Всё, кроме /mave/api/*, отдаётся как статика (env.ASSETS).
@@ -44,6 +45,8 @@ export default {
     if (url.pathname === UBWEB_SHARED.slice(0, -1) || url.pathname.startsWith(UBWEB_SHARED)) {
       return new Response('Not found', { status: 404, headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } });
     }
+    // /birthdays/ — дни рождения маркетинга Uzum Bank, вход через Google только для @uzum.com (birthdays-worker.js)
+    if (url.pathname === '/birthdays' || url.pathname.startsWith('/birthdays/')) return birthdays(request, env, url);
     const legacy = url.pathname.match(LEGACY_BOOK);
     if (legacy) {
       // sw.js остаётся на месте: он снимает старый service worker у читателей (редирект на скрипт SW браузер не примет).

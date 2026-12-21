@@ -7,3 +7,4 @@ tools
 worker.js
 .wrangler
 .gitignore
+birthdays-worker.js

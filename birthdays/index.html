@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Дни рождения маркетологов</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+@font-face{font-family:"DOT Spektra Tekst Mod";src:url(fonts/SpektraMod-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"DOT Spektra Tekst";src:url(fonts/Spektra-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"TT Uzum";src:url(fonts/TTUzum-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"TT Uzum";src:url(fonts/TTUzum-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"TT Uzum";src:url(fonts/TTUzum-DemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{color-scheme:light dark;--violet:#7000ff;--bg:light-dark(#f5f5f7,#101010);--card:light-dark(#fff,#1c1c1d);--in:light-dark(#f5f5f7,#262628);--ink:light-dark(#010101,#fff);--muted:light-dark(rgba(1,1,1,.55),rgba(255,255,255,.55));--line:light-dark(rgba(1,1,1,.1),rgba(255,255,255,.12));--vi:light-dark(#7000ff,#a799ff);--soft:light-dark(#f3ecff,#2a2440);--ui:"TT Uzum",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--brand:"DOT Spektra Tekst Mod","Arial Narrow",Impact,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-ui=light]{color-scheme:light!important}:root[data-ui=dark]{color-scheme:dark!important}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 var(--ui);letter-spacing:-.01em;overflow-x:clip}
+.w{max-width:1008px;margin:0 auto;padding:0 24px}
+h1,h2,h3,p{margin:0}
+button,input{font:inherit;color:inherit;letter-spacing:inherit}
+:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+@media(max-width:700px){.w{padding:0 16px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:16px;font-size:14px;color:var(--muted)}
+.who{display:flex;gap:14px;flex-wrap:wrap;margin-left:auto}.who a{color:var(--vi);text-decoration:none;font-weight:600}
+.seg{display:inline-flex;background:var(--card);border-radius:999px;padding:4px}
+.seg button{height:36px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--muted);font-weight:600;font-size:14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--violet);color:#fff}
+.hero{padding:24px 0 0}
+.stage{border-radius:36px;background:radial-gradient(70% 90% at 75% 55%,#6a14c4,#4e0b95 60%,#3a0476);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;overflow:hidden;color:#fff}
+.ht{padding:40px 0 40px 44px}
+.eyebrow{font-size:17px;color:rgba(255,255,255,.7);margin-bottom:12px}
+.hero h1{font:700 clamp(40px,6vw,60px)/.92 var(--brand);text-transform:uppercase;letter-spacing:-.01em;color:#fff}
+.lead{font-size:clamp(18px,2vw,20px);margin-top:14px}
+.lead b{font-weight:600;color:#d9c2ff}
+.stage img{display:block;width:100%;height:auto;aspect-ratio:1;-webkit-mask:radial-gradient(closest-side,#000 80%,transparent);mask:radial-gradient(closest-side,#000 80%,transparent)}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr);border-radius:28px}.ht{padding:28px 24px 0}.stage img{width:min(440px,100%);margin:-8px auto 0}}
+</style>
+<div class="w bar"><span>Маркетинг · Uzum Bank</span>
+ <span class="who"><span id="me"></span><a id="adm" href="admin/" hidden>Админка</a><a href="auth/logout">Выйти</a></span>
+ <div class="seg" id="theme" role="group" aria-label="Тема"><button type="button" data-t="light" aria-pressed="false">Светлая</button><button type="button" data-t="dark" aria-pressed="false">Тёмная</button><button type="button" data-t="auto" aria-pressed="true">Авто</button></div></div>
+<header class="w hero">
+ <div class="stage">
+  <div class="ht">
+   <p class="eyebrow" id="kick">Следующий день рождения</p>
+   <h1 id="hName">&nbsp;</h1>
+   <p class="lead" id="hWhen">&nbsp;</p>
+  </div>
+  <img src="hero.webp" width="1200" height="1200" alt="Карта Uzum в праздничном колпаке прыгает среди конфетти рядом с подарками" fetchpriority="high">
+ </div>
+</header>
+
+<style>
+.sec{padding:40px 0 0}
+.sec h2{font-weight:600;font-size:clamp(24px,3vw,30px);line-height:1.15;letter-spacing:-.02em;margin-bottom:20px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fc{background:var(--card);border-radius:36px;padding:24px}
+.ic{width:56px;height:56px;border-radius:16px;background:var(--soft);color:var(--vi);display:grid;place-content:center;text-align:center;line-height:1;margin-bottom:28px}
+.ic b{font:700 24px/1 var(--brand)}
+.ic small{font-size:11px;font-weight:600;margin-top:3px}
+.fc h3{font-weight:600;font-size:20px;line-height:1.15;letter-spacing:-.02em}
+.fc p{color:var(--muted);margin-top:8px}
+@media(max-width:860px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.cards{grid-template-columns:minmax(0,1fr)}.fc{border-radius:28px}}
+</style>
+<section class="w sec" aria-labelledby="nh">
+ <h2 id="nh">Дальше</h2>
+ <div class="cards" id="next"></div>
+</section>
+
+<style>
+.yr{margin-top:40px;background:var(--card);border-radius:36px;padding:28px}
+.yh{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.yh h2{margin:0}
+.yr input{width:min(320px,100%);height:44px;border-radius:999px;border:0;background:var(--in);padding:0 20px;font-size:16px}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.mo{background:var(--in);border-radius:24px;padding:18px 18px 10px}
+.mo.now{background:var(--soft)}
+.mo h3{font-weight:600;font-size:17px;display:flex;justify-content:space-between;margin-bottom:8px}
+.mo h3 span{color:var(--muted);font-weight:500;font-size:14px}
+.p{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line);align-items:baseline}
+.p:first-of-type{border-top:0}
+.p .d{font:700 20px/1 var(--brand);color:var(--vi)}
+.p .t{display:block;font-size:14px;color:var(--muted)}
+.p.soon .t::after{content:" · скоро";color:var(--vi);font-weight:600}
+.p.past{opacity:.45}
+.we{display:inline-block;font-size:12px;font-weight:600;line-height:1;padding:4px 8px;border-radius:999px;background:var(--soft);color:var(--vi);margin-left:6px;vertical-align:2px}
+.empty{color:var(--muted);font-size:14px;padding:6px 0}
+@media(max-width:520px){.yr{padding:20px;border-radius:28px}}
+</style>
+<section class="w">
+ <div class="yr">
+  <div class="yh"><h2 class="sec-h" style="font-weight:600;font-size:clamp(24px,3vw,30px);letter-spacing:-.02em">Год по месяцам</h2>
+   <input id="q" type="search" placeholder="Найти по имени" aria-label="Поиск по имени" autocomplete="off"></div>
+  <div class="months" id="months"></div>
+ </div>
+</section>
+
+<style>
+.cta{margin-top:40px;border-radius:30px;background:linear-gradient(180deg,#0e0039 20%,#7b00ff 118%);color:#fff;padding:40px 44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px}
+.big{font:700 clamp(64px,10vw,104px)/.85 var(--brand)}
+.cta h2{font-weight:600;font-size:clamp(24px,3vw,30px);letter-spacing:-.02em;margin:14px 0 10px}
+.cta p{color:rgba(255,255,255,.75);margin-bottom:22px;max-width:36ch}
+.btn{height:48px;padding:0 22px;border-radius:12px;border:0;background:#fff;color:#010101;font-weight:600;font-size:17px;cursor:pointer}
+.btn:hover{background:#f3ecff}
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px;align-content:start}
+.groups h3{font-weight:600;font-size:14px;color:rgba(255,255,255,.6);margin-bottom:6px}
+.groups ul{margin:0;padding:0;list-style:none}
+.groups li{padding:2px 0}
+.nm{min-height:40px;padding:6px 14px;border:0;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-weight:500;font-size:15px;cursor:pointer;text-align:start}
+.nm:hover{background:rgba(255,255,255,.22)}
+.nm:disabled{cursor:default;background:none;padding-inline:0}
+dialog{border:0;border-radius:32px;background:var(--card);color:var(--ink);padding:28px;width:min(420px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog h2{font-weight:600;font-size:24px;letter-spacing:-.02em;margin-bottom:6px}
+dialog .sub{color:var(--muted);margin-bottom:20px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:10px}
+dialog label.f{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+dialog input[type=text]{width:100%;height:48px;border-radius:14px;border:0;background:var(--in);color:var(--ink);font:inherit;font-size:16px;padding:0 14px}
+dialog select{width:100%;height:48px;border-radius:14px;border:0;background:var(--in);color:var(--ink);font:inherit;font-size:16px;padding:0 12px}
+.ok{display:flex;gap:12px;align-items:flex-start;margin:20px 0;cursor:pointer}
+.ok input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--violet);flex:none}
+.acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.b2{height:48px;padding:0 20px;border-radius:12px;border:0;font-weight:600;font-size:16px;cursor:pointer;background:var(--in);color:var(--ink)}
+.b2.pri{background:var(--violet);color:#fff}
+.b2:disabled{opacity:.4;cursor:default}
+.err{color:#e5484d;font-size:14px;margin-top:10px;min-height:1em}
+@media(max-width:760px){.cta{grid-template-columns:minmax(0,1fr);padding:28px 24px}}
+</style>
+<section class="w" style="padding-bottom:48px">
+ <div class="cta" aria-labelledby="mh">
+  <div>
+   <div class="big" id="missN"></div>
+   <h2 id="mh">Дата неизвестна</h2>
+   <p id="mhint">Нажмите на своё имя и укажите день рождения: он сразу появится в календаре. Год не нужен.</p>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="add" type="button" hidden>Меня нет в списке</button></div>
+  </div>
+  <div class="groups" id="groups"></div>
+ </div>
+ <dialog id="dlg" aria-labelledby="dh">
+  <form id="frm" method="dialog">
+   <h2 id="dh">&nbsp;</h2>
+   <p class="sub">Укажите день и месяц рождения</p>
+   <div id="newf" hidden>
+    <label class="f" for="fn">Имя и фамилия</label><input id="fn" type="text" maxlength="60" autocomplete="name" placeholder="Например, Дилноза Каримова">
+    <label class="f" for="ft" style="margin-top:12px">Команда</label><select id="ft"></select>
+    <div style="height:12px"></div>
+   </div>
+   <div class="row">
+    <div><label class="f" for="fd">День</label><select id="fd"></select></div>
+    <div><label class="f" for="fm">Месяц</label><select id="fm"></select></div>
+   </div>
+   <label class="ok"><input type="checkbox" id="fc"><span id="fcl">Подтверждаю, что это я и это мой день рождения</span></label>
+   <div class="acts"><button type="button" class="b2" id="fx">Отмена</button><button type="submit" class="b2 pri" id="fs" disabled>Сохранить</button></div>
+   <p class="err" id="fe" role="alert"></p>
+  </form>
+ </dialog>
+</section>
+
+<script>
+{
+const T={dir:"Руководство",doc:"Документооборот",promo:"Промо",brand:"Бренд",res:"Исследования",mb:"Media Buying",cvm:"CVM",an:"Аналитика"};
+const MON=["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
+const GEN=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+const SH=["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"];
+const WD=["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const $=i=>document.getElementById(i);
+const n=new Date(),today=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+const plural=(k,a,b,c)=>{const m=k%10,h=k%100;return m==1&&h!=11?a:m>=2&&m<=4&&(h<10||h>=20)?b:c};
+const mk=(name,d,m,t)=>{let dt=new Date(today.getFullYear(),m-1,d);if(dt<today)dt=new Date(today.getFullYear()+1,m-1,d);return{name,d,m,t,dt,n:Math.round((dt-today)/864e5)}};
+let BASE=[],M={},me=null;
+const inN=k=>k==0?"сегодня":k==1?"завтра":"через "+k+" "+plural(k,"день","дня","дней");
+let teamOf={};
+const idOf=s=>{let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return"p"+(h>>>0).toString(36)};
+const DIM=[31,29,31,30,31,30,31,31,30,31,30,31];
+const isWE=dt=>dt.getDay()==0||dt.getDay()==6;
+const WE='<span class="we">в выходной</span>';
+let added={},P=[],q="",db=null;
+
+function compute(){
+ P=[...BASE].sort((a,b)=>a.n-b.n);
+}
+function hero(){
+ if(!P.length)return;
+ const first=P[0],same=P.filter(p=>p.n==first.n);
+ $("kick").textContent=first.n==0?"Сегодня день рождения":"Следующий день рождения";
+ $("hName").textContent=same.map(p=>p.name).join(" и ");
+ $("hWhen").innerHTML=esc(first.d+" "+GEN[first.m-1]+", "+WD[first.dt.getDay()]+" · ")+"<b>"+esc(inN(first.n))+"</b>"+(isWE(first.dt)?esc(" · в выходной, поздравим в пятницу"):"");
+ $("next").innerHTML=P.filter(p=>p.n>first.n).slice(0,6).map(p=>`<article class="fc"><div class="ic"><b>${p.d}</b><small>${SH[p.m-1]}</small></div><h3>${esc(p.name)}</h3><p>${esc(T[p.t])} · ${esc(inN(p.n))}${isWE(p.dt)?WE:""}</p></article>`).join("");
+}
+function draw(){
+ const ql=q.trim().toLowerCase();
+ const list=P.filter(p=>!ql||p.name.toLowerCase().includes(ql));
+ const cm=today.getMonth();
+ $("months").innerHTML=Array.from({length:12},(_,i)=>(cm+i)%12).map(mi=>{
+  const ps=list.filter(p=>p.m-1==mi).sort((a,b)=>a.d-b.d);
+  const rows=ps.map(p=>{const past=mi==cm&&p.d<today.getDate();const soon=!past&&p.n<=14;
+   const we=isWE(new Date(today.getFullYear()+(mi<cm?1:0),p.m-1,p.d));
+   return `<div class="p${soon?" soon":""}${past?" past":""}"><span class="d">${p.d}</span><span>${esc(p.name)}${we?WE:""}<span class="t">${esc(T[p.t])}</span></span></div>`}).join("");
+  return `<article class="mo${mi==cm?" now":""}"><h3>${MON[mi]}${mi==11?" 😱":""}<span>${ps.length||""}</span></h3>${rows||'<div class="empty">Нет дат</div>'}</article>`;
+ }).join("");
+}
+function missing(){
+ const left=Object.entries(M).map(([k,v])=>[k,v.filter(x=>!added[x])]).filter(([,v])=>v.length);
+ $("missN").textContent=left.reduce((s,[,v])=>s+v.length,0);
+ $("groups").innerHTML=left.map(([k,v])=>`<div><h3>${esc(T[k])} · ${v.length}</h3><ul>${v.map(x=>`<li><button type="button" class="nm" data-n="${esc(x)}"${db?"":" disabled"}>${esc(x)}</button></li>`).join("")}</ul></div>`).join("")||'<p>Даты есть у всех. Спасибо!</p>';
+ $("mhint").textContent=db?"Нажмите на своё имя и укажите день рождения: он сразу появится в календаре. Год не нужен.":"Отправьте сообщение в общий чат и попросите прислать день и месяц, год не нужен.";
+}
+function all(){compute();hero();draw();missing()}
+all();
+$("q").addEventListener("input",e=>{q=e.target.value;draw()});
+
+// Theme
+const root=document.documentElement;
+function setTheme(t){
+ if(t=="auto")root.removeAttribute("data-ui");else root.setAttribute("data-ui",t);
+ for(const b of $("theme").children)b.setAttribute("aria-pressed",b.dataset.t==t);
+ try{localStorage.setItem("bd-theme",t)}catch(e){}
+}
+try{const t=localStorage.getItem("bd-theme");if(t)setTheme(t)}catch(e){}
+$("theme").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setTheme(b.dataset.t)});
+
+// Dialog
+const dlg=$("dlg"),fd=$("fd"),fm=$("fm"),fc=$("fc"),fs=$("fs");
+fm.innerHTML='<option value="">—</option>'+MON.map((m,i)=>`<option value="${i+1}">${m}</option>`).join("");
+const days=()=>{const max=DIM[(+fm.value||1)-1],cur=fd.value;fd.innerHTML='<option value="">—</option>'+Array.from({length:max},(_,i)=>`<option>${i+1}</option>`).join("");if(+cur<=max)fd.value=cur};
+days();
+let who="",isNew=false;
+const fn=$("fn"),ft=$("ft");
+ft.innerHTML='<option value="">—</option>'+Object.entries(T).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+const nm=()=>fn.value.trim().replace(/\s+/g," ");
+const valid=()=>{fs.disabled=!(fd.value&&fm.value&&fc.checked&&(!isNew||(nm().length>=2&&ft.value)))};
+fn.addEventListener("input",()=>{if(isNew)$("fcl").textContent="Подтверждаю, что я — "+(nm()||"…")+", и это мой день рождения";valid()});ft.addEventListener("change",valid);
+function openDlg(name){
+ isNew=!name;who=name||"";$("newf").hidden=!isNew;
+ $("dh").textContent=isNew?"Добавить себя":who;
+ fn.value="";ft.value="";fd.value="";fm.value="";days();fc.checked=false;$("fe").textContent="";
+ $("fcl").textContent="Подтверждаю, что я — "+(who||"…")+", и это мой день рождения";
+ valid();dlg.showModal();(isNew?fn:fm).focus();
+}
+$("add").addEventListener("click",()=>{if(db)openDlg("")});
+fm.addEventListener("change",()=>{days();valid()});fd.addEventListener("change",valid);fc.addEventListener("change",valid);
+$("groups").addEventListener("click",e=>{const b=e.target.closest(".nm");if(b&&db)openDlg(b.dataset.n)});
+$("fx").addEventListener("click",()=>dlg.close());
+$("frm").addEventListener("submit",async e=>{e.preventDefault();if(fs.disabled)return;
+ fs.disabled=true;fs.textContent="Сохраняем…";
+ try{
+  if(isNew){who=nm();if(BASE.some(p=>p.name.toLowerCase()==who.toLowerCase())||added[who]){$("fe").textContent="Этот человек уже есть в календаре.";return}
+   if(teamOf[who]){isNew=false}}
+  const doc={name:who,d:+fd.value,m:+fm.value,confirmed:true,at:Date.now()};if(isNew)doc.t=ft.value;
+  const body={name:who,d:doc.d,m:doc.m,confirm:true};if(doc.t)body.team=doc.t;
+  const res=await fetch("api/date",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});
+  const j=await res.json().catch(()=>({}));
+  if(!res.ok){$("fe").textContent=j.error||"Не получилось сохранить.";return}
+  apply(j);dlg.close()}
+ catch(err){$("fe").textContent="Не получилось сохранить. Проверьте интернет и попробуйте ещё раз."}
+ finally{fs.textContent="Сохранить";valid()}});
+
+// Data
+function apply(j){
+ me=j.me;
+ BASE=j.people.filter(p=>p.d).map(p=>mk(p.name,p.d,p.m,p.team));
+ M={};teamOf={};
+ for(const p of j.people.filter(p=>!p.d)){(M[p.team]??=[]).push(p.name);teamOf[p.name]=p.team}
+ db=true;$("add").hidden=false;
+ $("me").textContent=me.email;$("adm").hidden=!me.admin;
+ all();
+}
+fetch("api/people",{credentials:"same-origin"}).then(r=>{if(r.status==401){location.reload();throw 0}return r.json()}).then(apply).catch(()=>{});
+addEventListener("claude:export",e=>e.detail.setRows("#months",P.map(p=>({"Имя":p.name,"Дата":p.d+" "+GEN[p.m-1],"Команда":T[p.t]}))));
+}
+</script>
+</body>
+</html>

@@ -31,7 +31,10 @@ const SEC = {
   'Referrer-Policy': 'no-referrer',
 };
 
-export async function birthdays(request, env, url) {
+export async function birthdays(request, env0, url) {
+  // Значения из панели Cloudflare могут прийти с пробелом или переносом строки на конце
+  const env = { ...env0 };
+  for (const k of ['GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'BIRTHDAYS_SESSION_SECRET', 'BIRTHDAYS_ADMINS']) if (typeof env[k] === 'string') env[k] = env[k].trim();
   try {
     const p = url.pathname;
     if (p === BASE) return Response.redirect(url.origin + BASE + '/', 301);
@@ -42,6 +45,8 @@ export async function birthdays(request, env, url) {
     if (p === BASE + '/auth/callback') return callback(request, url, env);
     if (p === BASE + '/auth/logout') return redirect(url.origin + BASE + '/', [cookie(COOKIE, '', 0)]);
 
+    // Шрифты нужны и странице входа
+    if (p.startsWith(BASE + '/fonts/')) return env.ASSETS.fetch(request);
     const user = await session(request, env);
     if (!user) {
       if (p.startsWith(BASE + '/api/')) return json({ error: 'Нужно войти' }, 401);
@@ -100,7 +105,11 @@ async function callback(request, url, env) {
       grant_type: 'authorization_code',
     }),
   });
-  if (!r.ok) return page('Вход не удался', 'Google не подтвердил вход. Попробуйте ещё раз.', 400, true);
+  if (!r.ok) {
+    const err = await r.json().catch(() => ({}));
+    console.log('google token error', r.status, err.error, err.error_description);
+    return page('Вход не удался', 'Google не подтвердил вход (' + (err.error || r.status) + '). Попробуйте ещё раз через пару минут.', 400, true);
+  }
   const tok = await r.json();
   // id_token получен напрямую от Google по TLS с нашим client_secret — подпись можно не проверять
   // (так разрешает документация Google), но поля проверяем все.

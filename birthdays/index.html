@@ -181,7 +181,7 @@ let teamOf={};
 const idOf=s=>{let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return"p"+(h>>>0).toString(36)};
 const DIM=[31,29,31,30,31,30,31,31,30,31,30,31];
 const isWE=dt=>dt.getDay()==0||dt.getDay()==6;
-const WE='<span class="we">в выходной</span>';
+const WE=dt=>`<span class="we">${dt.getDay()==6?"в субботу":"в воскресенье"}</span>`;
 let added={},P=[],q="",db=null;
 
 function compute(){
@@ -192,8 +192,8 @@ function hero(){
  const first=P[0],same=P.filter(p=>p.n==first.n);
  $("kick").textContent=first.n==0?"Сегодня день рождения":"Следующий день рождения";
  $("hName").textContent=same.map(p=>p.name).join(" и ");
- $("hWhen").innerHTML=esc(first.d+" "+GEN[first.m-1]+", "+WD[first.dt.getDay()]+" · ")+"<b>"+esc(inN(first.n))+"</b>"+(isWE(first.dt)?esc(" · в выходной, поздравим в пятницу"):"");
- $("next").innerHTML=P.filter(p=>p.n>first.n).slice(0,6).map(p=>`<article class="fc"><div class="ic"><b>${p.d}</b><small>${SH[p.m-1]}</small></div><h3>${esc(p.name)}</h3><p>${esc(T[p.t])} · ${esc(inN(p.n))}${isWE(p.dt)?WE:""}</p></article>`).join("");
+ $("hWhen").innerHTML=esc(first.d+" "+GEN[first.m-1]+", "+WD[first.dt.getDay()]+" · ")+"<b>"+esc(inN(first.n))+"</b>"+(isWE(first.dt)?esc(" · поздравим в пятницу"):"");
+ $("next").innerHTML=P.filter(p=>p.n>first.n).slice(0,6).map(p=>`<article class="fc"><div class="ic"><b>${p.d}</b><small>${SH[p.m-1]}</small></div><h3>${esc(p.name)}</h3><p>${esc(T[p.t])} · ${esc(inN(p.n))}${isWE(p.dt)?WE(p.dt):""}</p></article>`).join("");
 }
 function draw(){
  const ql=q.trim().toLowerCase();
@@ -202,8 +202,8 @@ function draw(){
  $("months").innerHTML=Array.from({length:12},(_,i)=>(cm+i)%12).map(mi=>{
   const ps=list.filter(p=>p.m-1==mi).sort((a,b)=>a.d-b.d);
   const rows=ps.map(p=>{const past=mi==cm&&p.d<today.getDate();const soon=!past&&p.n<=14;
-   const we=isWE(new Date(today.getFullYear()+(mi<cm?1:0),p.m-1,p.d));
-   return `<div class="p${soon?" soon":""}${past?" past":""}"><span class="d">${p.d}</span><span>${esc(p.name)}${we?WE:""}<span class="t">${esc(T[p.t])}</span></span></div>`}).join("");
+   const wd=new Date(today.getFullYear()+(mi<cm?1:0),p.m-1,p.d),we=isWE(wd);
+   return `<div class="p${soon?" soon":""}${past?" past":""}"><span class="d">${p.d}</span><span>${esc(p.name)}${we?WE(wd):""}<span class="t">${esc(T[p.t])}</span></span></div>`}).join("");
   return `<article class="mo${mi==cm?" now":""}"><h3>${MON[mi]}${mi==11?" 😱":""}<span>${ps.length||""}</span></h3>${rows||'<div class="empty">Нет дат</div>'}</article>`;
  }).join("");
 }

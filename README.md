@@ -48,3 +48,10 @@
 - Данные — в D1 `birthdays` (привязка `BIRTHDAYS_DB`, таблица `people`).
 - Секреты у Worker (тип Secret, чтобы деплой их не затирал): `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `BIRTHDAYS_ADMINS` (почты админов через запятую); `BIRTHDAYS_SESSION_SECRET` — необязательно (почты админов через запятую).
 - Google OAuth client: тип Web application, redirect URI `https://andreev.uz/birthdays/auth/callback`.
+
+## cards.andreev.uz
+
+Отдельный статический Worker `uz-cards`. В `tools/cards/site/` лежит собранный сайт (снимок с продакшена, исходников фронтенда в репозитории нет), данные — `site/data/cards.json`.
+
+1. Добавить отчёт ЦБ: `python3 tools/cards/update.py <id страницы cbu.uz> <дата публикации>`.
+2. Выложить: `cd tools/cards && npx wrangler deploy`.

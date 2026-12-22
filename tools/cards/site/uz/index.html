@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>O‘zbekiston bank kartalari bozori — Markaziy bank ma’lumotlari bo‘yicha banklar reytingi</title>
+  <meta name="description" content="O‘zbekistonda muomalada qancha bank kartasi bor, qaysi banklar yetakchi va oy davomida kim eng ko‘p o‘sdi. O‘zbekiston Respublikasi Markaziy bankining oylik hisobotlari asosida reyting, bozor ulushi va dinamika." />
+  <meta property="og:title" content="O‘zbekiston bank kartalari bozori" />
+  <meta name="data-root" content="../" />
+  <link rel="alternate" hreflang="ru" href="https://cards.andreev.uz/" />
+  <link rel="alternate" hreflang="uz" href="https://cards.andreev.uz/uz/" />
+  <link rel="alternate" hreflang="en" href="https://cards.andreev.uz/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://cards.andreev.uz/" />
+  <meta property="og:description" content="Markaziy bankning rasmiy ma’lumotlari bo‘yicha banklar reytingi, bozor ulushi va kartalar soni dinamikasi." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='7' width='26' height='18' rx='3' fill='%231c5cab'/%3E%3Crect x='3' y='11' width='26' height='3' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="../assets/main-DPEu0pcE.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-BAQFGPyC.css">
+</head>
+<body>
+  <a class="skip" href="#ranking">Reytingga o‘tish</a>
+  <header class="masthead wrap">
+    <div class="top-line"><p class="kicker">To‘lov statistikasi · O‘zbekiston Respublikasi Markaziy banki</p><nav class="lang-nav" aria-label="Sayt tili"><a href="../" lang="ru" hreflang="ru" data-lang="ru">Рус</a><a href="../uz/" aria-current="page" lang="uz" data-lang="uz">O‘zb</a><a href="../en/" lang="en" hreflang="en" data-lang="en">Eng</a></nav></div>
+    <h1>O‘zbekiston bank kartalari bozori</h1>
+    <div class="controls-bar">
+      <label class="field">
+        <span>Ma’lumotlar sanasi</span>
+        <select id="date-select" aria-describedby="date-hint"></select>
+      </label>
+      <a id="source-link" class="source-link" href="#" target="_blank" rel="noopener">MB hisoboti<span aria-hidden="true"> ↗</span></a>
+      <span id="date-hint" class="hint"></span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="status" role="status" class="status" hidden></div>
+
+    <section aria-labelledby="kpi-h" class="kpis">
+      <h2 id="kpi-h" class="sr-only">Asosiy ko‘rsatkichlar</h2>
+      <article class="kpi">
+        <h3>Mamlakatda muomaladagi kartalar</h3>
+        <p class="kpi-value" id="kpi-total">—</p>
+        <p class="kpi-note" id="kpi-total-note"></p>
+      </article>
+      <article class="kpi">
+        <h3>Oldingi oyga nisbatan o‘zgarish</h3>
+        <p class="kpi-value" id="kpi-delta">—</p>
+        <p class="kpi-note" id="kpi-delta-note"></p>
+      </article>
+      <article class="kpi">
+        <h3>Oy davomida eng katta o‘sish</h3>
+        <p class="kpi-value" id="kpi-gainer">—</p>
+        <p class="kpi-note" id="kpi-gainer-note"></p>
+      </article>
+    </section>
+
+    <div class="grid-2">
+      <section aria-labelledby="top-h" class="panel" id="ranking">
+        <div class="panel-head">
+          <h2 id="top-h">Kartalar soni bo‘yicha TOP-10 bank</h2>
+          <p class="panel-sub">Taqqoslashga qo‘shish uchun bank nomini bosing</p>
+        </div>
+        <ol id="top10" class="top10"></ol>
+      </section>
+
+      <section aria-labelledby="chart-h" class="panel">
+        <div class="panel-head">
+          <h2 id="chart-h">Dinamika va taqqoslash</h2>
+        </div>
+        <div class="chart-controls">
+          <div class="seg" role="radiogroup" aria-label="Ko‘rsatkich" id="metric-group">
+            <button type="button" role="radio" data-v="cards">Kartalar</button>
+            <button type="button" role="radio" data-v="share">Bozor ulushi</button>
+            <button type="button" role="radio" data-v="rank">Reytingdagi o‘rin</button>
+          </div>
+          <div class="seg" role="radiogroup" aria-label="Davr" id="period-group">
+            <button type="button" role="radio" data-v="6">6 oy</button>
+            <button type="button" role="radio" data-v="12">12 oy</button>
+            <button type="button" role="radio" data-v="all">Butun davr</button>
+          </div>
+        </div>
+        <div class="bank-picker">
+          <ul id="chips" class="chips" aria-label="Taqqoslanayotgan banklar"></ul>
+          <label class="field add-bank">
+            <span class="sr-only">Taqqoslashga bank qo‘shish</span>
+            <select id="add-bank"></select>
+          </label>
+        </div>
+        <p id="picker-msg" class="picker-msg" role="status"></p>
+        <div class="chart-box">
+          <canvas id="chart" tabindex="0" role="img" aria-describedby="chart-help"></canvas>
+          <p id="chart-empty" class="chart-empty" hidden>Dinamikani ko‘rish uchun bankni tanlang</p>
+        </div>
+        <p id="chart-help" class="hint">Aniq qiymatni ko‘rish uchun grafik ustiga olib boring yoki bosing. Klaviaturada: grafikni tanlang, so‘ng ← → tugmalari.</p>
+        <div class="chart-actions"><button type="button" id="png" class="btn btn-small">Grafikni yuklab olish (PNG)</button></div>
+        <details class="chart-table">
+          <summary>Grafik qiymatlari jadvalda</summary>
+          <div class="table-scroll" id="chart-table"></div>
+        </details>
+      </section>
+    </div>
+
+    <section aria-labelledby="ins-h" class="panel insights" id="highlights">
+      <div class="panel-head"><h2 id="ins-h"></h2><p class="panel-sub" id="ins-sub"></p></div>
+      <div class="ins-cols">
+        <div><h3 class="ins-group" id="ins-month-h"></h3><ul class="ins-list" id="ins-month"></ul></div>
+        <div><h3 class="ins-group" id="ins-trends-h"></h3><ul class="ins-list" id="ins-trends"></ul></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="table-h" class="panel">
+      <div class="panel-head table-head">
+        <div>
+          <h2 id="table-h">Barcha banklar</h2>
+          <p class="panel-sub" id="table-sub"></p>
+        </div>
+        <div class="table-tools">
+          <label class="field search">
+            <span class="sr-only">Bankni qidirish</span>
+            <input id="search" type="search" placeholder="Bankni topish" autocomplete="off" />
+          </label>
+          <button type="button" id="csv" class="btn">CSV yuklab olish</button>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="rank-table" id="rank-table">
+          <caption class="sr-only">Muomaladagi kartalar soni bo‘yicha banklar reytingi</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-k="rank" class="num">O‘rin</th>
+              <th scope="col" data-k="name">Bank</th>
+              <th scope="col" data-k="cards" class="num">Muomaladagi kartalar</th>
+              <th scope="col" data-k="share" class="num">Bozor ulushi</th>
+              <th scope="col" data-k="delta" class="num">Bir oyda, dona</th>
+              <th scope="col" data-k="deltaPct" class="num">Bir oyda, %</th>
+              <th scope="col" data-k="shareDelta" class="num">Ulush, f. p.</th>
+            </tr>
+          </thead>
+          <tbody id="rank-body"></tbody>
+        </table>
+      </div>
+      <p id="table-empty" class="hint" hidden>Bank topilmadi. Yozilishini tekshiring, masalan, «Uzum» yoki «Agrobank».</p>
+    </section>
+
+    <section aria-labelledby="method-h" class="panel method">
+      <h2 id="method-h">Metodika</h2>
+      <dl class="formulas">
+        <dt>Bozor ulushi</dt><dd>bank kartalari ÷ shu sanadagi Markaziy bankning rasmiy jami ko‘rsatkichi × 100</dd>
+        <dt>Oylik o‘zgarish</dt><dd>tanlangan sanadagi kartalar − aynan bir oy oldingi kartalar</dd>
+        <dt>Foizdagi o‘zgarish</dt><dd>o‘zgarish ÷ bir oy oldingi qiymat × 100. Boshlang‘ich qiymat nol bo‘lsa, hisoblanmaydi</dd>
+        <dt>Ulushning o‘zgarishi</dt><dd>joriy ulush − bir oy oldingi ulush, foiz punktlarida (f. p.)</dd>
+        <dt>O‘rin</dt><dd>tanlangan sanadagi hisobotdagi barcha banklar orasida kartalar soni bo‘yicha. Jadvalni qidirish va saralash o‘rinni o‘zgartirmaydi</dd>
+      </dl>
+      <p>Agar bir oy oldin hisobot yoki bank qatori bo‘lmasa, «Taqqoslash uchun ma’lumot yo‘q» deb ko‘rsatiladi. O‘tkazib yuborilgan oylar grafikda uzilish sifatida ko‘rinadi. Hisob-kitoblar aniq qiymatlar bo‘yicha olib boriladi, yaxlitlash faqat ko‘rsatishda qo‘llanadi. Izohlar va CSV faylda hisobotdagi aniq kartalar soni beriladi.</p>
+      <p>Ikki sana orasidagi kartalar sonining o‘zgarishi yangi kartalar chiqarilishi, eskilarining yopilishi va hisobotdagi tuzatishlarni o‘z ichiga olishi mumkin. Kartalar soni va mijozlar soni — turli ko‘rsatkichlar: bir kishida bir nechta karta bo‘lishi mumkin.</p>
+      <div id="data-notes"></div>
+    </section>
+  </main>
+
+  <aside class="wrap media" aria-labelledby="media-h">
+    <div class="media-box">
+      <h2 id="media-h">Hurmatli OAV va Telegram-kanallar!</h2>
+      <p>Ushbu saytdagi vizualizatsiyalardan O‘zbekiston Respublikasi Markaziy banki va saytimizga havola bilan bemalol foydalanishingiz mumkin. Biz bunga ochiqmiz.</p>
+      <p class="credit-label">Nashr uchun izoh</p>
+      <div class="credit-row">
+        <code id="credit"></code>
+        <button type="button" class="btn btn-small" id="copy-credit">Izohni nusxalash</button>
+      </div>
+      <p class="hint" id="copy-msg" role="status"></p>
+    </div>
+  </aside>
+  <footer class="wrap footer" id="footer"></footer>
+</body>
+</html>

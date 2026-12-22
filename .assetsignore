@@ -8,3 +8,4 @@ worker.js
 .wrangler
 .gitignore
 birthdays-worker.js
+CLAUDE.md

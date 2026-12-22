@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Добавляет отчёт ЦБ в site/data/cards.json.
+"""Добавляет отчёт ЦБ в cards.json.
 
 Нужен xlrd (pip install xlrd). Запуск:
   python3 tools/cards/update.py <id страницы cbu.uz> <дата публикации ГГГГ-ММ-ДД>
@@ -9,7 +9,7 @@
 import datetime, hashlib, json, pathlib, re, subprocess, sys
 import xlrd
 
-DATA = pathlib.Path(__file__).parent / 'site/data/cards.json'
+DATA = pathlib.Path(__file__).parent / 'cards.json'
 SHEET = 'ПК-АТМ-ТЕРМ-ОБОРОТ РУС'
 MONTHS = 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split()
 EXTRA = {'абб давр-банк': 'davr'}  # варианты названий, которых нет в прошлых отчётах

@@ -51,7 +51,7 @@
 
 ## cards.andreev.uz
 
-Отдельный статический Worker `uz-cards`. В `tools/cards/site/` лежит собранный сайт (снимок с продакшена, исходников фронтенда в репозитории нет), данные — `site/data/cards.json`.
+Отдельный статический Worker `uz-cards`. В `tools/cards/site/` лежит собранный сайт (снимок с продакшена, исходников фронтенда в репозитории нет), данные — `tools/cards/cards.json`, их отдаёт `worker.js`.
 
 1. Добавить отчёт ЦБ: `python3 tools/cards/update.py <id страницы cbu.uz> <дата публикации>`.
 2. Выложить: `cd tools/cards && npx wrangler deploy`.

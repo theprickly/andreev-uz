@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Uzbekistan Bank Card Market — bank rankings from Central Bank data</title>
+  <meta name="description" content="How many bank cards are in circulation in Uzbekistan, which banks lead and who grew the most last month. Rankings, market share and trends from the monthly reports of the Central Bank of the Republic of Uzbekistan." />
+  <meta property="og:title" content="Uzbekistan bank card market" />
+  <meta name="data-root" content="../" />
+  <link rel="alternate" hreflang="ru" href="https://cards.andreev.uz/" />
+  <link rel="alternate" hreflang="uz" href="https://cards.andreev.uz/uz/" />
+  <link rel="alternate" hreflang="en" href="https://cards.andreev.uz/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://cards.andreev.uz/" />
+  <meta property="og:description" content="Bank rankings, market share and card trends from official Central Bank of Uzbekistan data." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='7' width='26' height='18' rx='3' fill='%231c5cab'/%3E%3Crect x='3' y='11' width='26' height='3' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="../assets/main-DPEu0pcE.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-BAQFGPyC.css">
+</head>
+<body>
+  <a class="skip" href="#ranking">Skip to ranking</a>
+  <header class="masthead wrap">
+    <div class="top-line"><p class="kicker">Payment statistics · Central Bank of the Republic of Uzbekistan</p><nav class="lang-nav" aria-label="Site language"><a href="../" lang="ru" hreflang="ru" data-lang="ru">Рус</a><a href="../uz/" lang="uz" hreflang="uz" data-lang="uz">O‘zb</a><a href="../en/" aria-current="page" lang="en" data-lang="en">Eng</a></nav></div>
+    <h1>Uzbekistan bank card market</h1>
+    <div class="controls-bar">
+      <label class="field">
+        <span>Data as of</span>
+        <select id="date-select" aria-describedby="date-hint"></select>
+      </label>
+      <a id="source-link" class="source-link" href="#" target="_blank" rel="noopener">CBU report<span aria-hidden="true"> ↗</span></a>
+      <span id="date-hint" class="hint"></span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="status" role="status" class="status" hidden></div>
+
+    <section aria-labelledby="kpi-h" class="kpis">
+      <h2 id="kpi-h" class="sr-only">Key figures</h2>
+      <article class="kpi">
+        <h3>Cards in circulation nationwide</h3>
+        <p class="kpi-value" id="kpi-total">—</p>
+        <p class="kpi-note" id="kpi-total-note"></p>
+      </article>
+      <article class="kpi">
+        <h3>Change from previous month</h3>
+        <p class="kpi-value" id="kpi-delta">—</p>
+        <p class="kpi-note" id="kpi-delta-note"></p>
+      </article>
+      <article class="kpi">
+        <h3>Largest monthly gain</h3>
+        <p class="kpi-value" id="kpi-gainer">—</p>
+        <p class="kpi-note" id="kpi-gainer-note"></p>
+      </article>
+    </section>
+
+    <div class="grid-2">
+      <section aria-labelledby="top-h" class="panel" id="ranking">
+        <div class="panel-head">
+          <h2 id="top-h">Top 10 banks by number of cards</h2>
+          <p class="panel-sub">Select a bank to add it to the comparison</p>
+        </div>
+        <ol id="top10" class="top10"></ol>
+      </section>
+
+      <section aria-labelledby="chart-h" class="panel">
+        <div class="panel-head">
+          <h2 id="chart-h">Trends and comparison</h2>
+        </div>
+        <div class="chart-controls">
+          <div class="seg" role="radiogroup" aria-label="Metric" id="metric-group">
+            <button type="button" role="radio" data-v="cards">Cards</button>
+            <button type="button" role="radio" data-v="share">Market share</button>
+            <button type="button" role="radio" data-v="rank">Rank</button>
+          </div>
+          <div class="seg" role="radiogroup" aria-label="Period" id="period-group">
+            <button type="button" role="radio" data-v="6">6 mo</button>
+            <button type="button" role="radio" data-v="12">12 mo</button>
+            <button type="button" role="radio" data-v="all">All time</button>
+          </div>
+        </div>
+        <div class="bank-picker">
+          <ul id="chips" class="chips" aria-label="Banks being compared"></ul>
+          <label class="field add-bank">
+            <span class="sr-only">Add a bank to the comparison</span>
+            <select id="add-bank"></select>
+          </label>
+        </div>
+        <p id="picker-msg" class="picker-msg" role="status"></p>
+        <div class="chart-box">
+          <canvas id="chart" tabindex="0" role="img" aria-describedby="chart-help"></canvas>
+          <p id="chart-empty" class="chart-empty" hidden>Choose a bank to see its trend</p>
+        </div>
+        <p id="chart-help" class="hint">Hover over or tap the chart to see exact values. Keyboard: focus the chart, then use ← →.</p>
+        <div class="chart-actions"><button type="button" id="png" class="btn btn-small">Download chart (PNG)</button></div>
+        <details class="chart-table">
+          <summary>Chart values as a table</summary>
+          <div class="table-scroll" id="chart-table"></div>
+        </details>
+      </section>
+    </div>
+
+    <section aria-labelledby="ins-h" class="panel insights" id="highlights">
+      <div class="panel-head"><h2 id="ins-h"></h2><p class="panel-sub" id="ins-sub"></p></div>
+      <div class="ins-cols">
+        <div><h3 class="ins-group" id="ins-month-h"></h3><ul class="ins-list" id="ins-month"></ul></div>
+        <div><h3 class="ins-group" id="ins-trends-h"></h3><ul class="ins-list" id="ins-trends"></ul></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="table-h" class="panel">
+      <div class="panel-head table-head">
+        <div>
+          <h2 id="table-h">All banks</h2>
+          <p class="panel-sub" id="table-sub"></p>
+        </div>
+        <div class="table-tools">
+          <label class="field search">
+            <span class="sr-only">Search banks</span>
+            <input id="search" type="search" placeholder="Find a bank" autocomplete="off" />
+          </label>
+          <button type="button" id="csv" class="btn">Download CSV</button>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="rank-table" id="rank-table">
+          <caption class="sr-only">Bank ranking by cards in circulation</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-k="rank" class="num">Rank</th>
+              <th scope="col" data-k="name">Bank</th>
+              <th scope="col" data-k="cards" class="num">Cards in circulation</th>
+              <th scope="col" data-k="share" class="num">Market share</th>
+              <th scope="col" data-k="delta" class="num">Monthly change, cards</th>
+              <th scope="col" data-k="deltaPct" class="num">Monthly change, %</th>
+              <th scope="col" data-k="shareDelta" class="num">Share change, pp</th>
+            </tr>
+          </thead>
+          <tbody id="rank-body"></tbody>
+        </table>
+      </div>
+      <p id="table-empty" class="hint" hidden>No bank found. Check the spelling, for example “Uzum” or “Agrobank”.</p>
+    </section>
+
+    <section aria-labelledby="method-h" class="panel method">
+      <h2 id="method-h">Methodology</h2>
+      <dl class="formulas">
+        <dt>Market share</dt><dd>bank’s cards ÷ CBU official total on the same date × 100</dd>
+        <dt>Monthly change</dt><dd>cards on the selected date − cards exactly one month earlier</dd>
+        <dt>Change in percent</dt><dd>change ÷ value one month earlier × 100. Not calculated when the base is zero</dd>
+        <dt>Share change</dt><dd>current share − share one month earlier, in percentage points (pp)</dd>
+        <dt>Rank</dt><dd>by number of cards among all banks in the report on the selected date. Searching and sorting the table don’t change the rank</dd>
+      </dl>
+      <p>If the report or the bank’s row is missing for the previous month, we show “No data for comparison”. Missing months appear as gaps in the chart. Calculations use exact values; rounding is applied only for display. Tooltips and the CSV show the exact card count from the report.</p>
+      <p>A change in the number of cards between two dates can include new cards issued, old cards closed and reporting corrections. The number of cards and the number of customers are different measures: one person can hold several cards.</p>
+      <div id="data-notes"></div>
+    </section>
+  </main>
+
+  <aside class="wrap media" aria-labelledby="media-h">
+    <div class="media-box">
+      <h2 id="media-h">Media and Telegram channels</h2>
+      <p>You’re welcome to use the visualizations from this site freely, with a credit to the Central Bank of the Republic of Uzbekistan and a link to our site. We’re happy for you to do so.</p>
+      <p class="credit-label">Suggested credit</p>
+      <div class="credit-row">
+        <code id="credit"></code>
+        <button type="button" class="btn btn-small" id="copy-credit">Copy credit</button>
+      </div>
+      <p class="hint" id="copy-msg" role="status"></p>
+    </div>
+  </aside>
+  <footer class="wrap footer" id="footer"></footer>
+</body>
+</html>

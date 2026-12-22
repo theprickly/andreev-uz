@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Рынок банковских карт Узбекистана — рейтинг банков по данным ЦБ</title>
+  <meta name="description" content="Сколько банковских карт в обращении в Узбекистане, какие банки лидируют и кто прибавил больше всех за месяц. Рейтинг, доля рынка и динамика по ежемесячным отчётам Центрального банка Республики Узбекистан." />
+  <meta property="og:title" content="Рынок банковских карт Узбекистана" />
+  <meta name="data-root" content="./" />
+  <link rel="alternate" hreflang="ru" href="https://cards.andreev.uz/" />
+  <link rel="alternate" hreflang="uz" href="https://cards.andreev.uz/uz/" />
+  <link rel="alternate" hreflang="en" href="https://cards.andreev.uz/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://cards.andreev.uz/" />
+  <meta property="og:description" content="Рейтинг банков, доля рынка и динамика числа карт по официальным данным ЦБ РУз." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='7' width='26' height='18' rx='3' fill='%231c5cab'/%3E%3Crect x='3' y='11' width='26' height='3' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/main-DPEu0pcE.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-BAQFGPyC.css">
+</head>
+<body>
+  <a class="skip" href="#ranking">Перейти к рейтингу</a>
+  <header class="masthead wrap">
+    <div class="top-line"><p class="kicker">Платёжная статистика · ЦБ Республики Узбекистан</p><nav class="lang-nav" aria-label="Язык сайта"><a href="./" aria-current="page" lang="ru" data-lang="ru">Рус</a><a href="./uz/" lang="uz" hreflang="uz" data-lang="uz">O‘zb</a><a href="./en/" lang="en" hreflang="en" data-lang="en">Eng</a></nav></div>
+    <h1>Рынок банковских карт Узбекистана</h1>
+    <div class="controls-bar">
+      <label class="field">
+        <span>Данные на</span>
+        <select id="date-select" aria-describedby="date-hint"></select>
+      </label>
+      <a id="source-link" class="source-link" href="#" target="_blank" rel="noopener">Отчёт ЦБ<span aria-hidden="true"> ↗</span></a>
+      <span id="date-hint" class="hint"></span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="status" role="status" class="status" hidden></div>
+
+    <section aria-labelledby="kpi-h" class="kpis">
+      <h2 id="kpi-h" class="sr-only">Ключевые показатели</h2>
+      <article class="kpi">
+        <h3>Карт в обращении по стране</h3>
+        <p class="kpi-value" id="kpi-total">—</p>
+        <p class="kpi-note" id="kpi-total-note"></p>
+      </article>
+      <article class="kpi">
+        <h3>Изменение к предыдущему месяцу</h3>
+        <p class="kpi-value" id="kpi-delta">—</p>
+        <p class="kpi-note" id="kpi-delta-note"></p>
+      </article>
+      <article class="kpi">
+        <h3>Наибольший прирост за месяц</h3>
+        <p class="kpi-value" id="kpi-gainer">—</p>
+        <p class="kpi-note" id="kpi-gainer-note"></p>
+      </article>
+    </section>
+
+    <div class="grid-2">
+      <section aria-labelledby="top-h" class="panel" id="ranking">
+        <div class="panel-head">
+          <h2 id="top-h">Топ-10 банков по числу карт</h2>
+          <p class="panel-sub">Нажмите на банк, чтобы добавить его в сравнение</p>
+        </div>
+        <ol id="top10" class="top10"></ol>
+      </section>
+
+      <section aria-labelledby="chart-h" class="panel">
+        <div class="panel-head">
+          <h2 id="chart-h">Динамика и сравнение</h2>
+        </div>
+        <div class="chart-controls">
+          <div class="seg" role="radiogroup" aria-label="Показатель" id="metric-group">
+            <button type="button" role="radio" data-v="cards">Карты</button>
+            <button type="button" role="radio" data-v="share">Доля рынка</button>
+            <button type="button" role="radio" data-v="rank">Место в рейтинге</button>
+          </div>
+          <div class="seg" role="radiogroup" aria-label="Период" id="period-group">
+            <button type="button" role="radio" data-v="6">6 мес.</button>
+            <button type="button" role="radio" data-v="12">12 мес.</button>
+            <button type="button" role="radio" data-v="all">Весь период</button>
+          </div>
+        </div>
+        <div class="bank-picker">
+          <ul id="chips" class="chips" aria-label="Банки в сравнении"></ul>
+          <label class="field add-bank">
+            <span class="sr-only">Добавить банк в сравнение</span>
+            <select id="add-bank"></select>
+          </label>
+        </div>
+        <p id="picker-msg" class="picker-msg" role="status"></p>
+        <div class="chart-box">
+          <canvas id="chart" tabindex="0" role="img" aria-describedby="chart-help"></canvas>
+          <p id="chart-empty" class="chart-empty" hidden>Выберите банк, чтобы увидеть динамику</p>
+        </div>
+        <p id="chart-help" class="hint">Наведите или нажмите на график, чтобы увидеть точное значение. С клавиатуры: фокус на графике, затем стрелки ← →.</p>
+        <div class="chart-actions"><button type="button" id="png" class="btn btn-small">Скачать график (PNG)</button></div>
+        <details class="chart-table">
+          <summary>Значения графика таблицей</summary>
+          <div class="table-scroll" id="chart-table"></div>
+        </details>
+      </section>
+    </div>
+
+    <section aria-labelledby="ins-h" class="panel insights" id="highlights">
+      <div class="panel-head"><h2 id="ins-h"></h2><p class="panel-sub" id="ins-sub"></p></div>
+      <div class="ins-cols">
+        <div><h3 class="ins-group" id="ins-month-h"></h3><ul class="ins-list" id="ins-month"></ul></div>
+        <div><h3 class="ins-group" id="ins-trends-h"></h3><ul class="ins-list" id="ins-trends"></ul></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="table-h" class="panel">
+      <div class="panel-head table-head">
+        <div>
+          <h2 id="table-h">Все банки</h2>
+          <p class="panel-sub" id="table-sub"></p>
+        </div>
+        <div class="table-tools">
+          <label class="field search">
+            <span class="sr-only">Поиск банка</span>
+            <input id="search" type="search" placeholder="Найти банк" autocomplete="off" />
+          </label>
+          <button type="button" id="csv" class="btn">Скачать CSV</button>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="rank-table" id="rank-table">
+          <caption class="sr-only">Рейтинг банков по числу карт в обращении</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-k="rank" class="num">Место</th>
+              <th scope="col" data-k="name">Банк</th>
+              <th scope="col" data-k="cards" class="num">Карты в обращении</th>
+              <th scope="col" data-k="share" class="num">Доля рынка</th>
+              <th scope="col" data-k="delta" class="num">За месяц, карт</th>
+              <th scope="col" data-k="deltaPct" class="num">За месяц, %</th>
+              <th scope="col" data-k="shareDelta" class="num">Доля, п. п.</th>
+            </tr>
+          </thead>
+          <tbody id="rank-body"></tbody>
+        </table>
+      </div>
+      <p id="table-empty" class="hint" hidden>Банк не найден. Проверьте написание — например, «Uzum» или «Агробанк».</p>
+    </section>
+
+    <section aria-labelledby="method-h" class="panel method">
+      <h2 id="method-h">Методика</h2>
+      <dl class="formulas">
+        <dt>Доля рынка</dt><dd>карты банка ÷ официальный итог ЦБ на ту же дату × 100</dd>
+        <dt>Изменение за месяц</dt><dd>карты на выбранную дату − карты ровно месяцем ранее</dd>
+        <dt>Изменение в процентах</dt><dd>изменение ÷ значение месяцем ранее × 100. При нулевой базе не рассчитывается</dd>
+        <dt>Изменение доли</dt><dd>текущая доля − доля месяцем ранее, в процентных пунктах (п. п.)</dd>
+        <dt>Место</dt><dd>по числу карт среди всех банков отчёта на выбранную дату. Поиск и сортировка таблицы место не меняют</dd>
+      </dl>
+      <p>Если нет отчёта или строки банка месяцем ранее, показываем «Нет данных для сравнения». Пропущенные месяцы — разрывы на графике. Расчёты ведутся по точным значениям, округление — только при показе. В подсказках и CSV — точное число карт из отчёта.</p>
+      <p>Изменение числа карт между двумя датами может включать выпуск новых карт, закрытие старых и корректировки отчётности. Число карт и число клиентов — разные показатели: у одного человека может быть несколько карт.</p>
+      <div id="data-notes"></div>
+    </section>
+  </main>
+
+  <aside class="wrap media" aria-labelledby="media-h">
+    <div class="media-box">
+      <h2 id="media-h">Уважаемые СМИ и телеграм-каналы!</h2>
+      <p>Вы можете свободно использовать визуализации с этого сайта — со ссылкой на Центральный банк Республики Узбекистан и наш сайт. Мы открыты к этому.</p>
+      <p class="credit-label">Подпись для публикации</p>
+      <div class="credit-row">
+        <code id="credit"></code>
+        <button type="button" class="btn btn-small" id="copy-credit">Скопировать подпись</button>
+      </div>
+      <p class="hint" id="copy-msg" role="status"></p>
+    </div>
+  </aside>
+  <footer class="wrap footer" id="footer"></footer>
+</body>
+</html>

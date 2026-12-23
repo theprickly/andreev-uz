@@ -1,14 +1,12 @@
 {
- "generatedAt": "2026-12-22T11:16:45.000Z",
+ "generatedAt": "2026-12-23T09:17:33.000Z",
  "source": "Центральный банк Республики Узбекистан, раздел «Показатели платежной системы»",
  "sourceUrl": "https://cbu.uz/ru/statistics/paysistem/",
  "range": {
   "from": "2024-10-01",
   "to": "2026-12-01"
  },
- "gaps": [
-  "2026-06-01"
- ],
+ "gaps": [],
  "banks": [
   {
    "id": "nbu",
@@ -4107,6 +4105,198 @@
      "bankId": "soderot",
      "sourceName": "Содерот банк",
      "cards": 2810
+    },
+    {
+     "bankId": "yangi",
+     "sourceName": "YANGI BANK",
+     "cards": null
+    }
+   ]
+  },
+  {
+   "reportDate": "2026-06-01",
+   "publicationDate": "2026-06-10",
+   "publicationUrl": "https://cbu.uz/en/statistics/paysistem/3966843/",
+   "fileUrl": "https://cbu.uz/upload/medialibrary/bea/lhv1rrojdvkhzo9ry3o34y8nj0gtqk1p/BC_POS_ATM_TURNOVER-01.06.2026-anglizkiy.xls",
+   "sha256": "66f73a8e735003dadf72d748b31ae65f1b70d988da8f095a7cdb94bf77037ad5",
+   "sheet": "BC-ATM-TERM-TURNOVER Eng",
+   "column": "Number of bank cards issued into circulation",
+   "officialTotal": 73690641,
+   "rowsSum": 73690641,
+   "excludedRows": [
+    "SUE UzIncashment",
+    "Payment organizations"
+   ],
+   "rows": [
+    {
+     "bankId": "xalq",
+     "sourceName": "Xalq bank",
+     "cards": 11804278
+    },
+    {
+     "bankId": "uzum",
+     "sourceName": "Uzum Bank",
+     "cards": 6775546
+    },
+    {
+     "bankId": "agrobank",
+     "sourceName": "Agrobank",
+     "cards": 6703741
+    },
+    {
+     "bankId": "ipoteka",
+     "sourceName": "Ipoteka-bank",
+     "cards": 5587332
+    },
+    {
+     "bankId": "anor",
+     "sourceName": "Anor bank",
+     "cards": 4915415
+    },
+    {
+     "bankId": "hamkorbank",
+     "sourceName": "Hamkorbank",
+     "cards": 4851182
+    },
+    {
+     "bankId": "nbu",
+     "sourceName": "National bank",
+     "cards": 4339784
+    },
+    {
+     "bankId": "ipak-yuli",
+     "sourceName": "Ipak Yuli bank",
+     "cards": 3807116
+    },
+    {
+     "bankId": "tbc",
+     "sourceName": "TBC bank",
+     "cards": 3627424
+    },
+    {
+     "bankId": "sqb",
+     "sourceName": "Uzbek Industrial and Construction Bank",
+     "cards": 2997949
+    },
+    {
+     "bankId": "aloqabank",
+     "sourceName": "Aloqabank",
+     "cards": 2986698
+    },
+    {
+     "bankId": "mikrokreditbank",
+     "sourceName": "Mikrokreditbank",
+     "cards": 1923512
+    },
+    {
+     "bankId": "octobank",
+     "sourceName": "Octobank",
+     "cards": 1675603
+    },
+    {
+     "bankId": "davr",
+     "sourceName": "Davr-bank",
+     "cards": 1291220
+    },
+    {
+     "bankId": "trastbank",
+     "sourceName": "Trastbank",
+     "cards": 1274977
+    },
+    {
+     "bankId": "asaka",
+     "sourceName": "Asaka bank",
+     "cards": 1246185
+    },
+    {
+     "bankId": "brb",
+     "sourceName": "Business development bank",
+     "cards": 1118353
+    },
+    {
+     "bankId": "ofb",
+     "sourceName": "Orient Finans bank",
+     "cards": 911962
+    },
+    {
+     "bankId": "infinbank",
+     "sourceName": "Invest Finance bank",
+     "cards": 908982
+    },
+    {
+     "bankId": "kapitalbank",
+     "sourceName": "Kapitalbank",
+     "cards": 896553
+    },
+    {
+     "bankId": "tenge",
+     "sourceName": "Tenge bank",
+     "cards": 872061
+    },
+    {
+     "bankId": "aab",
+     "sourceName": "Asia Alliance bank",
+     "cards": 625170
+    },
+    {
+     "bankId": "universalbank",
+     "sourceName": "Universal bank",
+     "cards": 567046
+    },
+    {
+     "bankId": "turonbank",
+     "sourceName": "Turonbank",
+     "cards": 552434
+    },
+    {
+     "bankId": "garant",
+     "sourceName": "Garant bank",
+     "cards": 406763
+    },
+    {
+     "bankId": "avo",
+     "sourceName": "AVO bank",
+     "cards": 313594
+    },
+    {
+     "bankId": "open",
+     "sourceName": "Open Bank",
+     "cards": 310963
+    },
+    {
+     "bankId": "hayot",
+     "sourceName": "HAYOT BANK",
+     "cards": 105632
+    },
+    {
+     "bankId": "kdb",
+     "sourceName": "KDB Bank Uzbekiston",
+     "cards": 105114
+    },
+    {
+     "bankId": "ziraat",
+     "sourceName": "Ziraat Bank Uzbekistan",
+     "cards": 96633
+    },
+    {
+     "bankId": "poytaxt",
+     "sourceName": "Poytaxt bank",
+     "cards": 38435
+    },
+    {
+     "bankId": "apex",
+     "sourceName": "APEX BANK",
+     "cards": 35885
+    },
+    {
+     "bankId": "madad",
+     "sourceName": "Madad Invest bank",
+     "cards": 14239
+    },
+    {
+     "bankId": "soderot",
+     "sourceName": "Saderat bank",
+     "cards": 2860
     },
     {
      "bankId": "yangi",

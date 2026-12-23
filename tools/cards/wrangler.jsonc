@@ -5,6 +5,8 @@
   "compatibility_date": "2026-11-01",
   "workers_dev": false,
   "preview_urls": false,
+  // JS и CSS страницы вшиты в Worker как текст, см. worker.js
+  "rules": [{ "type": "Text", "globs": ["**/site/assets/*.js", "**/site/assets/*.css"], "fallthrough": false }],
   "assets": { "directory": "./site" },
   "routes": [{ "pattern": "cards.andreev.uz", "custom_domain": true }]
 }
